@@ -2,6 +2,19 @@
 
 版本号遵循语义化版本。v2.3.0 是迁入 GitHub 时的第一个标签；更早的版本按 Design System artifact 的修改记录补记，没有对应的 Git 标签。
 
+## [2.6.1] · 2026-11-28
+
+### 修正
+- StatusRing 的类名由 `.ring` 改为 `.status-ring`（`.ring-track`、`.ring-arc`、`.ring-mark`、`.ring-ok`、`.ring-no` 不变）。`ring` 是 Tailwind 的工具类，Kumo 分段 Tabs 的外层就带着它：在 Kumo 项目里 `.ring` 的 15px 宽和 `flex: none` 套到这层上，标签栏缩成 15px，标签全被挤进滚动区，两侧的滚动按钮挡住点击；Tailwind 也会给 TS 标记里的 `ring` 生成描边阴影。v2.6.0 的 Kumo 对照页里“日 / 周 / 月”分段标签就是这样，`kumo/qa/probe.py` 只查样式值和溢出，没有报出。用过 `.ring` 的页面把类名改成 `.status-ring` 即可。
+
+### 新增
+- `tools/class_check.mjs`：用 Tailwind 自己的类名表（`tailwindcss` 4.3.5，与“Kumo 适配”锁定的版本一致）检查 `bundle.css` 的每个类名，与工具类同名即失败；`sr-only`，以及只出现在 `.totop.fixed` 里的 `fixed`，声明与 Tailwind 相同，列为例外。`npm run check` 先跑它；对旧的 `bundle.css` 运行会报出 `ring`。“Kumo 适配”和技能写入同一条规则。
+
+### 验收
+- `node tools/class_check.mjs`：151 个类名，没有与 Tailwind 工具类同名的。
+- Kumo 对照页重新构建：分段 Tabs 从 15px 恢复到与 v2.5.3 相同的宽度（1440px 下撑满卡片的 1014px），不再出现滚动按钮；`kumo/qa/probe.py`（Night / Day，1440 / 390px）全部为 0，`tools/page_check.py` 0 FAIL、0 WARN。
+- `tools/check_components.py`：29 个预览 0 问题；StatusRing、TaskRow、ToolCall 预览在 Night / Day、1000 / 390px 下与改名前逐像素一致。
+
 ## [2.6.0] · 2026-11-27
 
 ### 新增

@@ -18,8 +18,8 @@
  },
  "lastChange": {
   "by": "韩同学",
-  "at": "2026-11-27T02:10:00Z",
+  "at": "2026-11-28T20:05:00Z",
   "via": "Claude chat",
-  "note": "v2.6.0 新增原则 11“动效说明变化”和“动效”一节（motion.md）：8 个新动效 token、八条规则、九个标准模式；7 个 Motion 组件（Reflow、PauseMotion、NumberRoll、StatusRing、SlideTabs、StepFlow、ScrollFade）；ThinkingTrace 与 ToolCall 实时计时，TaskRow 与 ToolCall 改用 StatusRing；page_check 加四项动效检查；Kumo 提示分组与 Sidebar 时长；原则 9 加三维数据例外"
+  "note": "v2.6.1 修正：StatusRing 的类名由 .ring 改为 .status-ring。ring 是 Tailwind 工具类，Kumo 分段 Tabs 外层带着它，在 Kumo 项目里被压成 15px 宽；新增 tools/class_check.mjs，用 Tailwind 的类名表检查 bundle.css 的类名，Kumo 适配与技能写入同一条规则。"
  }
 }

@@ -14,7 +14,7 @@ Artifact 里由类型提供的文件（`SKILL.md`、`artifact-type/`、`index.ht
 ## 发布一个版本
 
 1. 在 `design-system/` 里修改；新增或改动的规则同时写进 `skill/SKILL.md`。
-2. 运行 `python3 tools/check_components.py` 和 `python3 tools/readme_check.py README.md`，两者都是零问题。
+2. 运行 `npm run check`（`tools/class_check.mjs`、`tools/check_components.py`、`tools/readme_check.py README.md`），全部零问题。
 3. 按语义化版本定版本号：在 `CHANGELOG.md` 顶部写本次变化，更新 README 的版本徽章，把 `design-system/design-system.json` 的 `lastChange` 改成本次说明。
 4. 提交，打带说明的标签（`git tag -a v2.4.0 -m "..."`），推送分支和标签。
 5. 同步 artifact：把改动的文件发布到 `project/` 下的同名路径，`design-system.json` 最后发布。

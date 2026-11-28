@@ -40,6 +40,7 @@
 
 - `tokens.css` 不加 layer：它的 `--font-mono` 与 Tailwind 默认主题同名，不分层的声明压过分层声明，Kumo 的 `font-mono` 直接得到 JetBrains Mono。
 - `bundle.css` 放进 `ts-base` 层：否则 `a`、`code` 这类元素样式会压过 Kumo 工具类，把 LinkButton 染成链接色。
+- `bundle.css` 的类名不与 Tailwind 工具类同名：Kumo 的标记里带着 Tailwind 工具类，同名的 TS 类会套到 Kumo 元素上（v2.6.0 的状态环 `.ring` 让 Kumo 分段 Tabs 外层的 `ring` 也得到 15px 宽，标签全被挤进滚动区），Tailwind 也会给 TS 标记生成同名工具类。`node tools/class_check.mjs` 用 Tailwind 自己的类名表检查；`sr-only`，以及只出现在 `.totop.fixed` 里的 `fixed`，声明与 Tailwind 相同，不算冲突。
 - `ts-kumo` 层排在 utilities 之后：状态补丁靠层序取胜，不靠提高选择器优先级。
 - `ts-important` 层排在最前：Kumo 的强调按钮写了 `!text-white`，Dialog 用内联 style 写了投影；`!important` 声明是越早的层越优先。
 - 主题属性：Night 写 `<html data-mode="dark">`，Day 写 `<html data-theme="day" data-mode="light">`，用 `kumo/theme.ts` 的 `applyTheme()` 切换。`data-theme` 给 Tight Surface 用，`data-mode` 给 Kumo 和 `dark:` 变体用。

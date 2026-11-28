@@ -110,7 +110,7 @@ code {
 .tk { border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); color: var(--c); }
 .tk::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
 .st { border: 1px solid; }
-.st .i, .st .ring { width: var(--icon-xs); height: var(--icon-xs); }
+.st .i, .st .status-ring { width: var(--icon-xs); height: var(--icon-xs); }
 .st.v { color: var(--amber-ink); border-color: color-mix(in srgb, var(--amber) 50%, transparent); }
 .st.g { color: var(--ice); border-color: color-mix(in srgb, var(--ice) 45%, transparent); }
 .st.no { color: var(--faint); border-color: var(--rule); border-style: dashed; }
@@ -262,7 +262,7 @@ code {
 .tool .nm { color: var(--c, var(--l0)); }
 .tool .arg { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .tool .ms { font-family: var(--font-display); color: var(--dim); font-variant-numeric: tabular-nums; }
-.tool .i, .tool .ring { width: var(--icon-xs); height: var(--icon-xs); flex: none; }
+.tool .i, .tool .status-ring { width: var(--icon-xs); height: var(--icon-xs); flex: none; }
 .tool .ok { color: var(--good); }
 .tool .no { color: var(--bad); }
 .tool[data-state="running"] { border-style: dashed; }
@@ -322,22 +322,22 @@ html[data-motion="paused"] :is(.flowing, .trace-dot, .ring-arc, [data-loop], [da
 .roll .roll-s { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; transform: translateY(calc(var(--d, 0) * -10%)); transition: transform var(--dur) var(--ease); }
 
 /* StatusRing：按 Lucide circle-dashed / circle-check / circle-x 的几何自绘（24 网格、r=10、描边 2），逐段过渡 */
-.ring { width: var(--icon-md); height: var(--icon-md); flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.ring circle { transform: rotate(-90deg); transform-origin: 12px 12px; }
+.status-ring { width: var(--icon-md); height: var(--icon-md); flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.status-ring circle { transform: rotate(-90deg); transform-origin: 12px 12px; }
 .ring-track { opacity: .3; stroke-dasharray: 100 0; transition: opacity var(--dur) var(--ease), stroke-dasharray var(--dur) var(--ease); }
 .ring-arc { stroke-dasharray: 0 100; transition: stroke-dasharray var(--dur) var(--ease); }
 .ring-mark { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--dur) var(--ease); }
-.ring[data-state="queued"] { color: var(--faint); }
-.ring[data-state="queued"] .ring-track { opacity: 1; stroke-dasharray: 8 4.5; }
-.ring[data-state="running"] { color: var(--amber); }
-.ring[data-state="running"] .ring-arc { stroke-dasharray: var(--p, 25) 100; }
-.ring[data-state="running"]:not([style*="--p"]) .ring-arc { animation: ring-spin var(--dur-loop) linear infinite; }
-.ring[data-state="done"] { color: var(--good); }
-.ring[data-state="failed"] { color: var(--bad); }
-.ring:is([data-state="done"], [data-state="failed"]) .ring-track { opacity: 0; }
-.ring:is([data-state="done"], [data-state="failed"]) .ring-arc { stroke-dasharray: 100 0; }
-.ring[data-state="done"] .ring-ok, .ring[data-state="failed"] .ring-no { stroke-dashoffset: 0; transition-delay: var(--dur); }
-.st .ring { color: inherit; }   /* 胶囊里跟随胶囊的文字色 */
+.status-ring[data-state="queued"] { color: var(--faint); }
+.status-ring[data-state="queued"] .ring-track { opacity: 1; stroke-dasharray: 8 4.5; }
+.status-ring[data-state="running"] { color: var(--amber); }
+.status-ring[data-state="running"] .ring-arc { stroke-dasharray: var(--p, 25) 100; }
+.status-ring[data-state="running"]:not([style*="--p"]) .ring-arc { animation: ring-spin var(--dur-loop) linear infinite; }
+.status-ring[data-state="done"] { color: var(--good); }
+.status-ring[data-state="failed"] { color: var(--bad); }
+.status-ring:is([data-state="done"], [data-state="failed"]) .ring-track { opacity: 0; }
+.status-ring:is([data-state="done"], [data-state="failed"]) .ring-arc { stroke-dasharray: 100 0; }
+.status-ring[data-state="done"] .ring-ok, .status-ring[data-state="failed"] .ring-no { stroke-dashoffset: 0; transition-delay: var(--dur); }
+.st .status-ring { color: inherit; }   /* 胶囊里跟随胶囊的文字色 */
 
 /* SlideTabs：单选标签，选中底块从旧位置滑到新位置；没有脚本时由选中项自己画底色 */
 .seg { position: relative; isolation: isolate; display: inline-flex; flex-wrap: wrap; gap: 2px; width: fit-content; max-width: 100%; padding: 3px; border: 1px solid var(--rule); border-radius: var(--r-sm); background: var(--void); }
