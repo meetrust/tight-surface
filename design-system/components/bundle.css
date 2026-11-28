@@ -417,6 +417,8 @@ html[data-motion="paused"] :is(.flowing, .trace-dot, .ring-arc, [data-loop], [da
   /* 选中底块和边缘渐隐靠 background 画出：换成系统色的选中态，渐隐直接去掉 */
   .seg-thumb, .scroll-fade::before, .scroll-fade::after { display: none; }
   .seg [role="tab"][aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  /* 筛选按钮的按下态是琥珀实底，同样会被换掉：改用系统高亮，与选中的标签一致 */
+  .fbtn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
 }
 
 /* ---------- Day theme（白昼 · 浅色主题） ----------

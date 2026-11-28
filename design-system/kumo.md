@@ -127,12 +127,13 @@ Kumo 的四档控件高度正好落在已有的尺寸 token 上，按下表使�
 | 横向溢出 | 320 / 360 / 760 / 1024 / 1440px | 0 处 |
 | 页面检查 | `tools/page_check.py`（2026-11-24 加入，2026-11-27 加上四项动效检查）：占位内容、按钮文案、可见标签、主操作、并排对齐、行长、贴边、空白、章节间距，减弱动效、默认可读、可以暂停、动效参数 | 0 FAIL、0 WARN |
 | 交互 | 键盘焦点、鼠标悬停、触屏轻点、选中态 | 2px `amber` outline 外偏移 3px；按钮上浮 2px、描边 `ice`；轻点不残留上浮；勾选、单选、开关、日期为琥珀实底 |
+| 强制颜色 | `forced-colors: active` 下整页截图（2026-11-28 加入，人工看） | 按钮、输入框、选择框、滑块有 1px 系统色边框；选中的标签、按下的筛选按钮、勾选、单选、开关、日期、Sidebar 当前项为 `Highlight` 实底；Meter 有轨道和填充 |
 
 覆盖的组件：Button、LinkButton、Input、Select、Combobox、Autocomplete、Checkbox、Radio、Switch、Slider、DatePicker、TagInput、Tabs、Breadcrumbs、Pagination、Sidebar、Banner、Badge、Meter、Table、Dialog、DropdownMenu、CommandPalette、Toasty、Tooltip（v2.6.0 加入，含 TooltipProvider 分组）。
 
 ## 升级与维护
 
-适配层有 7 处依赖 Kumo 的内部写法，升级时最可能失效，先看这里：
+适配层有 8 处依赖 Kumo 的内部写法，升级时最可能失效，先看这里：
 
 | 依赖点 | 用在哪里 | 失效后的表现 |
 |---|---|---|
@@ -143,6 +144,7 @@ Kumo 的四档控件高度正好落在已有的尺寸 token 上，按下表使�
 | Toast 的 `[role=region][aria-live] [role=dialog] h2 / p` 结构 | Toast 字号 | 回到 15.6 / 14.8px |
 | react-day-picker 的 `rdp-*` 类名与 `data-selected` | DatePicker 选中日 | 选中日变回 `ink` 底 |
 | Sidebar 的 `data-active` 属性 | Sidebar 当前项 | 当前项只剩中性淡底 |
+| Tailwind 的 `ring` 类、Meter 轨道的 `overflow-hidden` 类 | 强制颜色下的控件边框与 Meter | Windows 对比度主题里控件和 Meter 看不见 |
 
 升级流程：
 

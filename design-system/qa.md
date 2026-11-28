@@ -64,7 +64,7 @@
 - 1440 和 390 各截一张全页图，按“名称 → 颜色 → 结构”的顺序扫一遍。
 - 悬停态：只在桌面端出现，位移不超过 6px。
 - 打开 prefers-reduced-motion 后，没有任何动画和平滑滚动。
-- 打开 `forced-colors: active`（Playwright `emulateMedia({ forcedColors: "active" })`，对应 Windows 对比度主题）截一次图：遮罩图标、条形、图例色块、评分条都还看得见。
+- 打开 `forced-colors: active`（Playwright `emulateMedia({ forcedColors: "active" })`，对应 Windows 对比度主题）截一次图：遮罩图标、条形、图例色块、评分条都还看得见；按下的筛选按钮、选中的标签与未选中的分得开；Kumo 控件有边框。
 - 键盘 Tab 走一遍：焦点环始终可见，顺序与阅读顺序一致。
 - 页脚：数据核对日期、估算口径、同系列声明，三项齐全。
 - 用 Day 主题的页面：在 Day 下重跑第 1–6 组，对比度按 Day 的色值计算；同时提供两套主题时，切换 `data-theme` 前后元素尺寸、布局和截断结果完全一致，只有颜色变化。

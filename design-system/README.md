@@ -34,7 +34,7 @@
 - 图标装饰用 `aria-hidden`，含义由文字承担；只有图标的按钮必须有 `aria-label`；状态不靠颜色单独表达。
 - 表单字段都有看得见的标签（`<label>`，或 Kumo 组件自带的 `label`）；占位符只写示例（“如 CS229”），不能代替标签，占位文字对比度同样 ≥4.5:1。
 - 会横向滚动的表格、代码和图表容器要能用键盘滚动（`tabindex="0"` + `role="region"` + 全页唯一的 `aria-label`）；只靠图形表达数值的元素用 `role="img"` + `aria-label` 给出数值；`aria-label` 里原样包含可见文字。
-- Windows 对比度主题（`forced-colors: active`）会把 background 换成页面底色：组件已给条形、图例色块和里程碑菱形设了 `forced-color-adjust: none`；页面自己用 background 画的数据标记同样处理，遮罩图标改用系统色 `CanvasText`（链接内用 `LinkText`）。
+- Windows 对比度主题（`forced-colors: active`）会把 background 换成页面底色：组件已给条形、图例色块和里程碑菱形设了 `forced-color-adjust: none`；页面自己用 background 画的数据标记同样处理，遮罩图标改用系统色 `CanvasText`（链接内用 `LinkText`）。靠底色表示的选中态（按下的筛选按钮、选中的标签）改用 `Highlight` 实底配 `HighlightText`，否则选中与未选中看起来一样。
 
 ### 6. 同一系列，不同版式（新增）
 - 必须相同的：全部 token、三套字体及分工、琥珀强调、胶囊和按钮尺寸、图标（Lucide）、焦点环、动效参数、FIG 编号格式、页脚的系列声明。

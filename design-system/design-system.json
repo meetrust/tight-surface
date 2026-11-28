@@ -20,6 +20,6 @@
   "by": "韩同学",
   "at": "2026-11-28T20:05:00Z",
   "via": "Claude chat",
-  "note": "v2.6.1 修正：StatusRing 的类名由 .ring 改为 .status-ring。ring 是 Tailwind 工具类，Kumo 分段 Tabs 外层带着它，在 Kumo 项目里被压成 15px 宽；新增 tools/class_check.mjs，用 Tailwind 的类名表检查 bundle.css 的类名，Kumo 适配与技能写入同一条规则。"
+  "note": "v2.6.1 修正：StatusRing 的类名由 .ring 改为 .status-ring（ring 是 Tailwind 工具类，Kumo 的输入框、分段 Tabs、滑块在 Kumo 项目里被压窄），新增 tools/class_check.mjs 用 Tailwind 的类名表检查 bundle.css；Kumo 适配层加强制颜色一节（控件边框、选中态用 Highlight），.fbtn 按下态同样改用 Highlight。"
  }
 }
