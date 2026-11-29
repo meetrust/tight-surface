@@ -100,7 +100,7 @@ Kumo 的四档控件高度正好落在已有的尺寸 token 上，按下表使�
 
 - 操作按钮写 `TsButton`：`tone="primary"` 是琥珀淡底，`tone="danger"` 是 `bad` 淡底，默认是描边按钮，`ghost` 无边框。不要直接写 `Button variant="primary"`、`"destructive"` 或 `"secondary-destructive"`，ESLint 会报错。
 - 筛选写 `FilterButton`（`aria-pressed`），资源链接写 `ResourceButton`，分类胶囊写 `Chip c="l0"`–`"l7"`；Badge 必须写 `variant`，只用 success、warning、error、info、secondary（不写时默认 primary，是实底反色胶囊）。
-- Kumo Table 放进 `<div class="tbl">`，表头自动变成 Display 字体、琥珀色、`panel-2` 底。
+- Kumo Table 放进 `<div class="tbl">`，表头自动变成 Display 字体、琥珀色、`panel-2` 底。外层加 `sticky-first` 时首列固定，表头首格一起固定（适配层补上 `position: sticky`，Kumo 的表头单元格自带 `relative`）。
 - Day 下 warning 的 12% 淡底放在 `panel-2` 上只有 4.49:1：状态 Badge 和 Banner 放在页面底或卡片上，不放进表头这类 `panel-2` 区域。
 - Kumo 的默认文案和无障碍名称都是英文，一律传中文：DatePicker 传 `locale={zhCN}`（`react-day-picker/locale`），Pagination 用 `text` 写“第 11–20 条，共 86 条”这类文案；Tabs、Pagination 传 `labels`（如 `pageNumber: "页码"`），Combobox 的 `TriggerInput` 传 `clearLabel` 和 `showOptionsLabel`。Breadcrumbs 的导航名称（breadcrumb）和 Toast 区域的名称（Notifications）写死在组件里，改不了，保持原样。
 - 表单字段用组件自带的 `label`（Input、Select、Combobox、TagInput、Slider 都有），占位符只写示例（“如 claude-sonnet-5-5”），不能只给 `aria-label` 或 `placeholder`。Pagination 的页码框是翻页控件的一部分，靠 `labels.pageNumber` 命名，`tools/page_check.py` 对它豁免。

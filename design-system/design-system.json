@@ -3,7 +3,7 @@
  "layout": "files",
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-11-03T23:24:21Z"
+  "at": "2026-11-29T00:40:00Z"
  },
  "title": "Tight Surface",
  "namespace": "TightSurface",
@@ -20,6 +20,6 @@
   "by": "韩同学",
   "at": "2026-11-28T20:05:00Z",
   "via": "Claude chat",
-  "note": "v2.6.1 修正：StatusRing 的类名由 .ring 改为 .status-ring（ring 是 Tailwind 工具类，Kumo 的输入框、分段 Tabs、滑块在 Kumo 项目里被压窄），新增 tools/class_check.mjs 用 Tailwind 的类名表检查 bundle.css；Kumo 适配层加强制颜色一节（控件边框、选中态用 Highlight），.fbtn 按下态同样改用 Highlight。"
+  "note": "v2.6.2 修正：Kumo Table 首列固定时表头首格也固定；Reflow 打断时仍要离开的元素接着淡出，不再闪回（逐字搜索时明显）；ScrollFade 同时观察表格本身的宽度变化。"
  }
 }

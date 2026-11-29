@@ -33,27 +33,39 @@
   const SHIFT = parseFloat(css.getPropertyValue("--enter-shift")), FROM = parseFloat(css.getPropertyValue("--enter-opacity"));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const wait = (t) => new Promise((r) => setTimeout(r, t));
+  const exiting = new Map();   // 正在淡出的元素 → 它的动画
   let run = 0;
 
   const count = () => { sum.textContent = `显示 ${items.filter((li) => !li.hidden).length} / ${items.length} 个工具`; };
 
   async function show(kind, origin) {
     const id = ++run;
-    items.forEach((li) => { li.getAnimations().forEach((a) => a.cancel()); li.style.visibility = ""; });   // 打断：从当前布局重新开始
     const keep = (li) => kind === "all" || li.dataset.kind === kind;
+    // 打断：从当前布局重新开始。仍要离开的元素接着淡出（不闪回）；淡出到一半又留下的，从当前不透明度淡回
+    const opacity = new Map(items.map((li) => [li, li.hidden ? 1 : parseFloat(getComputedStyle(li).opacity)]));
+    items.forEach((li) => {
+      const exit = !li.hidden && !keep(li) ? exiting.get(li) : undefined;
+      li.getAnimations().forEach((a) => { if (a !== exit) a.cancel(); });
+      if (!exit) exiting.delete(li);
+      li.style.visibility = "";
+    });
     const leaving = items.filter((li) => !li.hidden && !keep(li));
     const staying = items.filter((li) => !li.hidden && keep(li));
     const entering = items.filter((li) => li.hidden && keep(li));
     if (reduce.matches) { items.forEach((li) => { li.hidden = !keep(li); }); count(); return; }
 
     // 1. 退出
+    staying.forEach((li) => { const o = opacity.get(li); if (o < 0.99) li.animate([{ opacity: o }, { opacity: 1 }], { duration: DUR, easing: EASE }); });
     if (leaving.length) {
-      await Promise.all(leaving.map((li) => li.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR, easing: EASE, fill: "forwards" }).finished.catch(() => {})));
+      await Promise.all(leaving.map((li) => {
+        if (!exiting.has(li)) exiting.set(li, li.animate([{ opacity: opacity.get(li) }, { opacity: 0 }], { duration: DUR, easing: EASE, fill: "forwards" }));
+        return exiting.get(li).finished.catch(() => {});
+      }));
       if (id !== run) return;
     }
     // 2. 移动：记下旧位置 → 换布局 → 反向位移 → 过渡到零
     const before = new Map(staying.map((li) => [li, li.getBoundingClientRect()]));
-    leaving.forEach((li) => { li.hidden = true; li.getAnimations().forEach((a) => a.cancel()); });
+    leaving.forEach((li) => { li.hidden = true; li.getAnimations().forEach((a) => a.cancel()); exiting.delete(li); });
     entering.forEach((li) => { li.hidden = false; li.style.visibility = "hidden"; });
     count();
     let moved = false;

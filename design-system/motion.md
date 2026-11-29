@@ -69,7 +69,7 @@ const EASE = css.getPropertyValue("--ease").trim();   // 可以直接传给 el.a
 - React 项目可以用 Motion（`motion`，MIT），参数同样取自 token。不用 GSAP：它免费但不是开源许可（Webflow 的 Standard “No Charge” 许可，Webflow 可以修改条款，违反条款时可以终止许可），而本系统的代码以 MIT 发布。
 - 不复制组件库的动效代码。React Bits 的许可是 MIT 加 Commons Clause，不允许把组件以移植形式再分发；本系统只借交互思路。
 - 尽量只动画 `transform`、`opacity` 和 SVG 的描边虚线；绝对定位的小部件（选中底块、进度条填充）可以过渡宽度。
-- 打断：新的变化开始时，先结束或取消正在进行的动画，再从当前布局开始新一轮，不叠加。
+- 打断：新的变化开始时，先结束或取消正在进行的动画，再从当前布局开始新一轮，不叠加。方向没变的动画（仍要离开的元素正在淡出）接着播，不从头重来，否则连续输入时会闪回。
 - 循环动画要让全页暂停停得住：页面自己写的 CSS 循环加 `data-loop`；脚本驱动的循环监听 `ts:motion` 事件，或在每一帧读取 `html[data-motion="paused"]`，同时在 `document.hidden` 时停下。
 
 ## 验收

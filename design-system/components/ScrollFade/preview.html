@@ -27,7 +27,9 @@
       if (stuck && getComputedStyle(stuck).position === "sticky") wrap.style.setProperty("--fade-start", stuck.offsetWidth + 1 + "px");
     };
     box.addEventListener("scroll", update, { passive: true });
-    new ResizeObserver(update).observe(box);
+    const ro = new ResizeObserver(update);   // 外框和里面的表格都看：字体加载后表格变宽，外框不变
+    ro.observe(box);
+    if (box.firstElementChild) ro.observe(box.firstElementChild);
     update();
   }
 })();
