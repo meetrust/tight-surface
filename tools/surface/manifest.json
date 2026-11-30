@@ -1,9 +1,9 @@
 {
  "engineVersion": "1.0.0",
  "files": {
-  "README.md": "941e30a0e658d2e6024e159ec965c9ab0505a601b5056e0773ee498a8cf3d2b8",
+  "README.md": "65bc2c83cf1fe2e538677ae79467737974822b4621defb483318c992760e59ba",
   "engine.js": "48c5a109fc079499dcd3805ce0ea8a99bc787fed69825f9023efc91d263f2611",
-  "fixtures.json": "9020b8c8e551080b528b6c3cd022b9834dce85748957b13306445df7d4624188",
+  "fixtures.json": "3785b8f7d61fc370d2f1afdd136c6b409df88ca20ebc348ce05a039b4272ded1",
   "golden.json": "e7ce30ddfb2d09ece2981e4a722f645864fa09963acc3c1e0a4c97bd419e97e1"
  },
  "fixtureSetVersion": "1",

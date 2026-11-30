@@ -45,7 +45,9 @@ def page_html(fx, case):
 
 
 def issue_key(i):
-    return f'{i["ruleId"]}:{i["verdict"]}:{i.get("a")}->{i.get("b")}'
+    """Language-neutral key: a missing end (contract issues name no pair) is written "-"."""
+    end = lambda v: "-" if v is None else v
+    return f'{i["ruleId"]}:{i["verdict"]}:{end(i.get("a"))}->{end(i.get("b"))}'
 
 
 def compare(expect, norm, path=""):

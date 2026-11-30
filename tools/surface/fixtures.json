@@ -2049,7 +2049,7 @@
    "expect": {
     "status": "fail",
     "issues": [
-     "surface-contract:declared-below-floor:None->None"
+     "surface-contract:declared-below-floor:-->-"
     ]
    },
    "note": "不同表面之间声明 sp-3：契约错误；同一几何不再另报 too-close",
@@ -2074,7 +2074,7 @@
    "expect": {
     "status": "fail",
     "issues": [
-     "surface-contract:illegal-token:None->None",
+     "surface-contract:illegal-token:-->-",
      "surface-gap:too-close:A->B"
     ]
    },
@@ -2899,7 +2899,7 @@
    "expect": {
     "status": "fail",
     "issues": [
-     "surface-contract:required-missing:None->None"
+     "surface-contract:required-missing:-->-"
     ]
    },
    "qa": [
@@ -2923,7 +2923,7 @@
    "expect": {
     "status": "fail",
     "issues": [
-     "surface-contract:invalid-role:None->None"
+     "surface-contract:invalid-role:-->-"
     ]
    },
    "qa": [
@@ -2947,7 +2947,7 @@
    "expect": {
     "status": "fail",
     "issues": [
-     "surface-contract:invalid-type:None->None"
+     "surface-contract:invalid-type:-->-"
     ]
    },
    "qa": [
