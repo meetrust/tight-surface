@@ -25,7 +25,10 @@ design rules (Apache-2.0). No code is taken from either.
   blank         a band across the page taller than 240px with no text, picture, control or
                 drawn mark in it
   section-gap   (WARN) the space above a section heading differs from the page's median by
-                more than 25%
+                more than 25%. A section heading is an h2 outside nav / aside / footer / dialogs and
+                not the only h2 in a bordered or filled box (that is a card title); the space above
+                it is measured to the content in its own column, so a SideToc beside the main
+                column does not count
 
   Motion (rules in design-system/motion.md):
   motion-reduce    with prefers-reduced-motion: reduce, an animation or transition still playing
@@ -111,6 +114,8 @@ PAGE_JS = r"""
     const c = CS(el); const bc = srgb(c.borderTopColor), bg = srgb(c.backgroundColor);
     return (parseFloat(c.borderTopWidth) >= 1 && c.borderTopStyle !== 'none' && bc && bc[3] > 0) || (bg && bg[3] > 0) || c.backgroundImage !== 'none';
   };
+  // an h2 that is the only h2 inside a bordered or filled box is that box's title (a card), not a section heading
+  const cardTitle = (h) => { for (let e = h.parentElement; e && e !== document.body && e !== document.documentElement; e = e.parentElement) if (boxed(e)) return e.querySelectorAll('h2').length === 1; return false; };
   // text lines: [{el, r}] for every visible text fragment line
   const lines = [];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -272,7 +277,7 @@ PAGE_JS = r"""
         if (bottom - top < 1) return null;
       }
     }
-    return { top: top + SY, bottom: bottom + SY };
+    return { top: top + SY, bottom: bottom + SY, left: r.left, right: r.right };
   };
   const contentItems = () => {
     if (items) return items;
@@ -302,12 +307,13 @@ PAGE_JS = r"""
     }
   }
   if (want.has('section-gap')) {
-    const heads = [...root.querySelectorAll('h2')].filter((h) => shown(h) && !h.closest('nav, aside, footer, dialog, [role="dialog"], header.nav'));
+    const heads = [...root.querySelectorAll('h2')].filter((h) => shown(h) && !h.closest('nav, aside, footer, dialog, [role="dialog"], header.nav') && !cardTitle(h));
     const it = contentItems(), gaps = [];
     for (const h of heads.slice(1)) {
       const blk = h.closest('.sec-head, .sh') || h;
-      const top = blk.getBoundingClientRect().top + SY;
-      let prev = -Infinity; for (const x of it) if (x.bottom <= top + 1 && x.bottom > prev) prev = x.bottom;
+      const b = blk.getBoundingClientRect(), top = b.top + SY;
+      // only content in the heading's own column: a sticky SideToc beside the main column is not "above" it
+      let prev = -Infinity; for (const x of it) if (x.right > b.left && x.left < b.right && x.bottom <= top + 1 && x.bottom > prev) prev = x.bottom;
       if (prev > -Infinity) gaps.push({ h, gap: top - prev });
     }
     if (gaps.length >= 3) {
