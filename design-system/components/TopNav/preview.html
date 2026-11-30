@@ -12,3 +12,7 @@
     </div>
   </nav>
 </div>
+<script>
+  // 窄屏链接行横向滚动：键盘聚焦到半露在外的链接时，浏览器不一定滚动；滚到整个可见（scroll-padding 给焦点环留 6px）
+  document.querySelectorAll(".nav ol").forEach((ol) => ol.addEventListener("focusin", (e) => e.target.scrollIntoView({ block: "nearest", inline: "nearest" })));
+</script>
