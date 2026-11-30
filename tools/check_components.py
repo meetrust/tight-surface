@@ -12,7 +12,8 @@ Renders every design-system/components/*/preview.html in the Night and Day theme
     a symbol defined in the same preview
   - the page checks that apply to one component (tools/page_check.py): placeholder text,
     generic button copy, visible field labels and placeholder contrast, one primary action
-    per group, and boxes in one row aligned at the top. Links to "#" are fine in previews.
+    per group, boxes in one row aligned at the top, and stacked surfaces neither touching nor
+    closer than their kind allows (surface-gap). Links to "#" are fine in previews.
   - the four motion checks of tools/page_check.py, all counted as failures here: nothing plays
     under reduced motion (every width), and at 1000px Night with no motion preference text is
     readable after the entrance, endless animations can be paused, and durations and easings
@@ -32,7 +33,7 @@ DS = os.path.join(ROOT, "design-system")
 AXE_PATH = os.path.join(ROOT, "node_modules", "axe-core", "axe.min.js")
 SHOTS = os.path.join(ROOT, "tools", "out")
 
-PAGE_CHECKS = ["placeholder", "button-copy", "field-label", "primary", "row-align"]
+PAGE_CHECKS = ["placeholder", "button-copy", "field-label", "primary", "row-align", "surface-gap"]
 THEMES = [None, "day"]                      # None = Night (the default on :root)
 WIDTHS = [1000, 390, 320]
 OVERFLOW_EXEMPT = {"Cover"}                 # 960 x 288 gallery cover, fixed by design

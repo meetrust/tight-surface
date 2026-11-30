@@ -29,6 +29,17 @@ design rules (Apache-2.0). No code is taken from either.
                 not the only h2 in a bordered or filled box (that is a card title); the space above
                 it is measured to the content in its own column, so a SideToc beside the main
                 column does not count
+  surface-gap   two independent surfaces stacked in one column of <main> (boxes 120 x 32 or larger
+                with a visible top and bottom border: cards, figures, notes, folded items, code
+                blocks) touch (|gap| <= 1px) or overlap, or sit closer than their kind allows:
+                sp-5 at page level between different kinds or groups, 6px between repeated items
+                of one list (more than the 5px a focus ring reaches), sp-2 inside a surface.
+                Pairs are found across borderless wrappers, so a note placed just outside the
+                .stack that spaces the cards above it is caught. Not surfaces: controls, control
+                groups (tablist, toolbar, radiogroup ...) and what is inside them, chips and
+                buttons whose min-height is a fixed height token, table
+                internals, hidden or folded content, absolute / fixed layers; a deliberately
+                joined group carries data-surface-attached
 
   Motion (rules in design-system/motion.md):
   motion-reduce    with prefers-reduced-motion: reduce, an animation or transition still playing
@@ -54,7 +65,7 @@ from playwright.sync_api import sync_playwright
 
 WIDTHS = [1440, 390, 320]
 CHECKS = ["placeholder", "button-copy", "field-label", "primary", "row-align",
-          "line-length", "edge-gap", "blank", "section-gap"]
+          "line-length", "edge-gap", "blank", "section-gap", "surface-gap"]
 MOTION_CHECKS = ["motion-reduce", "motion-readable", "motion-pause", "motion-token"]
 SETTLE_MS = 1500            # entrance choreography: stagger-max + a few dur, with room to spare
 
@@ -319,6 +330,65 @@ PAGE_JS = r"""
     if (gaps.length >= 3) {
       const s = gaps.map((g) => g.gap).sort((a, b) => a - b), med = s[Math.floor(s.length / 2)];
       for (const g of gaps) if (med > 0 && Math.abs(g.gap - med) > med * 0.25) add('section-gap', 'WARN', g.h, `章节上方间距 ${Math.round(g.gap)}px，与全页中位数 ${Math.round(med)}px 相差超过 25%`);
+    }
+  }
+
+  // ---- surface-gap: the net space between two independent surfaces stacked in one column.
+  // Space between stacked surfaces is owned by a layout container (its gap); a block left outside
+  // the container that spaces its neighbours gets none, and nothing on the page says so.
+  if (want.has('surface-gap')) {
+    const scope = (root === document.body && document.querySelector('main')) || root;
+    const rs = CS(document.documentElement);
+    const tok = (n, d) => { const v = parseFloat(rs.getPropertyValue(n)); return Number.isFinite(v) ? v : d; };
+    const INNER = tok('--sp-2', 8), SURF = tok('--sp-5', 24), REPEAT = 6;   // 6 = focus ring 2px + offset 3px + 1
+    const fixedH = new Set(['--h-tag', '--h-pill', '--h-copy', '--h-filter', '--h-nav-link', '--h-totop', '--h-btn']
+      .map((n) => parseFloat(rs.getPropertyValue(n))).filter(Number.isFinite));
+    // controls and control groups (a segmented tab bar is a control strip, not a content surface)
+    const CONTROL = 'button, input, select, textarea, summary, label, option, [role="button"], [role="radio"], [role="checkbox"], [role="tab"], [role="switch"], [role="option"], [role="slider"], [role="tablist"], [role="toolbar"], [role="radiogroup"], [role="menubar"], [role="menu"], [role="listbox"]';
+    const TABLE = 'table, thead, tbody, tfoot, tr, td, th, caption';
+    const edge = (c, side) => { const col = srgb(c['border' + side + 'Color']); return parseFloat(c['border' + side + 'Width']) > 0 && !/^(none|hidden)$/.test(c['border' + side + 'Style']) && col && col[3] > 0; };
+    const layered = (el) => { for (let e = el; e && e !== scope; e = e.parentElement) if (/^(absolute|fixed)$/.test(CS(e).position)) return true; return false; };
+    const isSurface = (el) => {
+      if (el.matches(TABLE) || el.closest(CONTROL) || el.closest('svg')) return false;
+      if (el.checkVisibility ? !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : !shown(el)) return false;
+      if (folded(el)) return false;
+      const c = CS(el); if (c.display === 'contents' || c.display.startsWith('inline')) return false;
+      const r = el.getBoundingClientRect(); if (r.width < 120 || r.height < 32) return false;
+      if (fixedH.has(parseFloat(c.minHeight))) return false;
+      return edge(c, 'Top') && edge(c, 'Bottom') && (edge(c, 'Left') || edge(c, 'Right')) && !layered(el);
+    };
+    const all = [...scope.querySelectorAll('*')].filter(isSurface), set = new Set(all);
+    const outer = (el) => { for (let e = el.parentElement; e && e !== scope; e = e.parentElement) if (set.has(e)) return e; return scope; };
+    const kind = (el) => el.tagName + (el.classList[0] ? '.' + el.classList[0] : '');
+    const sig = (el) => el.tagName + '.' + [...el.classList].join('.');
+    // repeated items of one list: same kind, and the wrappers right under their common ancestor match (li > a.card)
+    const sameList = (a, b) => {
+      if (kind(a) !== kind(b)) return false;
+      let ca = a; while (ca.parentElement && !ca.parentElement.contains(b)) ca = ca.parentElement;
+      let cb = b; while (cb.parentElement && cb.parentElement !== ca.parentElement) cb = cb.parentElement;
+      return sig(ca) === sig(cb);
+    };
+    const groups = new Map();
+    for (const el of all) { const o = outer(el); if (!groups.has(o)) groups.set(o, []); groups.get(o).push({ el, r: el.getBoundingClientRect() }); }
+    for (const [o, items] of groups) {
+      for (const lo of items) {
+        let up = null;
+        for (const it of items) {
+          if (it === lo || it.r.top >= lo.r.top - 1) continue;
+          const ov = Math.min(it.r.right, lo.r.right) - Math.max(it.r.left, lo.r.left);
+          if (ov < Math.min(it.r.width, lo.r.width) / 2) continue;
+          if (!up || it.r.bottom > up.r.bottom) up = it;
+        }
+        if (!up) continue;
+        const joined = up.el.closest('[data-surface-attached]'); if (joined && joined.contains(lo.el)) continue;
+        const gap = lo.r.top - up.r.bottom, same = sameList(up.el, lo.el);
+        const need = same ? REPEAT : o === scope ? SURF : INNER;
+        const what = same ? '同一列表的重复项' : o === scope ? '页面一级的不同表面' : '表面内部';
+        const g = Math.round(gap * 10) / 10;
+        if (gap < -1) add('surface-gap', 'FAIL', lo.el, `与上方的 ${selOf(up.el)} 重叠 ${-g}px：两块独立表面不能叠在一起`);
+        else if (gap <= 1) add('surface-gap', 'FAIL', lo.el, `与上方的 ${selOf(up.el)} 边框相接（间距 ${g}px）：把两块放进同一个布局容器，由它的 gap 提供间距`);
+        else if (gap < need - 1) add('surface-gap', 'FAIL', lo.el, `与上方的 ${selOf(up.el)} 只隔 ${g}px，${what}至少 ${need}px`);
+      }
     }
   }
   return out;
