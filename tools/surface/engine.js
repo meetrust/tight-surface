@@ -676,7 +676,7 @@
       let els = [];
       try {
         els = [...root.querySelectorAll(sel)];
-      } catch (e) {
+      } catch {
         issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "invalid-required", message: `required 选择器无效：${sel}` });
         continue;
       }
@@ -741,7 +741,7 @@
     let root = null;
     try {
       root = document.querySelector(opts.root);
-    } catch (e) {
+    } catch {
       return blocked("invalid-options", `root 选择器无效：${opts.root}`);
     }
     if (!root) return blocked("root-missing", `页面上没有 ${opts.root}`);
