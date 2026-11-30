@@ -9,7 +9,7 @@
 单一琥珀强调、信息优先，<br>用于 AI 应用、开发工具与数据叙事页面。<br>
 *An info-first interface language with Night and Day themes and a single amber accent.*
 
-![版本 v2.7.0](https://img.shields.io/badge/version-v2.7.0-ffb347?style=flat-square&labelColor=111723)
+![版本 v2.8.0](https://img.shields.io/badge/version-v2.8.0-ffb347?style=flat-square&labelColor=111723)
 
 [原则 Principles](#设计原则--principles)&nbsp;· [概览 Overview](#概览--overview)&nbsp;· [目录 Contents](#目录--contents)&nbsp;· [使用 Usage](#使用--usage)&nbsp;· [版本 Versioning](#版本--versioning)
 
@@ -80,8 +80,9 @@ After changing a component or a token, run the checks from the repository root a
 pip install playwright && python3 -m playwright install chromium
 npm install                               # axe-core, tailwindcss
 node tools/class_check.mjs                # bundle.css class names vs Tailwind utilities
+python3 tools/surface_contract_test.py    # surface engine: 117 shared fixtures, golden, manifest
 python3 tools/check_components.py         # 29 previews, Night and Day, 1000 / 390 / 320 px
-python3 tools/page_check_test.py          # page check fixtures
+python3 tools/page_check_test.py          # page_check passes the engine results through
 python3 tools/readme_check.py README.md   # README rules
 ```
 
@@ -111,6 +112,7 @@ design-system/        设计系统本体，与 artifact 的 project/ 一一对�
   *.md                白昼主题、交互、动效、图表、验收、README 规则 · Day, interaction, motion, charts, QA, README rules
 skill/SKILL.md        tight-surface-ui 技能 · The Claude skill
 tools/                组件、页面、类名和 README 检查，文件清单 · Component, page, class-name and README checks, manifest
+  surface/            相邻表面规则的唯一实现与共享契约 · The surface engine and its shared contract
 docs/maintaining.md   版本与同步流程 · Release and sync steps
 CHANGELOG.md          版本记录 · Release notes
 ```
