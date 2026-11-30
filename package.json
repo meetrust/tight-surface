@@ -1,11 +1,11 @@
 {
   "name": "tight-surface",
-  "version": "2.6.4",
+  "version": "2.7.0",
   "private": true,
   "description": "Tight Surface: an info-first interface language with Night and Day themes and a single amber accent.",
   "license": "MIT",
   "scripts": {
-    "check": "node tools/class_check.mjs && python3 tools/check_components.py && python3 tools/readme_check.py README.md"
+    "check": "node tools/class_check.mjs && python3 tools/check_components.py && python3 tools/page_check_test.py && python3 tools/readme_check.py README.md"
   },
   "devDependencies": {
     "axe-core": "4.14.0",

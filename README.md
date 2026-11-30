@@ -9,7 +9,7 @@
 单一琥珀强调、信息优先，<br>用于 AI 应用、开发工具与数据叙事页面。<br>
 *An info-first interface language with Night and Day themes and a single amber accent.*
 
-![版本 v2.6.4](https://img.shields.io/badge/version-v2.6.4-ffb347?style=flat-square&labelColor=111723)
+![版本 v2.7.0](https://img.shields.io/badge/version-v2.7.0-ffb347?style=flat-square&labelColor=111723)
 
 [原则 Principles](#设计原则--principles)&nbsp;· [概览 Overview](#概览--overview)&nbsp;· [目录 Contents](#目录--contents)&nbsp;· [使用 Usage](#使用--usage)&nbsp;· [版本 Versioning](#版本--versioning)
 
@@ -81,12 +81,13 @@ pip install playwright && python3 -m playwright install chromium
 npm install                               # axe-core, tailwindcss
 node tools/class_check.mjs                # bundle.css class names vs Tailwind utilities
 python3 tools/check_components.py         # 29 previews, Night and Day, 1000 / 390 / 320 px
+python3 tools/page_check_test.py          # page check fixtures
 python3 tools/readme_check.py README.md   # README rules
 ```
 
-交付用 Tight Surface 做的页面前，再跑一遍页面检查：占位内容、按钮文案、可见标签、主操作、并排对齐、行长、贴边、空白和章节间距，以及减弱动效、默认可读、可以暂停和动效参数四项动效检查，FAIL 为 0 才交付。
+交付用 Tight Surface 做的页面前，再跑一遍页面检查：占位内容、按钮文案、可见标签、主操作、并排对齐、行长、贴边、空白、章节间距和相邻表面间距，以及减弱动效、默认可读、可以暂停和动效参数四项动效检查，FAIL 为 0 才交付。
 
-Before delivering a page built with Tight Surface, run the page check for leftover placeholders, generic button labels, visible field labels, one primary action per group, row alignment, line length, edge gaps, blank bands and section spacing, plus four motion checks: reduced motion, readable by default, pausable and motion tokens; deliver only with zero FAILs.
+Before delivering a page built with Tight Surface, run the page check for leftover placeholders, generic button labels, visible field labels, one primary action per group, row alignment, line length, edge gaps, blank bands, section spacing and the gap between stacked surfaces, plus four motion checks: reduced motion, readable by default, pausable and motion tokens; deliver only with zero FAILs.
 
 ```bash
 python3 tools/page_check.py path/to/index.html   # or a URL such as http://localhost:5173/
