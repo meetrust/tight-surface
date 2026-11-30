@@ -29,17 +29,26 @@ design rules (Apache-2.0). No code is taken from either.
                 not the only h2 in a bordered or filled box (that is a card title); the space above
                 it is measured to the content in its own column, so a SideToc beside the main
                 column does not count
-  surface-gap   two independent surfaces stacked in one column of <main> (boxes 120 x 32 or larger
-                with a visible top and bottom border: cards, figures, notes, folded items, code
-                blocks) touch (|gap| <= 1px) or overlap, or sit closer than their kind allows:
-                sp-5 at page level between different kinds or groups, 6px between repeated items
-                of one list (more than the 5px a focus ring reaches), sp-2 inside a surface.
-                Pairs are found across borderless wrappers, so a note placed just outside the
-                .stack that spaces the cards above it is caught. Not surfaces: controls, control
-                groups (tablist, toolbar, radiogroup ...) and what is inside them, chips and
-                buttons whose min-height is a fixed height token, table
-                internals, hidden or folded content, absolute / fixed layers; a deliberately
-                joined group carries data-surface-attached
+  surface-gap   the surface rules of design-system/README.md, run by tools/surface/engine.js (the one
+                implementation, shared with LoopLab; contract in tools/surface/README.md). Findings
+                carry the engine's rule ids:
+                  surface-overlap          two independent surfaces intersect on both axes
+                  surface-gap              stacked surfaces touch or sit closer than their kind
+                                           allows: sp-5 between different surfaces or groups,
+                                           sp-2 between repeated items of one declared group or
+                                           list and inside a surface
+                  surface-inline-gap       side-by-side surfaces touch
+                  surface-focus            items of a data-ts-role="control-list" no more than the
+                                           5px a focus ring reaches apart
+                  surface-contract         a declared data-ts-gap missed, a required surface
+                                           missing, an invalid declaration, a missing scan root or
+                                           spacing token (the scan is then blocked)
+                  surface-classification   (WARN) a candidate the engine could not classify, a
+                                           declaration that conflicts with a role, geometry it
+                                           can only approximate
+                The scan root is <main> (--surface-root to change it); dialogs and [data-ts-scope]
+                are scanned as their own roots. --coverage FILE writes every scan's full result
+                (surfaces, exclusions with reasons, pairs, issues) as JSON.
 
   Motion (rules in design-system/motion.md):
   motion-reduce    with prefers-reduced-motion: reduce, an animation or transition still playing
@@ -58,14 +67,18 @@ design rules (Apache-2.0). No code is taken from either.
 
 Usage:  pip install playwright && python3 -m playwright install chromium
         python3 tools/page_check.py <page.html | URL> [--widths 1440,390,320] [--theme day] [--json]
+                                    [--surface-root main] [--coverage scans.json]
 Exit 1 when any check FAILs, 0 otherwise.
 """
 import json, os, sys
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import surface_engine
 
 WIDTHS = [1440, 390, 320]
 CHECKS = ["placeholder", "button-copy", "field-label", "primary", "row-align",
           "line-length", "edge-gap", "blank", "section-gap", "surface-gap"]
+SURFACE_RULES = ["surface-overlap", "surface-gap", "surface-inline-gap", "surface-focus", "surface-contract", "surface-classification"]
 MOTION_CHECKS = ["motion-reduce", "motion-readable", "motion-pause", "motion-token"]
 SETTLE_MS = 1500            # entrance choreography: stagger-max + a few dur, with room to spare
 
@@ -333,64 +346,7 @@ PAGE_JS = r"""
     }
   }
 
-  // ---- surface-gap: the net space between two independent surfaces stacked in one column.
-  // Space between stacked surfaces is owned by a layout container (its gap); a block left outside
-  // the container that spaces its neighbours gets none, and nothing on the page says so.
-  if (want.has('surface-gap')) {
-    const scope = (root === document.body && document.querySelector('main')) || root;
-    const rs = CS(document.documentElement);
-    const tok = (n, d) => { const v = parseFloat(rs.getPropertyValue(n)); return Number.isFinite(v) ? v : d; };
-    const INNER = tok('--sp-2', 8), SURF = tok('--sp-5', 24), REPEAT = 6;   // 6 = focus ring 2px + offset 3px + 1
-    const fixedH = new Set(['--h-tag', '--h-pill', '--h-copy', '--h-filter', '--h-nav-link', '--h-totop', '--h-btn']
-      .map((n) => parseFloat(rs.getPropertyValue(n))).filter(Number.isFinite));
-    // controls and control groups (a segmented tab bar is a control strip, not a content surface)
-    const CONTROL = 'button, input, select, textarea, summary, label, option, [role="button"], [role="radio"], [role="checkbox"], [role="tab"], [role="switch"], [role="option"], [role="slider"], [role="tablist"], [role="toolbar"], [role="radiogroup"], [role="menubar"], [role="menu"], [role="listbox"]';
-    const TABLE = 'table, thead, tbody, tfoot, tr, td, th, caption';
-    const edge = (c, side) => { const col = srgb(c['border' + side + 'Color']); return parseFloat(c['border' + side + 'Width']) > 0 && !/^(none|hidden)$/.test(c['border' + side + 'Style']) && col && col[3] > 0; };
-    const layered = (el) => { for (let e = el; e && e !== scope; e = e.parentElement) if (/^(absolute|fixed)$/.test(CS(e).position)) return true; return false; };
-    const isSurface = (el) => {
-      if (el.matches(TABLE) || el.closest(CONTROL) || el.closest('svg')) return false;
-      if (el.checkVisibility ? !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : !shown(el)) return false;
-      if (folded(el)) return false;
-      const c = CS(el); if (c.display === 'contents' || c.display.startsWith('inline')) return false;
-      const r = el.getBoundingClientRect(); if (r.width < 120 || r.height < 32) return false;
-      if (fixedH.has(parseFloat(c.minHeight))) return false;
-      return edge(c, 'Top') && edge(c, 'Bottom') && (edge(c, 'Left') || edge(c, 'Right')) && !layered(el);
-    };
-    const all = [...scope.querySelectorAll('*')].filter(isSurface), set = new Set(all);
-    const outer = (el) => { for (let e = el.parentElement; e && e !== scope; e = e.parentElement) if (set.has(e)) return e; return scope; };
-    const kind = (el) => el.tagName + (el.classList[0] ? '.' + el.classList[0] : '');
-    const sig = (el) => el.tagName + '.' + [...el.classList].join('.');
-    // repeated items of one list: same kind, and the wrappers right under their common ancestor match (li > a.card)
-    const sameList = (a, b) => {
-      if (kind(a) !== kind(b)) return false;
-      let ca = a; while (ca.parentElement && !ca.parentElement.contains(b)) ca = ca.parentElement;
-      let cb = b; while (cb.parentElement && cb.parentElement !== ca.parentElement) cb = cb.parentElement;
-      return sig(ca) === sig(cb);
-    };
-    const groups = new Map();
-    for (const el of all) { const o = outer(el); if (!groups.has(o)) groups.set(o, []); groups.get(o).push({ el, r: el.getBoundingClientRect() }); }
-    for (const [o, items] of groups) {
-      for (const lo of items) {
-        let up = null;
-        for (const it of items) {
-          if (it === lo || it.r.top >= lo.r.top - 1) continue;
-          const ov = Math.min(it.r.right, lo.r.right) - Math.max(it.r.left, lo.r.left);
-          if (ov < Math.min(it.r.width, lo.r.width) / 2) continue;
-          if (!up || it.r.bottom > up.r.bottom) up = it;
-        }
-        if (!up) continue;
-        const joined = up.el.closest('[data-surface-attached]'); if (joined && joined.contains(lo.el)) continue;
-        const gap = lo.r.top - up.r.bottom, same = sameList(up.el, lo.el);
-        const need = same ? REPEAT : o === scope ? SURF : INNER;
-        const what = same ? '同一列表的重复项' : o === scope ? '页面一级的不同表面' : '表面内部';
-        const g = Math.round(gap * 10) / 10;
-        if (gap < -1) add('surface-gap', 'FAIL', lo.el, `与上方的 ${selOf(up.el)} 重叠 ${-g}px：两块独立表面不能叠在一起`);
-        else if (gap <= 1) add('surface-gap', 'FAIL', lo.el, `与上方的 ${selOf(up.el)} 边框相接（间距 ${g}px）：把两块放进同一个布局容器，由它的 gap 提供间距`);
-        else if (gap < need - 1) add('surface-gap', 'FAIL', lo.el, `与上方的 ${selOf(up.el)} 只隔 ${g}px，${what}至少 ${need}px`);
-      }
-    }
-  }
+  // surface rules live in tools/surface/engine.js (the one implementation); run() calls it after this function
   return out;
 }
 """
@@ -543,29 +499,64 @@ def motion(page, mode, root="body", settle=SETTLE_MS):
     return out
 
 
-def run(page, checks, root="body", links=True):
-    """Run the checks in an already loaded Playwright page; returns a list of findings."""
-    return page.evaluate(PAGE_JS, {"checks": checks, "root": root, "links": links})
+def surface_findings(result):
+    """Turns one engine result (scopes included) into page_check findings; sel is a CSS selector."""
+    out = []
+
+    def walk(r, base):
+        at = lambda i: base if not i or i == ":root" else f"{base} > {i}"
+        for i in r.get("issues", []):
+            where = i.get("b") or i.get("surface") or i.get("container") or i.get("selector")
+            out.append({"check": i["ruleId"], "sev": "FAIL", "sel": i["selector"] if i.get("selector") and not i.get("b") else at(where),
+                        "text": i.get("bLabel") or i.get("label") or "", "msg": i["message"]})
+        for d in r.get("diagnostics", []):
+            out.append({"check": d["ruleId"], "sev": d.get("severity", "WARN"), "sel": at(d.get("surface")), "text": d.get("label") or "", "msg": d["message"]})
+        for sc in r.get("scopes", []):
+            walk(sc, sc["scope"]["id"])
+
+    walk(result, (result.get("scope") or {}).get("id") or result.get("options", {}).get("root") or "body")
+    return out
+
+
+def surface(page, root="main", mode="strict", required=None):
+    """Runs tools/surface/engine.js; returns (full result, findings)."""
+    res = surface_engine.scan(page, root, mode=mode, required=required)
+    return res, surface_findings(res)
+
+
+def run(page, checks, root="body", links=True, surface_root=None, scans=None):
+    """Run the checks in an already loaded Playwright page; returns a list of findings.
+    surface-gap runs the shared engine with surface_root (default: <main> for a whole page, else root);
+    pass a list as scans to collect the engine's full results."""
+    found = page.evaluate(PAGE_JS, {"checks": [c for c in checks if c != "surface-gap"], "root": root, "links": links})
+    if "surface-gap" in checks:
+        res, f = surface(page, surface_root or ("main" if root == "body" else root))
+        if scans is not None:
+            scans.append(res)
+        found += f
+    return found
 
 
 def main():
     args = sys.argv[1:]
     if not args or args[0] in ("-h", "--help"):
         print(__doc__); sys.exit(0)
-    target, widths, theme, as_json = None, WIDTHS, None, False
+    target, widths, theme, as_json, surface_root, coverage = None, WIDTHS, None, False, "main", None
     i = 0
     while i < len(args):
         a = args[i]
         if a == "--widths": widths = [int(x) for x in args[i + 1].split(",")]; i += 2; continue
         if a == "--theme": theme = args[i + 1]; i += 2; continue
         if a == "--json": as_json = True; i += 1; continue
+        if a == "--surface-root": surface_root = args[i + 1]; i += 2; continue
+        if a == "--coverage": coverage = args[i + 1]; i += 2; continue
         target = a; i += 1
     if not target:
         sys.exit("page_check: give a page file or URL")
     url = target if "://" in target else "file://" + os.path.abspath(target)
     if "://" not in target and not os.path.exists(target):
         sys.exit(f"page_check: {target} not found")
-    report = []
+    report, scans = [], []
     with sync_playwright() as p:
         b = p.chromium.launch()
         for w in widths:
@@ -576,8 +567,11 @@ def main():
                 pg.evaluate("t => document.documentElement.setAttribute('data-theme', t)", theme)
             pg.evaluate("() => document.fonts && document.fonts.ready")
             pg.wait_for_timeout(400)
-            for f in run(pg, CHECKS) + motion(pg, "reduce"):
+            mine = []
+            for f in run(pg, CHECKS, surface_root=surface_root, scans=mine) + motion(pg, "reduce"):
                 f["width"] = w; report.append(f)
+            for r in mine:
+                scans.append({"target": target, "width": w, "theme": theme or "night", "browser": f"chromium {b.version}", "result": r})
             pg.close()
             # motion as most people see it: no reduced-motion preference
             pg = b.new_page(viewport={"width": w, "height": 900 if w > 760 else 844})
@@ -594,6 +588,9 @@ def main():
                 f["width"] = w; report.append(f)
             pg.close()
         b.close()
+    if coverage:
+        json.dump({"engineVersion": scans[0]["result"].get("engineVersion") if scans else None, "engineSha256": surface_engine.engine_sha256(), "scans": scans},
+                  open(coverage, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     seen, unique = set(), []
     for f in report:
         k = (f["check"], f["sel"], f["msg"])
@@ -608,7 +605,7 @@ def main():
             n = sum(f["check"] == c and f["sev"] == "FAIL" for f in unique)
             w = sum(f["check"] == c and f["sev"] == "WARN" for f in unique)
             return f"{c} " + (f"{n} FAIL" if n else f"{w} WARN" if w else "PASS")
-        print(" · ".join(mark(c) for c in CHECKS + MOTION_CHECKS))
+        print(" · ".join(mark(c) for c in [c for c in CHECKS if c != "surface-gap"] + SURFACE_RULES + MOTION_CHECKS))
         print(f"{target} · {'/'.join(map(str, widths))}px · {fails} FAIL · {warns} WARN")
     sys.exit(1 if any(f["sev"] == "FAIL" for f in unique) else 0)
 
