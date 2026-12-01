@@ -43,9 +43,9 @@ Tight Surface is a cross-product interface language. One set of tokens and compo
 
 The source version is **v2.8.0**. The repository tag `v2.8.0` identifies the formal release. See [CHANGELOG.md](CHANGELOG.md) for changes and the [surface contract and migration guide](tools/surface/CANDIDATE.md) for the strict gate and consumer integration.
 
-| **11** | **2** | **45** | **28** | **25** |
-|---|---|---|---|---|
-| 设计原则<br><sub>Principles</sub> | 主题<br><sub>Themes</sub> | 颜色 token<br><sub>Colour tokens</sub> | 组件<br><sub>Components</sub> | Kumo 对照页组件<br><sub>Kumo components in the demo</sub> |
+| **11** | **2** | **45** | **28** |
+|---|---|---|---|
+| 原则<br><sub>Principles</sub> | 主题<br><sub>Themes</sub> | 颜色 token<br><sub>Colour tokens</sub> | 组件<br><sub>Components</sub> |
 
 ## 目录 · Contents
 
@@ -54,11 +54,11 @@ The source version is **v2.8.0**. The repository tag `v2.8.0` identifies the for
 | [README.md](design-system/README.md) | 设计原则、文案、颜色、字体、间距、图标、组件选择<br><sub>Principles, copy, colour, type, spacing, icons, component choice</sub> |
 | [day-theme.md](design-system/day-theme.md) | 白昼主题的取值规则与对比度<br><sub>Day theme values and contrast</sub> |
 | [interaction.md](design-system/interaction.md) | 聚焦高亮、指针类型与固定按钮<br><sub>Focus highlight, pointer types and pin toggles</sub> |
-| [motion.md](design-system/motion.md) | 动效参数、八条规则、标准模式与不采用的动效<br><sub>Motion tokens, eight rules, patterns and what is left out</sub> |
-| [charts.md](design-system/charts.md) · [data-viz.md](design-system/data-viz.md) | 原生图表与数据可视化规则<br><sub>Native charts and data visualization rules</sub> |
+| [motion.md](design-system/motion.md) | 动效参数、八条规则、标准模式与反例<br><sub>Motion tokens, eight rules, standard patterns and counterexamples</sub> |
+| [charts.md](design-system/charts.md) · [data-viz.md](design-system/data-viz.md) | 原生图表与数据可视化<br><sub>Native charts and data visualization</sub> |
 | [qa.md](design-system/qa.md) | 交付验收清单，共七组<br><sub>The delivery checklist in seven groups</sub> |
-| [github-readme.md](design-system/github-readme.md) | README 写法与检查脚本<br><sub>README rules and the checker script</sub> |
-| [kumo.md](design-system/kumo.md) | Kumo 应用控件的适配层<br><sub>The Kumo adapter for app controls</sub> |
+| [github-readme.md](design-system/github-readme.md) | README 规范与检查<br><sub>README rules and checks</sub> |
+| [kumo.md](design-system/kumo.md) | Kumo 适配，对照页含 25 个组件<br><sub>Kumo adapter with 25 components in its demo</sub> |
 | [icons](design-system/icons) | Lucide 图标 sprite 与许可声明<br><sub>The Lucide icon sprite and its license</sub> |
 | [components](design-system/components) | 28 个组件的说明与预览<br><sub>Notes and previews for 28 components</sub> |
 | [SKILL.md](skill/SKILL.md) | 同一套规则的 Claude 技能版本<br><sub>The same rules as a Claude skill</sub> |
@@ -76,7 +76,7 @@ Load `tokens.css` first, then `components/bundle.css`; class names and markup ar
 <link rel="stylesheet" href="tight-surface/components/bundle.css">
 ```
 
-交付前按[验收清单](design-system/qa.md)运行页面检查，结果为零项失败后再交付。严格模式按共享契约检查相邻表面间距。
+按[验收清单](design-system/qa.md)运行页面检查，通过后再交付。严格模式按共享契约核验相邻表面间距。
 
 Follow the [QA checklist](design-system/qa.md) and run the page check before delivery. Resolve every failure before delivering. Strict mode checks adjacent surface gaps against the shared contract.
 
