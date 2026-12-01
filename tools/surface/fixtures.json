@@ -3051,7 +3051,7 @@
    "options": {
     "root": "main"
    },
-   "html": "<div class=\"stack lg\"><div class=\"card\">Main A</div><div class=\"note\">Main B</div></div><dialog id=\"portal\" aria-label=\"测试对话框\"><div class=\"card\">Portal A</div><div class=\"note\">Portal B</div></dialog><script>const portal = document.getElementById('portal'); document.body.append(portal); portal.showModal()</script>",
+   "html": "<div class=\"stack lg\"><div class=\"card\">Main A</div><div class=\"note\">Main B</div></div><dialog id=\"portal\" aria-label=\"测试对话框\" style=\"width:320px\"><div class=\"card\">Portal A</div><div class=\"note\">Portal B</div></dialog><script>const portal = document.getElementById('portal'); document.body.append(portal); portal.showModal()</script>",
    "expect": {
     "status": "fail",
     "issues": [],
@@ -3129,7 +3129,7 @@
    "options": {
     "root": "main"
    },
-   "html": "<div class=\"stack lg\"><div class=\"card\">Main A</div><div class=\"note\">Main B</div></div><dialog id=\"portal\" open aria-label=\"测试对话框\"><div class=\"card\">Portal A</div><div class=\"note\">Portal B</div></dialog>",
+   "html": "<div class=\"stack lg\"><div class=\"card\">Main A</div><div class=\"note\">Main B</div></div><dialog id=\"portal\" open aria-label=\"测试对话框\" style=\"width:320px\"><div class=\"card\">Portal A</div><div class=\"note\">Portal B</div></dialog>",
    "expect": {
     "status": "fail",
     "issues": [],
@@ -3890,6 +3890,35 @@
    "qa": [
     "QA-08",
     "QA-14"
+   ]
+  },
+  {
+   "id": "p1-declared-inline-focus-unsafe",
+   "source": "p1:takeover-review",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-5 sp-1\" style=\"display:flex;column-gap:4px\"><a class=\"card\" data-ts-surface=\"card\" href=\"#b\">A</a><div class=\"note\" data-ts-surface=\"note\" id=\"b\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:A->B"
+    ],
+    "surfaces": [
+     "A",
+     "B"
+    ]
+   },
+   "qa": [
+    "QA-06",
+    "QA-10"
    ]
   }
  ],

@@ -1,5 +1,6 @@
 Baseline commit: ab5b4a80e4828572920c2c598c014f7a0bf517b3
 48c5a109fc079499dcd3805ce0ea8a99bc787fed69825f9023efc91d263f2611  tools/surface/engine.js
+ae66b5db9b0cba7f03484bd77debd8f2c9ec371bd89b42c2e6bf454f5b8f32f8  tools/surface/fixtures.json
 Command: python3 tools/surface_contract_test.py --write-golden (isolated copy)
 PASS zip-variant_repeat
 PASS zip-clipped_false_positive
@@ -194,6 +195,8 @@ FAIL takeover-hidden-replaced-is-not-separator
 PASS takeover-visible-replaced-remains-separator
 FAIL p1-nested-scope-once
     scopes 5 != 1
+FAIL p1-declared-inline-focus-unsafe
+    issues ['surface-contract:declared-below-floor:-->-'] != ['surface-focus:focus-unsafe:A->B']
 judge 58 rows · colours 10 rows · chromium 145.0.7632.6
 wrote /private/tmp/tight-surface-p1-baseline.bg6mg4xA/tools/surface/golden.json
-126 / 147 fixture pages pass (failures incl. judge / colour rows: 21)
+126 / 148 fixture pages pass (failures incl. judge / colour rows: 22)
