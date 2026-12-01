@@ -13,8 +13,10 @@ Artifact 里由类型提供的文件（`SKILL.md`、`artifact-type/`、`index.ht
 
 ## 发布一个版本
 
+候选验收和正式发布分别批准。v2.8.0 Candidate 的门禁、固定来源及消费方迁移见[候选表面契约](../tools/surface/CANDIDATE.md)。
+
 1. 在 `design-system/` 里修改；新增或改动的规则同时写进 `skill/SKILL.md`。
-2. 运行 `npm run check`（`tools/class_check.mjs`、`tools/surface_contract_test.py`、`tools/check_components.py`、`tools/page_check_test.py`、`tools/readme_check.py README.md`），全部零问题。
+2. 运行 `npm ci` 和 `npm run check`，再用固定依赖运行同一套 WebKit 共享夹具。需要交付的页面逐主题、视口和作用域通过严格门禁。
 3. 按语义化版本定版本号：在 `CHANGELOG.md` 顶部写本次变化，更新 README 的版本徽章，把 `design-system/design-system.json` 的 `lastChange` 改成本次说明。
 4. 提交，打带说明的标签（`git tag -a v2.4.0 -m "..."`），推送分支和标签。
 5. 同步 artifact：把改动的文件发布到 `project/` 下的同名路径，`design-system.json` 最后发布。
@@ -25,10 +27,10 @@ Artifact 里由类型提供的文件（`SKILL.md`、`artifact-type/`、`index.ht
 
 相邻表面的规则只有一份实现：`tools/surface/engine.js`。page_check、组件预览检查和下游项目（LoopLab）都执行这同一份字节，契约写在 `tools/surface/README.md`。
 
-1. 改规则时先改 `tools/surface/fixtures.json` 里的手写期望，或加新的夹具页面，再改引擎。
-2. 运行 `python3 tools/surface_contract_test.py`：手写期望必须成立；golden 不一致时，先审阅差异，确认是规则本意以后再用 `--write-golden` 重写。
-3. 运行 `python3 tools/surface_contract_test.py --write-manifest`，`manifest.json` 记录引擎、规则集、夹具版本与四个契约文件的 sha256。改了判定就升 `engine.js` 里的 `RULESET_VERSION`，改了结果格式就升 `SCHEMA_VERSION`。
-4. 下游按提交固定这些文件（LoopLab：`node tools/surface-engine.mjs update --source <本仓库检出> --commit <提交>`），各自用自己的适配器跑同一份夹具，结果必须逐字等于 `golden.json`。
+1. 先提交手写期望和新夹具，使用固定旧引擎运行 `python3 tools/surface_contract_test.py --expect-only`。记录真实 Red、引擎与夹具哈希。后续用相同字节的夹具复测。
+2. 确认期望成立，与逐条 Golden 差异核对授权的规则变化。用 Chromium 的 `--write-golden` 更新 Golden。两种浏览器对冻结 Golden 的运行只读。
+3. 运行 `python3 tools/surface_contract_test.py --write-manifest`。判定变化升级规则集，夹具变化升级夹具集，不兼容公共输出变化升级 schema 并附迁移说明。固定发布候选源码后保存原始报告、各命令退出码、引擎哈希与固定提交。
+4. 消费方从已批准的固定上游提交导入契约文件，并用自己的适配器跑同一份夹具。核验 `manifest.json`、标准化 Golden 和 raw schema。
 
 ## 反向同步
 

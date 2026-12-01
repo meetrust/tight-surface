@@ -9,7 +9,7 @@
 单一琥珀强调、信息优先，<br>用于 AI 应用、开发工具与数据叙事页面。<br>
 *An info-first interface language with Night and Day themes and a single amber accent.*
 
-![版本 v2.8.0](https://img.shields.io/badge/version-v2.8.0-ffb347?style=flat-square&labelColor=111723)
+![版本 v2.8.0 Candidate](https://img.shields.io/badge/version-v2.8.0%20Candidate-ffb347?style=flat-square&labelColor=111723)
 
 [原则 Principles](#设计原则--principles)&nbsp;· [概览 Overview](#概览--overview)&nbsp;· [目录 Contents](#目录--contents)&nbsp;· [使用 Usage](#使用--usage)&nbsp;· [版本 Versioning](#版本--versioning)
 
@@ -77,13 +77,11 @@ Load `tokens.css` first, then `components/bundle.css`; class names and markup ar
 After changing a component or a token, run the checks from the repository root and commit only when they report zero problems:
 
 ```bash
-pip install playwright && python3 -m playwright install chromium
-npm install                               # axe-core, tailwindcss
-node tools/class_check.mjs                # bundle.css class names vs Tailwind utilities
-python3 tools/surface_contract_test.py    # surface engine: shared fixtures, golden, manifest
-python3 tools/check_components.py         # 29 previews, Night and Day, 1000 / 390 / 320 px
-python3 tools/page_check_test.py          # page_check passes the engine results through
-python3 tools/readme_check.py README.md   # README rules
+python3 -m pip install -r tools/surface/requirements.txt
+python3 -m playwright install chromium webkit
+npm ci
+npm run check
+python3 tools/surface_contract_test.py --browser webkit
 ```
 
 交付用 Tight Surface 做的页面前，再跑一遍页面检查：占位内容、按钮文案、可见标签、主操作、并排对齐、行长、贴边、空白、章节间距和相邻表面间距，以及减弱动效、默认可读、可以暂停和动效参数四项动效检查，FAIL 为 0 才交付。
@@ -92,9 +90,14 @@ Before delivering a page built with Tight Surface, run the page check for leftov
 
 ```bash
 python3 tools/page_check.py path/to/index.html   # or a URL such as http://localhost:5173/
+python3 tools/page_check.py path/to/index.html --strict-surface --surface-root main
 ```
 
 ## 版本 · Versioning
+
+当前分支为 **v2.8.0 Candidate**，正式版本为 **v2.7.0**。严格门禁和消费方接入见[候选表面契约](tools/surface/CANDIDATE.md)。
+
+This branch is **v2.8.0 Candidate**. The released version is **v2.7.0**. See the [candidate surface contract](tools/surface/CANDIDATE.md) for the strict gate and adapter migration.
 
 版本号遵循语义化版本：新增或修改规则和组件升次版本号，修正升修订号，删除或改名 token 升主版本号。每个版本的变化写在 [CHANGELOG.md](CHANGELOG.md)，同步到 Design System artifact 和技能的步骤见[维护与同步](docs/maintaining.md)。
 

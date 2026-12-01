@@ -35,7 +35,7 @@ SURFACE = os.path.join(HERE, "surface")
 FIXTURES = os.path.join(SURFACE, "fixtures.json")
 GOLDEN = os.path.join(SURFACE, "golden.json")
 MANIFEST = os.path.join(SURFACE, "manifest.json")
-CONTRACT_FILES = ["engine.js", "fixtures.json", "golden.json", "README.md"]
+CONTRACT_FILES = ["engine.js", "fixtures.json", "golden.json", "README.md", "CANDIDATE.md"]
 VERSION_CONSTANTS = {
     "schemaVersion": "SCHEMA_VERSION",
     "engineVersion": "ENGINE_VERSION",
@@ -239,7 +239,7 @@ def run(fx, golden, versions, write_golden=False, out=None, *, browser_name="chr
     if raw_out:
         with open(raw_out, "w", encoding="utf-8") as file:
             json.dump(raw_results, file, ensure_ascii=False, indent=1, sort_keys=True)
-    if write_golden:
+    if write_golden and not (case_failures or failures):
         json.dump(results["cases"], open(GOLDEN, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
         print(f"wrote {GOLDEN}")
     if out:

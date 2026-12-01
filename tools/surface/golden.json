@@ -291,7 +291,7 @@
   "mode": "strict",
   "pairs": [],
   "scopes": [],
-  "status": "not-applicable",
+  "status": "pass",
   "surfaces": [],
   "unclassified": []
  },
@@ -373,7 +373,14 @@
  "new-declared-24-at-23": {
   "diagnostics": [],
   "excluded": [],
-  "issues": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-gap",
+    "verdict": "too-close"
+   }
+  ],
   "mode": "strict",
   "pairs": [
    {
@@ -383,11 +390,11 @@
     "gap": 23,
     "need": 24,
     "relation": "independent",
-    "verdict": "declared"
+    "verdict": "too-close"
    }
   ],
   "scopes": [],
-  "status": "pass",
+  "status": "fail",
   "surfaces": [
    {
     "group": null,
@@ -3125,6 +3132,1382 @@
   ],
   "unclassified": []
  },
+ "p2-ambiguous-native-li": {
+  "diagnostics": [
+   {
+    "label": "Item",
+    "reason": null,
+    "ruleId": "surface-contract",
+    "verdict": "ambiguous-list-member"
+   }
+  ],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 24,
+    "need": 8,
+    "relation": "repeat",
+    "verdict": "ok"
+   },
+   {
+    "a": "B",
+    "axis": "block",
+    "b": "C",
+    "gap": 24,
+    "need": 8,
+    "relation": "repeat",
+    "verdict": "ok"
+   }
+  ],
+  "scopes": [],
+  "status": "review",
+  "surfaces": [
+   {
+    "group": "card",
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": "card",
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": "card",
+    "label": "C",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-block-positive-one": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 1,
+    "need": null,
+    "relation": "independent",
+    "verdict": "attached-seam"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-corner-collision": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-overlap",
+    "verdict": "overlap"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "2d",
+    "b": "B",
+    "gap": -2,
+    "need": null,
+    "relation": "independent",
+    "verdict": "overlap"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-inline-reverse": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Left",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Right",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-insufficient-visible-width": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-overlap",
+    "verdict": "overlap"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "2d",
+    "b": "B",
+    "gap": -3,
+    "need": null,
+    "relation": "independent",
+    "verdict": "overlap"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-non-adjacent-member": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-overlap",
+    "verdict": "overlap"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "2d",
+    "b": "B",
+    "gap": -4,
+    "need": null,
+    "relation": "independent",
+    "verdict": "overlap"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-projection-at-half": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-projection-under-half": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-overlap",
+    "verdict": "overlap"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "2d",
+    "b": "B",
+    "gap": -2,
+    "need": null,
+    "relation": "independent",
+    "verdict": "overlap"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-transparent-overlap": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-overlap",
+    "verdict": "overlap"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "2d",
+    "b": "B",
+    "gap": -2,
+    "need": null,
+    "relation": "independent",
+    "verdict": "overlap"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-transparent-touch": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-gap",
+    "verdict": "touching"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 0,
+    "need": 24,
+    "relation": "independent",
+    "verdict": "touching"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-visible-perceptual-color": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-visible-semi-transparent": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-attached-visible-wide-gamut": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-control-geometry-and-review": {
+  "diagnostics": [
+   {
+    "label": "Unclassified",
+    "reason": "background-only",
+    "ruleId": "surface-classification",
+    "verdict": "unclassified"
+   }
+  ],
+  "excluded": [
+   {
+    "label": "FirstSecond",
+    "reason": "role-control-list"
+   },
+   {
+    "label": "First",
+    "reason": "control-row"
+   },
+   {
+    "label": "Second",
+    "reason": "control-row"
+   }
+  ],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [],
+  "scopes": [],
+  "status": "review",
+  "surfaces": [],
+  "unclassified": [
+   {
+    "label": "Unclassified",
+    "reason": "background-only"
+   }
+  ]
+ },
+ "p2-control-inline-duplicate-labels": {
+  "diagnostics": [],
+  "excluded": [
+   {
+    "label": "ActionAction",
+    "reason": "role-control-list"
+   },
+   {
+    "label": "Action",
+    "reason": "control-row"
+   },
+   {
+    "label": "Action",
+    "reason": "control-row"
+   }
+  ],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [],
+  "unclassified": []
+ },
+ "p2-control-one": {
+  "diagnostics": [],
+  "excluded": [
+   {
+    "label": "Action",
+    "reason": "control-row"
+   },
+   {
+    "label": "Action",
+    "reason": "role-control-list"
+   }
+  ],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [],
+  "scopes": [],
+  "status": "not-applicable",
+  "surfaces": [],
+  "unclassified": []
+ },
+ "p2-control-zero": {
+  "diagnostics": [],
+  "excluded": [
+   {
+    "label": "",
+    "reason": "role-control-list"
+   }
+  ],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [],
+  "scopes": [],
+  "status": "not-applicable",
+  "surfaces": [],
+  "unclassified": []
+ },
+ "p2-declared-collision-retained": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-contract",
+    "verdict": "gap-mismatch"
+   },
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-overlap",
+    "verdict": "overlap"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "2d",
+    "b": "B",
+    "gap": -2,
+    "need": null,
+    "relation": "independent",
+    "verdict": "overlap"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-declared-focus-at-five": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-focus",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "inline",
+    "b": "B",
+    "gap": 5,
+    "need": 5,
+    "relation": "independent",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-declared-wrapper-retains-independent-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-gap",
+    "verdict": "too-close"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 7,
+    "need": 24,
+    "relation": "independent",
+    "verdict": "too-close"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": "card",
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-independent-23-declared": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-gap",
+    "verdict": "too-close"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 23,
+    "need": 24,
+    "relation": "independent",
+    "verdict": "too-close"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-independent-23-unmarked": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-gap",
+    "verdict": "too-close"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 23,
+    "need": 24,
+    "relation": "independent",
+    "verdict": "too-close"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-independent-above-upper-target": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-contract",
+    "verdict": "gap-mismatch"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 25.1,
+    "need": 24,
+    "relation": "independent",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-independent-at-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 24,
+    "need": 24,
+    "relation": "independent",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-independent-at-upper-target": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 25,
+    "need": 24,
+    "relation": "independent",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-independent-below-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-gap",
+    "verdict": "too-close"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 23.9,
+    "need": 24,
+    "relation": "independent",
+    "verdict": "too-close"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-independent-inline-no-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "inline",
+    "b": "B",
+    "gap": 3,
+    "need": 4,
+    "relation": "independent",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-independent-near-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 23.9,
+    "need": 24,
+    "relation": "independent",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-nested-block-below-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-gap",
+    "verdict": "too-close"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 7,
+    "need": 8,
+    "relation": "nested",
+    "verdict": "too-close"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Outer",
+    "source": "declared",
+    "type": "panel"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-nested-inline-near-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "inline",
+    "b": "B",
+    "gap": 7.9,
+    "need": 8,
+    "relation": "nested",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Outer",
+    "source": "declared",
+    "type": "panel"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-repeat-7-declared": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-gap",
+    "verdict": "too-close"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 7,
+    "need": 8,
+    "relation": "repeat",
+    "verdict": "too-close"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": "card",
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": "card",
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-repeat-above-upper-target": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-contract",
+    "verdict": "gap-mismatch"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 9.1,
+    "need": 8,
+    "relation": "repeat",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": "card",
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": "card",
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-repeat-at-floor-unused-inline": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 8,
+    "need": 8,
+    "relation": "repeat",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": "card",
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": "card",
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-repeat-at-upper-target": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 9,
+    "need": 8,
+    "relation": "repeat",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": "card",
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": "card",
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-repeat-below-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-gap",
+    "verdict": "too-close"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 7.9,
+    "need": 8,
+    "relation": "repeat",
+    "verdict": "too-close"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": "card",
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": "card",
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-repeat-inline-below-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "A",
+    "b": "B",
+    "ruleId": "surface-inline-gap",
+    "verdict": "too-close"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "inline",
+    "b": "B",
+    "gap": 7,
+    "need": 8,
+    "relation": "repeat",
+    "verdict": "too-close"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": "card",
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": "card",
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-repeat-inline-near-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "inline",
+    "b": "B",
+    "gap": 7.9,
+    "need": 8,
+    "relation": "repeat",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": "card",
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": "card",
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-repeat-near-floor": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "A",
+    "axis": "block",
+    "b": "B",
+    "gap": 7.9,
+    "need": 8,
+    "relation": "repeat",
+    "verdict": "declared"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": "card",
+    "label": "A",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": "card",
+    "label": "B",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "p2-strict-used-optional-token-missing": {
+  "issues": [
+   "surface-contract:tokens-missing"
+  ],
+  "mode": "strict",
+  "status": "blocked",
+  "statusReason": "tokens-missing"
+ },
  "review-declared-display-contents-touch": {
   "diagnostics": [],
   "excluded": [],
@@ -3502,7 +4885,7 @@
   "mode": "strict",
   "pairs": [],
   "scopes": [],
-  "status": "not-applicable",
+  "status": "pass",
   "surfaces": [],
   "unclassified": []
  },

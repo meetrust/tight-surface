@@ -1,0 +1,6 @@
+# Browser driver for the shared contract and component and page checks.
+playwright==1.65.1
+greenlet==3.5.6
+# Markdown parser for tools/readme_preview.py.
+markdown-it-py==4.0.0
+mdurl==0.1.2

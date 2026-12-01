@@ -68,17 +68,25 @@ design rules (Apache-2.0). No code is taken from either.
 Usage:  pip install playwright && python3 -m playwright install chromium
         python3 tools/page_check.py <page.html | URL> [--widths 1440,390,320] [--theme day] [--json]
                                     [--surface-root main] [--coverage scans.json]
-Exit 1 when any check FAILs, 0 otherwise.
+        Add --strict-surface to gate surface geometry in every view and discovered scope.
+        --theme day,night scans both themes; --surface-required SELECTOR is repeatable.
+        --allow-surface-na REASON accepts observed not-applicable scopes with recorded evidence.
+The default check exits 1 on FAIL. The strict gate also rejects blocked, review and unapproved N/A.
+Invalid command-line options exit 2.
 """
-import json, os, sys
-from playwright.sync_api import sync_playwright
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import surface_engine
 
 WIDTHS = [1440, 390, 320]
 CHECKS = ["placeholder", "button-copy", "field-label", "primary", "row-align",
           "line-length", "edge-gap", "blank", "section-gap", "surface-gap"]
-SURFACE_RULES = ["surface-overlap", "surface-gap", "surface-inline-gap", "surface-focus", "surface-contract", "surface-classification"]
 MOTION_CHECKS = ["motion-reduce", "motion-readable", "motion-pause", "motion-token"]
 SETTLE_MS = 1500            # entrance choreography: stagger-max + a few dur, with room to spare
 
@@ -500,21 +508,13 @@ def motion(page, mode, root="body", settle=SETTLE_MS):
 
 
 def surface_findings(result):
-    """Turns one engine result (scopes included) into page_check findings; sel is a CSS selector."""
+    """Use the engine's verified, document-absolute CSS selector for each located finding."""
     out = []
-
-    def walk(r, base):
-        at = lambda i: base if not i or i == ":root" else f"{base} > {i}"
-        for i in r.get("issues", []):
-            where = i.get("b") or i.get("surface") or i.get("container") or i.get("selector")
-            out.append({"check": i["ruleId"], "sev": "FAIL", "sel": i["selector"] if i.get("selector") and not i.get("b") else at(where),
-                        "text": i.get("bLabel") or i.get("label") or "", "msg": i["message"]})
-        for d in r.get("diagnostics", []):
-            out.append({"check": d["ruleId"], "sev": d.get("severity", "WARN"), "sel": at(d.get("surface")), "text": d.get("label") or "", "msg": d["message"]})
-        for sc in r.get("scopes", []):
-            walk(sc, sc["scope"]["id"])
-
-    walk(result, (result.get("scope") or {}).get("id") or result.get("options", {}).get("root") or "body")
+    for issue in (*result["issues"], *result["diagnostics"]):
+        out.append({"check": issue["ruleId"], "sev": issue["severity"], "sel": issue.get("nodeSelector") or "",
+                    "text": issue.get("bLabel") or issue.get("label") or "", "msg": issue["message"]})
+    for scope in result["scopes"]:
+        out.extend(surface_findings(scope))
     return out
 
 
@@ -524,91 +524,229 @@ def surface(page, root="main", mode="strict", required=None):
     return res, surface_findings(res)
 
 
-def run(page, checks, root="body", links=True, surface_root=None, scans=None):
-    """Run the checks in an already loaded Playwright page; returns a list of findings.
-    surface-gap runs the shared engine with surface_root (default: <main> for a whole page, else root);
-    pass a list as scans to collect the engine's full results."""
+def run(page, checks, root="body", links=True, surface_root=None, scans=None, surface_required=None):
+    """Run checks on a loaded page and optionally collect the full surface result in scans."""
     found = page.evaluate(PAGE_JS, {"checks": [c for c in checks if c != "surface-gap"], "root": root, "links": links})
     if "surface-gap" in checks:
-        res, f = surface(page, surface_root or ("main" if root == "body" else root))
+        selector = surface_root if surface_root is not None else ("main" if root == "body" else root)
+        res, findings = surface(page, selector, required=surface_required)
         if scans is not None:
             scans.append(res)
-        found += f
+        found.extend(findings)
     return found
 
 
+# A successful scope does not hide a different scope in which the rules were inapplicable.
+SURFACE_STATUS_ORDER = ["pass", "not-applicable", "review", "fail", "blocked"]
+
+
+def surface_status(statuses):
+    return max(statuses, key=SURFACE_STATUS_ORDER.index)
+
+
+def scope_results(result, na_reason=None, parent_id=None):
+    scope = result.get("scope") or {}
+    scope_id = scope.get("id")
+    status = result["scopeStatus"]
+    scanned = result.get("coverage")
+    evidence = None
+    if status == "not-applicable" and scanned is not None and na_reason:
+        evidence = {"reason": na_reason, "candidateCount": scanned["candidates"],
+                    "surfaceCount": len(scanned["surfaces"]), "pairCount": scanned["pairCount"],
+                    "controlPairCount": scanned["controlPairCount"], "executedRules": scanned["executedRules"],
+                    "declaredContainers": scanned["declaredContainers"]}
+    entry = {"id": scope_id, "parentId": parent_id, "status": status, "aggregateStatus": result["status"],
+             "gatePassed": status == "pass" or evidence is not None}
+    if evidence is not None:
+        entry["notApplicableEvidence"] = evidence
+    yield entry
+    for child in result["scopes"]:
+        yield from scope_results(child, na_reason, scope_id)
+
+
+def scan_record(target, viewport, theme_requested, theme, browser, result, na_reason=None):
+    scopes = list(scope_results(result, na_reason))
+    status_reason = result.get("statusReason")
+    if result["mode"] != "strict":
+        status_reason = "strict-mode-required"
+    elif not status_reason and theme_requested is not None and theme != theme_requested:
+        status_reason = "theme-mismatch"
+    status = "blocked" if status_reason else surface_status([scope["status"] for scope in scopes])
+    return {"target": target, **viewport, "themeRequested": theme_requested, "theme": theme,
+            "browser": f"chromium {browser.version}", "status": status, "statusReason": status_reason,
+            "gatePassed": not status_reason and all(scope["gatePassed"] for scope in scopes),
+            "scopes": scopes, "result": result}
+
+
+def nonempty(value):
+    if not value.strip():
+        raise argparse.ArgumentTypeError("must not be empty")
+    return value.strip()
+
+
+def parse_widths(value):
+    try:
+        widths = list(dict.fromkeys(int(part) for part in value.split(",")))
+        if any(width <= 0 for width in widths):
+            raise ValueError
+    except ValueError:
+        raise argparse.ArgumentTypeError("expected a comma-separated list of positive CSS pixel widths") from None
+    return widths
+
+
+def parse_themes(value):
+    themes = [part.strip() for part in value.split(",")]
+    if any(theme not in {"day", "night"} for theme in themes):
+        raise argparse.ArgumentTypeError("expected day, night, or day,night")
+    return themes
+
+
+def load_page(page, url, theme_requested, reduced_motion, settle):
+    page.emulate_media(reduced_motion=reduced_motion)
+    page.goto(url, wait_until="load")
+    if theme_requested:
+        page.evaluate("t => document.documentElement.setAttribute('data-theme', t)", theme_requested)
+    page.evaluate("() => document.fonts && document.fonts.ready")
+    page.wait_for_timeout(settle)
+
+
+def scan_views(args, url):
+    findings, scans = [], []
+    themes = dict.fromkeys(theme for batch in args.theme for theme in batch) if args.theme else [None]
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        for theme_requested in themes:
+            for width in args.widths:
+                viewport = {"width": width, "height": 900 if width > 760 else 844}
+                with browser.new_page(viewport=viewport) as page:
+                    if args.strict_surface:
+                        load_page(page, url, theme_requested, "no-preference", SETTLE_MS)
+                        result, hits = surface(page, args.surface_root, required=args.surface_required)
+                    else:
+                        load_page(page, url, theme_requested, "reduce", 400)
+                        raw = []
+                        hits = run(page, CHECKS, surface_root=args.surface_root, scans=raw,
+                                   surface_required=args.surface_required) + motion(page, "reduce")
+                        result = raw[0]
+                    theme = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+                view = scan_record(args.target, viewport, theme_requested, theme, browser, result, args.allow_surface_na)
+                scans.append(view)
+                if not args.strict_surface:
+                    with browser.new_page(viewport=viewport) as page:
+                        load_page(page, url, theme_requested, "no-preference", SETTLE_MS)
+                        hits.extend(motion(page, "readable"))
+                        if width == args.widths[0]:
+                            hits.extend(motion(page, "token") + motion(page, "pause"))
+                # Deduplicate within this view only, so another viewport or theme retains its finding.
+                unique = {}
+                for finding in hits:
+                    key = (finding["check"], finding["sev"], finding["sel"], finding["msg"])
+                    unique.setdefault(key, finding)
+                findings.extend(dict(f, width=width, theme=theme) for f in unique.values())
+        browser.close()
+    return findings, scans
+
+
+def print_finding(finding):
+    print(f"{finding['sev']} {finding['check']} · {finding['width']}px · "
+          f"{finding['theme'] or '(data-theme absent)'} · {finding['sel']} “{finding['text']}” · {finding['msg']}")
+
+
+def print_strict(report, target):
+    for finding in report["findings"]:
+        print_finding(finding)
+    for scan in report["scans"]:
+        theme = scan["theme"] or "(data-theme absent)"
+        heading = f"{scan['width']}px · {theme} · {scan['status'].upper()}"
+        if scan["statusReason"]:
+            heading += f" ({scan['statusReason']})"
+        print(heading)
+        if scan["statusReason"] == "theme-mismatch":
+            print(f"  Requested data-theme {scan['themeRequested']} but observed {theme}")
+        for scope in scan["scopes"]:
+            root = scope["id"] or scan["result"]["options"]["root"]
+            message = f"  {root} · {scope['status'].upper()}"
+            if scope.get("notApplicableEvidence"):
+                message += f" · allowed ({scope['notApplicableEvidence']['reason']})"
+            print(message)
+    gate = "gate passed" if report["gatePassed"] else "gate failed"
+    print(f"{target} · strict surface {gate} · {report['status'].upper()}")
+
+
+def print_legacy(findings, scans, args):
+    for finding in findings:
+        print_finding(finding)
+    fails = sum(f["sev"] == "FAIL" for f in findings)
+    warns = len(findings) - fails
+    surface = "/".join(dict.fromkeys(s["status"].upper() for s in scans))
+
+    def mark(check):
+        n = sum(f["check"] == check and f["sev"] == "FAIL" for f in findings)
+        w = sum(f["check"] == check and f["sev"] == "WARN" for f in findings)
+        return f"{check} " + (f"{n} FAIL" if n else f"{w} WARN" if w else "PASS")
+
+    print(" · ".join([*(mark(c) for c in CHECKS if c != "surface-gap"),
+                     f"surface {surface}", *(mark(c) for c in MOTION_CHECKS)]))
+    print(f"{args.target} · {'/'.join(map(str, args.widths))}px · {fails} FAIL · {warns} WARN")
+
+
 def main():
-    args = sys.argv[1:]
-    if not args or args[0] in ("-h", "--help"):
-        print(__doc__); sys.exit(0)
-    target, widths, theme, as_json, surface_root, coverage = None, WIDTHS, None, False, "main", None
-    i = 0
-    while i < len(args):
-        a = args[i]
-        if a == "--widths": widths = [int(x) for x in args[i + 1].split(",")]; i += 2; continue
-        if a == "--theme": theme = args[i + 1]; i += 2; continue
-        if a == "--json": as_json = True; i += 1; continue
-        if a == "--surface-root": surface_root = args[i + 1]; i += 2; continue
-        if a == "--coverage": coverage = args[i + 1]; i += 2; continue
-        target = a; i += 1
-    if not target:
-        sys.exit("page_check: give a page file or URL")
-    url = target if "://" in target else "file://" + os.path.abspath(target)
-    if "://" not in target and not os.path.exists(target):
-        sys.exit(f"page_check: {target} not found")
-    report, scans = [], []
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        for w in widths:
-            pg = b.new_page(viewport={"width": w, "height": 900 if w > 760 else 844})
-            pg.emulate_media(reduced_motion="reduce")
-            pg.goto(url, wait_until="load")
-            if theme:
-                pg.evaluate("t => document.documentElement.setAttribute('data-theme', t)", theme)
-            pg.evaluate("() => document.fonts && document.fonts.ready")
-            pg.wait_for_timeout(400)
-            mine = []
-            for f in run(pg, CHECKS, surface_root=surface_root, scans=mine) + motion(pg, "reduce"):
-                f["width"] = w; report.append(f)
-            for r in mine:
-                scans.append({"target": target, "width": w, "theme": theme or "night", "browser": f"chromium {b.version}", "result": r})
-            pg.close()
-            # motion as most people see it: no reduced-motion preference
-            pg = b.new_page(viewport={"width": w, "height": 900 if w > 760 else 844})
-            pg.emulate_media(reduced_motion="no-preference")
-            pg.goto(url, wait_until="load")
-            if theme:
-                pg.evaluate("t => document.documentElement.setAttribute('data-theme', t)", theme)
-            pg.evaluate("() => document.fonts && document.fonts.ready")
-            pg.wait_for_timeout(SETTLE_MS)
-            found = motion(pg, "readable")
-            if w == widths[0]:
-                found += motion(pg, "token") + motion(pg, "pause")
-            for f in found:
-                f["width"] = w; report.append(f)
-            pg.close()
-        b.close()
-    if coverage:
-        json.dump({"engineVersion": scans[0]["result"].get("engineVersion") if scans else None, "engineSha256": surface_engine.engine_sha256(), "scans": scans},
-                  open(coverage, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    seen, unique = set(), []
-    for f in report:
-        k = (f["check"], f["sel"], f["msg"])
-        if k not in seen: seen.add(k); unique.append(f)
-    if as_json:
-        print(json.dumps(unique, ensure_ascii=False, indent=1))
+    parser = argparse.ArgumentParser(description="Check a rendered page against the Tight Surface rules.",
+                                     allow_abbrev=False)
+    parser.add_argument("target", help="local HTML file or URL")
+    parser.add_argument("--widths", type=parse_widths, default=WIDTHS, help="CSS px widths (default 1440,390,320)")
+    parser.add_argument("--theme", action="append", type=parse_themes, help="day, night, or day,night")
+    parser.add_argument("--json", action="store_true", help="write findings or the strict report as JSON")
+    parser.add_argument("--surface-root", type=nonempty, default="main", help="scan-root CSS selector (default main)")
+    parser.add_argument("--surface-required", type=nonempty, metavar="SELECTOR", action="append",
+                        help="require every matched surface instance; repeat for multiple selectors")
+    parser.add_argument("--coverage", type=Path, help="write raw scan coverage and per-view statuses as JSON")
+    parser.add_argument("--strict-surface", action="store_true", help="gate every surface scan and discovered scope")
+    parser.add_argument("--allow-surface-na", type=nonempty, metavar="REASON",
+                        help="accept measured N/A scopes with this documented reason")
+    if len(sys.argv) == 1:
+        parser.print_help()
+        return 0
+    args = parser.parse_args()
+    if args.allow_surface_na and not args.strict_surface:
+        parser.error("--allow-surface-na requires --strict-surface")
+    path = Path(args.target)
+    if "://" in args.target:
+        url = args.target
+    elif path.is_file():
+        url = path.absolute().as_uri()
     else:
-        for f in unique:
-            print(f"{f['sev']} {f['check']} · {f['width']}px · {f['sel']} “{f['text']}” · {f['msg']}")
-        fails = sum(f["sev"] == "FAIL" for f in unique); warns = len(unique) - fails
-        def mark(c):
-            n = sum(f["check"] == c and f["sev"] == "FAIL" for f in unique)
-            w = sum(f["check"] == c and f["sev"] == "WARN" for f in unique)
-            return f"{c} " + (f"{n} FAIL" if n else f"{w} WARN" if w else "PASS")
-        print(" · ".join(mark(c) for c in [c for c in CHECKS if c != "surface-gap"] + SURFACE_RULES + MOTION_CHECKS))
-        print(f"{target} · {'/'.join(map(str, widths))}px · {fails} FAIL · {warns} WARN")
-    sys.exit(1 if any(f["sev"] == "FAIL" for f in unique) else 0)
+        parser.exit(1, f"page_check: {args.target} not found\n")
+    try:
+        findings, scans = scan_views(args, url)
+    except PlaywrightError as error:
+        parser.exit(1, f"page_check: {error}\n")
+    report = {"schemaVersion": 1 if args.strict_surface else 2,
+              "engineVersion": scans[0]["result"]["engineVersion"],
+              "engineSha256": surface_engine.engine_sha256(), "scans": scans}
+    if args.strict_surface:
+        report.update(status=surface_status([scan["status"] for scan in scans]),
+                      gatePassed=all(scan["gatePassed"] for scan in scans), findings=findings)
+    if args.coverage:
+        try:
+            with args.coverage.open("w", encoding="utf-8") as output:
+                json.dump(report, output, ensure_ascii=False, indent=1)
+                output.write("\n")
+        except OSError as error:
+            parser.exit(1, f"page_check: cannot write coverage: {error}\n")
+    if args.strict_surface:
+        if args.json:
+            print(json.dumps(report, ensure_ascii=False, indent=1))
+        else:
+            print_strict(report, args.target)
+        return int(not report["gatePassed"])
+    if args.json:
+        print(json.dumps([{key: value for key, value in f.items() if key != "theme"} for f in findings],
+                         ensure_ascii=False, indent=1))
+    else:
+        print_legacy(findings, scans, args)
+    return int(any(f["sev"] == "FAIL" for f in findings))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
