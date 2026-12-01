@@ -80,7 +80,7 @@ After changing a component or a token, run the checks from the repository root a
 pip install playwright && python3 -m playwright install chromium
 npm install                               # axe-core, tailwindcss
 node tools/class_check.mjs                # bundle.css class names vs Tailwind utilities
-python3 tools/surface_contract_test.py    # surface engine: 117 shared fixtures, golden, manifest
+python3 tools/surface_contract_test.py    # surface engine: shared fixtures, golden, manifest
 python3 tools/check_components.py         # 29 previews, Night and Day, 1000 / 390 / 320 px
 python3 tools/page_check_test.py          # page_check passes the engine results through
 python3 tools/readme_check.py README.md   # README rules

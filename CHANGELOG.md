@@ -15,7 +15,7 @@
 本版本里的间距与容差规则是工程决策，需要维护者批准后才算定稿（见 PR 说明里的决策清单）。
 
 ### 新增
-- `tools/surface/engine.js`：相邻表面规则的唯一实现。page_check、组件预览检查、下游项目都执行这同一份字节。契约写在 `tools/surface/README.md`，主要内容：
+- `tools/surface/engine.js`：相邻表面规则的唯一实现。page_check 和组件预览检查执行这份字节，消费方可按提交固定并验证同一份实现。契约写在 `tools/surface/README.md`，主要内容：
   - 分类：先看声明，再看推断。声明用 `data-ts-surface` 类型、`data-ts-role` 角色、`data-ts-repeat-group` 重复组、`data-ts-gap` 容器间距、`data-ts-scope` 与对话框作用域。推断不了的候选列为未分类，不静默消失。
   - 二维重叠：任意两块独立表面不得在两个轴上相交（`surface-overlap`）。
   - 纵向与横向间距：`surface-gap`、`surface-inline-gap`。
@@ -24,8 +24,8 @@
   - 可见性与裁剪按可见盒计算，颜色透明度读浏览器实际绘制的像素。
   - 缺扫描根、缺间距 Token 时状态为 `blocked`。
   - 每次扫描输出候选、排除理由、配对、问题与状态。
-- `tools/surface/fixtures.json`：117 个夹具页面，每个都有手写期望和对应的审查编号。另有阈值边界 58 行、颜色 10 行。来源：
-  - 独立复核的 20 个场景，原样保留；其中 12 个另加声明版；
+- `tools/surface/fixtures.json`：PR #3 原候选有 117 个夹具页面，每个都有手写期望和对应的审查编号。另有阈值边界 58 行、颜色 10 行。来源：
+  - 独立复核的 20 个场景保留原始 HTML，并加入 12 个声明对照和 1 个原始 Token 缺失对照；
   - v2.7.0 的 20 个夹具页面（LoopLab 旧检测器的 17 条用例与它们一一对应）；
   - 64 个新的边界页面。
 - `tools/surface/golden.json`：每个夹具的完整标准化输出，Python 与 TypeScript 两个适配器都必须逐字一致。
@@ -53,13 +53,14 @@
   - Icon 图标格、ElementTile 课程元素格、ThinkingTrace 的两个示例：声明为重复组；
   - StatTile 的数据条、Cover：声明为表面。
 - 引擎去掉两个未使用的 `catch` 绑定。
+- 候选独立审查后增加 31 个回归夹具。修复主区外对话框及嵌套扫描、Required 逐实例核验、声明间距和重复组所有权，以及贴合接缝、控件列表和裁剪。共享规则集与夹具集升为 2。
 
 ### 文档
 - 设计说明“间距与布局”、验收清单“相邻表面”、技能：改写为上述规则，并加一条“重复项要声明”。
 - `docs/maintaining.md`：加“表面检测核心”一节，说明改规则的顺序（先夹具、再引擎、审 golden、更新 manifest）与下游同步方式。
 
 ### 验收
-- 见 PR 说明与 LoopLab 的研发记录 `docs/ui-layout-hardening.md`（原始日志、真实旧实现的 Red、两端标准化输出、全站覆盖）。
+- 接续分支的 148 个夹具、跨浏览器验证、真实 Red / Green 日志和待批准事项见 [P1 加固记录](docs/surface-gap-hardening-p1.md)。
 
 ## [2.7.0] · 2026-11-30
 

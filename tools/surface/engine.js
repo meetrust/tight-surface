@@ -22,7 +22,7 @@
 
   const SCHEMA_VERSION = 1;
   const ENGINE_VERSION = "1.0.0";
-  const RULESET_VERSION = "1";
+  const RULESET_VERSION = "2";
   const EPS = 1; // geometry tolerance in CSS px: |gap| <= EPS is touching; a declared target t accepts [t - EPS, t + EPS]
   const FLOOR_EPS = 0.1; // a floor (sp-5, sp-2) only absorbs layout-unit rounding (1/64px per edge), so 7px never passes an 8px floor
   const RING_WIDTH = 2; // Tight Surface principle 5
@@ -43,7 +43,8 @@
   // Tight Surface's own fixed-height components (bundle.css). Product classes never belong here.
   const TS_CHIP = ".lvl, .rel, .tk, .st, .k-chip, .specs > div";
   const TS_CONTROL = ".btn, .act, .fbtn, .copy";
-  const SCOPE = '[role="dialog"], [role="alertdialog"], [data-ts-scope]';
+  const DIALOG = 'dialog, [role="dialog"], [role="alertdialog"]';
+  const SCOPE = DIALOG + ", [data-ts-scope]";
   const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "TEMPLATE", "NOSCRIPT", "BR", "WBR", "LINK", "META", "HEAD", "TITLE"]);
   const REPLACED = "img, svg, canvas, video, iframe, object, embed, input, select, textarea, progress, meter";
   const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
@@ -144,21 +145,20 @@
 
   // ---- geometry: raw border box and the part left after ancestors that clip (overflow hidden / clip, contain: paint).
   // Scroll containers (auto / scroll) do not clip: their content can be scrolled into view.
-  function boxes(el) {
+  function boxes(el, b = el.getBoundingClientRect(), clipContents = false) {
     const sx = window.scrollX;
     const sy = window.scrollY;
-    const b = el.getBoundingClientRect();
     const raw = { left: b.left + sx, top: b.top + sy, right: b.right + sx, bottom: b.bottom + sy };
     const vis = { ...raw };
     let clipper = null;
     let pos = CS(el).position;
-    let escaping = pos === "absolute" || pos === "fixed";
-    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+    let escaping = !clipContents && (pos === "absolute" || pos === "fixed");
+    for (let a = clipContents ? el : el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
       const c = CS(a);
       if (escaping) {
-        // an absolutely positioned box is only clipped from its containing block outwards
-        if (pos === "fixed") break;
-        if (c.position === "static" && c.transform === "none" && !/paint|layout|strict|content/.test(c.contain)) continue;
+        // Positioned boxes escape clips between themselves and their containing block.
+        const capturesFixed = c.transform !== "none" || /paint|layout|strict|content/.test(c.contain);
+        if (!capturesFixed && (pos === "fixed" || c.position === "static")) continue;
         escaping = false;
       }
       const paint = /paint|strict|content/.test(c.contain);
@@ -226,6 +226,15 @@
     }
     return parts.join(" > ");
   }
+  function documentSelector(el) {
+    const path = pathOf(el, document.documentElement);
+    return path === ":root" ? "html" : "html > " + path;
+  }
+
+  function visibleScope(el, opts) {
+    return !(el.matches("dialog") && !el.open) && !hiddenReason(el, opts);
+  }
+
   function labelOf(el) {
     const l = el.getAttribute("data-ts-label");
     if (l) return l;
@@ -239,6 +248,11 @@
 
   // ---- the pure verdict, exported for boundary tests.
   // relation: independent | repeat | nested (surfaces) or control (items of a declared control list)
+  function gapFloor(relation, axis, tokens) {
+    if (relation === "repeat" || relation === "nested") return tokens["sp-2"];
+    return relation === "independent" && axis === "block" ? tokens["sp-5"] : null;
+  }
+
   function judge(input, tokensIn) {
     const tokens = tokensIn || FALLBACK_TOKENS;
     const { gap, relation, axis, focusable } = input;
@@ -246,9 +260,7 @@
       if (gap < -EPS) return { verdict: "overlap", need: REACH, rule: "surface-focus" };
       return gap > REACH ? { verdict: "ok", need: REACH, rule: "surface-focus" } : { verdict: "focus-unsafe", need: REACH, rule: "surface-focus" };
     }
-    let need = null;
-    if (relation === "repeat" || relation === "nested") need = tokens["sp-2"];
-    else if (relation === "independent" && axis === "block") need = tokens["sp-5"];
+    const need = gapFloor(relation, axis, tokens);
     if (gap < -EPS) return { verdict: "overlap", need, rule: axis === "inline" ? "surface-inline-gap" : "surface-gap" };
     if (Math.abs(gap) <= EPS) return { verdict: "touching", need, rule: axis === "inline" ? "surface-inline-gap" : "surface-gap" };
     if (need !== null && gap < need - FLOOR_EPS) return { verdict: "too-close", need, rule: axis === "inline" ? "surface-inline-gap" : "surface-gap" };
@@ -263,7 +275,7 @@
   }
 
   // ---- one scope
-  function scanScope(root, opts, tokens, depth, selfPath) {
+  function scanScope(root, opts, tokens, dispositions) {
     const issues = [];
     const diagnostics = [];
     const candidates = [];
@@ -288,15 +300,19 @@
     };
 
     // 1 classify
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
+      acceptNode(el) {
+        if (SKIP_TAGS.has(el.tagName) || (el.closest("svg") && el.tagName.toLowerCase() !== "svg")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (el.matches(SCOPE)) {
+          if (visibleScope(el, opts)) nested.push(el);
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
     for (let el = walker.nextNode(); el; el = walker.nextNode()) {
-      if (SKIP_TAGS.has(el.tagName)) continue;
-      if (el.closest("svg") && el.tagName.toLowerCase() !== "svg") continue;
-      const scopeEl = inOtherScope(el);
-      if (scopeEl) {
-        if (scopeEl === el && !hiddenReason(el, opts)) nested.push(el);
-        continue;
-      }
       const declared = el.getAttribute("data-ts-surface");
       const role = el.getAttribute("data-ts-role");
       const c = CS(el);
@@ -333,13 +349,14 @@
         continue;
       }
       const marks = el.parentElement && el.parentElement.closest('[data-ts-role="marks"]');
-      const controlRow = el.closest('[data-ts-role="control-list"] > *');
+      const controlList = el.parentElement;
+      const controlRow = controlList?.matches('[data-ts-role="control-list"]') && root.contains(controlList);
       const ctrl = el.matches(CONTROL) || !!(el.parentElement && el.parentElement.closest(CONTROL)) || el.matches(TS_CONTROL);
       let reason = null;
       if (role === "chip" || role === "control" || role === "decoration" || role === "marks") reason = "role-" + role;
       else if (role === "control-list") reason = "role-control-list";
       else if (marks && root.contains(marks)) reason = "chart-mark";
-      else if (controlRow && root.contains(controlRow)) reason = "control-row";
+      else if (controlRow) reason = "control-row";
       else if (ctrl) reason = "control";
       else if (el.matches(CONTROL_GROUP)) reason = "control-group";
       else if (el.matches(TABLE)) reason = "table-internal";
@@ -420,7 +437,7 @@
       s.outer = outerOf(s.el);
       const outerEl = s.outer ? s.outer.el : root;
       s.group = null;
-      const g = s.el.parentElement && s.el.parentElement.closest("[data-ts-repeat-group]");
+      const g = s.el.parentElement?.matches("[data-ts-repeat-group]") ? s.el.parentElement : null;
       const li = s.el.closest("li");
       const list = li && li.parentElement && /^(UL|OL)$/.test(li.parentElement.tagName) ? li.parentElement : null;
       const candidatesOwners = [];
@@ -448,13 +465,15 @@
         const p = t.parentElement;
         if (!p || inOtherScope(p) || hiddenReason(p, opts)) continue;
         range.selectNodeContents(t);
-        const b = range.getBoundingClientRect();
-        if (b.width > 0 && b.height > 0) contentBoxes.push({ node: t, left: b.left + scrollX, top: b.top + scrollY, right: b.right + scrollX, bottom: b.bottom + scrollY });
+        for (const rect of range.getClientRects()) {
+          const box = boxes(p, rect, true);
+          if (!box.empty) contentBoxes.push({ node: t, ...box.vis });
+        }
       }
       for (const el of root.querySelectorAll(REPLACED)) {
         if (inOtherScope(el) || hiddenReason(el, opts)) continue;
-        const b = el.getBoundingClientRect();
-        if (b.width > 0 && b.height > 0) contentBoxes.push({ node: el, left: b.left + scrollX, top: b.top + scrollY, right: b.right + scrollX, bottom: b.bottom + scrollY });
+        const box = boxes(el);
+        if (!box.empty) contentBoxes.push({ node: el, ...box.vis });
       }
     }
     const between = (a, b, axis) => {
@@ -469,23 +488,24 @@
       return false;
     };
 
-    // the container whose direct children separate a and b, when it declares a valid data-ts-gap
-    const declaredOwner = (x, y) => {
-      let lca = x.parentElement;
-      while (lca && !lca.contains(y)) lca = lca.parentElement;
-      if (!lca || !lca.hasAttribute("data-ts-gap") || !root.contains(lca) && lca !== root) return null;
-      const spec = parseGap(lca.getAttribute("data-ts-gap"));
-      if (!spec || tokens[spec.row] === undefined) return null;
-      return { id: idOf(lca), expected: tokens[spec.row] };
-    };
     const pairs = [];
     const pairKey = (a, b) => [a.id, b.id].sort().join(" | ");
     const overlapped = new Set();
-    const attachedSeam = (a, b, small) => {
+    const attachedSeam = (a, b, axis, overlap) => {
       const ca = a.el.parentElement;
       if (!ca || ca !== b.el.parentElement || !ca.hasAttribute("data-surface-attached")) return false;
-      const bw = Math.max(num(CS(a.el).borderBottomWidth), num(CS(a.el).borderRightWidth), num(CS(b.el).borderTopWidth), num(CS(b.el).borderLeftWidth));
-      return small <= bw + 0.01;
+      const block = axis === "block";
+      const start = block ? "top" : "left";
+      const end = block ? "bottom" : "right";
+      if (a.vis[start] > b.vis[start]) [a, b] = [b, a];
+      if (a.vis[start] >= b.vis[start] || a.vis[end] >= b.vis[end]) return false;
+      const aStyle = CS(a.el);
+      const bStyle = CS(b.el);
+      const bw = Math.max(
+        num(block ? aStyle.borderBottomWidth : aStyle.borderRightWidth),
+        num(block ? bStyle.borderTopWidth : bStyle.borderLeftWidth),
+      );
+      return overlap <= bw + 0.01;
     };
     const exemptions = [];
 
@@ -500,14 +520,88 @@
         if (!(ox > EPS && oy > EPS)) continue;
         if (b.vis.top < a.vis.top || (b.vis.top === a.vis.top && b.vis.left < a.vis.left)) [a, b] = [b, a];
         const key = pairKey(a, b);
-        if (attachedSeam(a, b, Math.min(ox, oy))) {
-          exemptions.push({ pairId: key, a: a.id, b: b.id, kind: "attached-seam", overlap: r2(Math.min(ox, oy)) });
+        const seam = attachedSeam(a, b, "block", oy) ? oy : attachedSeam(a, b, "inline", ox) ? ox : null;
+        if (seam !== null) {
+          exemptions.push({ pairId: key, a: a.id, b: b.id, kind: "attached-seam", overlap: r2(seam) });
           continue;
         }
         overlapped.add(key);
         const p = { pairId: key, a: a.id, b: b.id, aLabel: a.label, bLabel: b.label, axis: "2d", relation: sameRepeat(a, b) ? "repeat" : a.outer === b.outer ? (a.outer ? "nested" : "independent") : "cross", gap: r2(-Math.min(ox, oy)), overlapX: r2(ox), overlapY: r2(oy), need: null, ruleId: "surface-overlap", verdict: "overlap" };
         pairs.push(p);
         issue({ ruleId: "surface-overlap", severity: "FAIL", verdict: "overlap", pairId: key, a: a.id, b: b.id, aLabel: a.label, bLabel: b.label, overlapX: p.overlapX, overlapY: p.overlapY, message: `与 ${a.label || a.id} 重叠 ${r2(ox)} × ${r2(oy)}px：两块独立表面不能叠在一起` });
+      }
+    }
+
+    const flowChildren = (c) =>
+      [...c.children].filter((k) => {
+        if (SKIP_TAGS.has(k.tagName) || hiddenReason(k, opts)) return false;
+        const p = CS(k).position;
+        if (p === "absolute" || p === "fixed") return false;
+        const b = k.getBoundingClientRect();
+        return b.width > 0 && b.height > 0;
+      });
+    const rowsOf = (kids) => {
+      const items = kids.map((k) => {
+        const b = k.getBoundingClientRect();
+        return { k, left: b.left, top: b.top, right: b.right, bottom: b.bottom };
+      });
+      items.sort((x, y) => x.top - y.top || x.left - y.left);
+      const rows = [];
+      for (const it of items) {
+        const row = rows.find((r) => overlap1(r.top, r.bottom, it.top, it.bottom) >= Math.min(r.bottom - r.top, it.bottom - it.top) / 2);
+        if (row) {
+          row.items.push(it);
+          row.top = Math.min(row.top, it.top);
+          row.bottom = Math.max(row.bottom, it.bottom);
+        } else rows.push({ items: [it], top: it.top, bottom: it.bottom });
+      }
+      rows.sort((x, y) => x.top - y.top);
+      for (const r of rows) r.items.sort((x, y) => x.left - y.left);
+      return rows;
+    };
+    const declarations = [];
+    const declaredGaps = new Map();
+    const layoutPair = (x, y, axis) => [axis, x, y].join(" | ");
+    let declaredContainers = 0;
+    for (const cont of [root, ...root.querySelectorAll("[data-ts-gap]")]) {
+      if (!cont.hasAttribute("data-ts-gap") || inOtherScope(cont) || hiddenReason(cont, opts)) continue;
+      declaredContainers++;
+      const id = idOf(cont);
+      const raw = cont.getAttribute("data-ts-gap");
+      const spec = parseGap(raw);
+      if (!spec) {
+        issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "illegal-token", container: id, message: `data-ts-gap="${raw}" 只能取 sp-1 … sp-9（一个值，或“行 列”两个值）` });
+        continue;
+      }
+      const rowGap = tokens[spec.row];
+      const colGap = tokens[spec.column];
+      if (rowGap === undefined || colGap === undefined) {
+        issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "token-missing", container: id, message: `页面没有定义 --${rowGap === undefined ? spec.row : spec.column}` });
+        continue;
+      }
+      const declaration = { id, raw, spec, floors: {}, measurements: [] };
+      declarations.push(declaration);
+      const measure = (gap, expected, x, y, axis) => {
+        const measurement = { declaration, gap, expected, x, y, axis };
+        declaration.measurements.push(measurement);
+        return measurement;
+      };
+      const rows = rowsOf(flowChildren(cont));
+      for (let i = 1; i < rows.length; i++) {
+        const prev = rows[i - 1];
+        const cur = rows[i];
+        const measurement = measure(cur.top - prev.bottom, rowGap, prev.items.at(-1).k, cur.items[0].k, "block");
+        // Only children reaching the row edges are separated by the measured row gap.
+        for (const x of prev.items.filter((item) => item.bottom === prev.bottom)) {
+          for (const y of cur.items.filter((item) => item.top === cur.top)) declaredGaps.set(layoutPair(idOf(x.k), idOf(y.k), "block"), measurement);
+        }
+      }
+      for (const { items } of rows) {
+        for (let i = 1; i < items.length; i++) {
+          const x = items[i - 1];
+          const y = items[i];
+          declaredGaps.set(layoutPair(idOf(x.k), idOf(y.k), "inline"), measure(y.left - x.right, colGap, x.k, y.k, "inline"));
+        }
       }
     }
 
@@ -550,7 +644,7 @@
           ruleId: axis === "block" ? "surface-gap" : "surface-inline-gap",
           verdict: "ok",
         };
-        if (Math.abs(gap) <= EPS && attachedSeam(a, b, Math.max(0, -gap))) {
+        if (Math.abs(gap) <= EPS && attachedSeam(a, b, axis, Math.max(0, -gap))) {
           p.verdict = "attached-seam";
           exemptions.push({ pairId: key, a: a.id, b: b.id, kind: "attached-seam", gap: r2(gap) });
           pairs.push(p);
@@ -561,17 +655,23 @@
           pairs.push(p);
           continue;
         }
-        // spaced by a container that declares data-ts-gap: its target (±EPS) and floor are checked once, in stage 4,
-        // so one geometric fault is never counted twice (a touching pair there is reported as gap-mismatch)
-        const owner = declaredOwner(a.el, b.el);
-        if (owner) {
-          p.verdict = "declared";
-          p.need = owner.expected;
-          p.container = owner.id;
-          pairs.push(p);
-          continue;
-        }
         const j = judge({ gap, relation, axis, focusable: a.focusable || b.focusable }, tokens);
+        // A declaration covers only the same measured layout gap. Wrapped or clipped surfaces
+        // still need their own geometry check whenever that measurement does not cover them.
+        const measurement = declaredGaps.get(layoutPair(a.id, b.id, axis));
+        if (measurement && Math.abs(measurement.gap - gap) < 1e-6) {
+          const { declaration, expected } = measurement;
+          const floor = gapFloor(relation, axis, tokens) ?? 0;
+          declaration.floors[axis] = Math.max(declaration.floors[axis] || 0, floor);
+          const focusFailure = j.verdict === "focus-unsafe" && expected >= floor && Math.abs(gap - expected) <= EPS;
+          if (!focusFailure) {
+            p.verdict = "declared";
+            p.need = expected;
+            p.container = declaration.id;
+            pairs.push(p);
+            continue;
+          }
+        }
         p.need = j.need;
         p.verdict = j.verdict;
         p.ruleId = j.rule;
@@ -589,77 +689,24 @@
       }
     }
 
-    // 4 contract: containers that declare data-ts-gap
-    const flowChildren = (c) =>
-      [...c.children].filter((k) => {
-        if (SKIP_TAGS.has(k.tagName) || hiddenReason(k, opts)) return false;
-        const p = CS(k).position;
-        if (p === "absolute" || p === "fixed") return false;
-        const b = k.getBoundingClientRect();
-        return b.width > 0 && b.height > 0;
-      });
-    const rowsOf = (kids) => {
-      const items = kids.map((k) => {
-        const b = k.getBoundingClientRect();
-        return { k, left: b.left, top: b.top, right: b.right, bottom: b.bottom };
-      });
-      items.sort((x, y) => x.top - y.top || x.left - y.left);
-      const rows = [];
-      for (const it of items) {
-        const row = rows.find((r) => overlap1(r.top, r.bottom, it.top, it.bottom) >= Math.min(r.bottom - r.top, it.bottom - it.top) / 2);
-        if (row) {
-          row.items.push(it);
-          row.top = Math.min(row.top, it.top);
-          row.bottom = Math.max(row.bottom, it.bottom);
-        } else rows.push({ items: [it], top: it.top, bottom: it.bottom });
+    // 4 contract: compare measured layout gaps with their declared target.
+    for (const { id, raw, spec, floors, measurements } of declarations) {
+      for (const [axis, need] of Object.entries(floors)) {
+        const expected = tokens[axis === "block" ? spec.row : spec.column];
+        if (expected < need) issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "declared-below-floor", container: id, axis, expected, need, message: `声明的 ${raw} 小于该方向表面的间距下限 ${need}px` });
       }
-      rows.sort((x, y) => x.top - y.top);
-      for (const r of rows) r.items.sort((x, y) => x.left - y.left);
-      return rows;
-    };
-    let declaredContainers = 0;
-    for (const cont of [root, ...root.querySelectorAll("[data-ts-gap]")]) {
-      if (!cont.hasAttribute("data-ts-gap") || inOtherScope(cont) || hiddenReason(cont, opts)) continue;
-      declaredContainers++;
-      const cid = idOf(cont);
-      const raw = cont.getAttribute("data-ts-gap");
-      const gapSpec = parseGap(raw);
-      if (!gapSpec) {
-        issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "illegal-token", container: cid, message: `data-ts-gap="${raw}" 只能取 sp-1 … sp-9（一个值，或“行 列”两个值）` });
-        continue;
-      }
-      const rowGap = tokens[gapSpec.row];
-      const colGap = tokens[gapSpec.column];
-      if (rowGap === undefined || colGap === undefined) {
-        issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "token-missing", container: cid, message: `页面没有定义 --${rowGap === undefined ? gapSpec.row : gapSpec.column}` });
-        continue;
-      }
-      // floor of what the container spaces: repeat items of one group need sp-2, different surfaces need sp-5
-      const members = surfaces.filter((s) => cont.contains(s.el) && s.el !== cont && (s.outer === null || !cont.contains(s.outer.el) || s.outer.el === cont));
-      const isRepeat = cont.hasAttribute("data-ts-repeat-group") || /^(UL|OL)$/.test(cont.tagName);
-      if (members.length >= 2) {
-        const floorName = isRepeat && members.every((m) => m.group && m.group.owner === cont) ? "sp-2" : "sp-5";
-        if (Math.min(rowGap, colGap) < tokens[floorName]) {
-          issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "declared-below-floor", container: cid, expected: Math.min(rowGap, colGap), need: tokens[floorName], message: `声明的 ${raw} 小于它所分隔内容的下限 ${floorName}（${isRepeat ? "重复项" : "不同表面"}）` });
-        }
-      }
-      const rows = rowsOf(flowChildren(cont));
-      const check = (gap, expected, x, y, axis) => {
+      for (const { gap, expected, x, y, axis } of measurements) {
         if (Math.abs(gap - expected) > EPS) {
-          issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "gap-mismatch", container: cid, a: idOf(x.k), b: idOf(y.k), aLabel: labelOf(x.k), bLabel: labelOf(y.k), axis, gap: r2(gap), expected, message: `容器声明 ${axis === "block" ? gapSpec.row : gapSpec.column}（${expected}px），实际 ${r2(gap)}px` });
+          const token = axis === "block" ? spec.row : spec.column;
+          issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "gap-mismatch", container: id, a: idOf(x), b: idOf(y), aLabel: labelOf(x), bLabel: labelOf(y), axis, gap: r2(gap), expected, message: `容器声明 ${token}（${expected}px），实际 ${r2(gap)}px` });
         }
-      };
-      for (let i = 1; i < rows.length; i++) {
-        const prev = rows[i - 1];
-        const cur = rows[i];
-        check(cur.top - prev.bottom, rowGap, prev.items[prev.items.length - 1], cur.items[0], "block");
       }
-      for (const r of rows) for (let i = 1; i < r.items.length; i++) check(r.items[i].left - r.items[i - 1].right, colGap, r.items[i - 1], r.items[i], "inline");
     }
 
     // 5 focus: items of a declared control list
-    for (const list of root.querySelectorAll('[data-ts-role="control-list"]')) {
-      if (inOtherScope(list) || hiddenReason(list, opts)) continue;
+    const controlLists = '[data-ts-role="control-list"]';
+    for (const list of [root, ...root.querySelectorAll(controlLists)]) {
+      if (!list.matches(controlLists) || inOtherScope(list) || hiddenReason(list, opts)) continue;
       const rows = rowsOf(flowChildren(list));
       const check = (gap, x, y) => {
         if (judge({ gap, relation: "control" }, tokens).verdict !== "ok") {
@@ -670,34 +717,21 @@
       for (const r of rows) for (let i = 1; i < r.items.length; i++) check(r.items[i].left - r.items[i - 1].right, r.items[i - 1], r.items[i]);
     }
 
-    // required surfaces
-    const requiredMissing = [];
-    for (const sel of opts.required || []) {
-      let els = [];
-      try {
-        els = [...root.querySelectorAll(sel)];
-      } catch {
-        issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "invalid-required", message: `required 选择器无效：${sel}` });
-        continue;
-      }
-      if (els.some((e) => byEl.has(e))) continue;
-      const ex = els.map((e) => excluded.find((x) => x.el === e) || unclassified.find((x) => x.el === e)).find(Boolean);
-      const why = els.length === 0 ? "not-found" : ex ? ex.reason : "not-a-surface";
-      requiredMissing.push({ selector: sel, reason: why });
-      issue({ ruleId: "surface-contract", severity: "FAIL", verdict: "required-missing", selector: sel, message: `应当参与检查的表面 ${sel} 没有参与（${why}）` });
+    if (dispositions) {
+      for (const s of surfaces) dispositions.set(s.el, null);
+      for (const e of excluded) dispositions.set(e.el, e.reason);
+      for (const e of unclassified) dispositions.set(e.el, e.reason);
     }
 
     for (const u of unclassified) {
       diagnostics.push({ ruleId: "surface-classification", severity: "WARN", verdict: "unclassified", surface: u.id, label: u.label, reason: u.reason, message: `候选未分类（${u.reason}）：用 data-ts-surface 声明类型，或 data-ts-surface="none" / data-ts-role 说明它不是独立表面` });
     }
 
-    // a nested scope's id is its selector from the outer scan root, so an adapter can locate it; ids inside it stay relative to it
-    const scopes = depth < 4 ? nested.map((n) => scanScope(n, opts, tokens, depth + 1, selfPath + " > " + idOf(n))) : [];
     const strip = (e) => ({ id: e.id, label: e.label, reason: e.reason });
     const byReason = {};
     for (const e of excluded) byReason[e.reason] = (byReason[e.reason] || 0) + 1;
     const res = {
-      scope: { id: selfPath, tag: root.tagName.toLowerCase(), role: root.getAttribute("role") },
+      scope: { id: documentSelector(root), tag: root.tagName.toLowerCase(), role: root.getAttribute("role") },
       coverage: {
         candidates: candidates.length,
         surfaces: surfaces.map((s) => ({
@@ -714,7 +748,7 @@
         excluded: excluded.map(strip),
         excludedByReason: byReason,
         unclassified: unclassified.map(strip),
-        requiredMissing,
+        requiredMissing: [],
         pairCount: pairs.length,
         declaredContainers,
       },
@@ -722,14 +756,38 @@
       exemptions,
       issues,
       diagnostics,
-      scopes,
+      scopes: [],
     };
-    res.status = issues.length ? "fail" : diagnostics.length ? "review" : surfaces.length < 2 && !declaredContainers && !(opts.required || []).length ? "not-applicable" : "pass";
-    for (const sc of scopes) {
-      const order = ["pass", "not-applicable", "review", "fail", "blocked"];
-      if (order.indexOf(sc.status) > order.indexOf(res.status) && sc.status !== "not-applicable") res.status = sc.status;
+    res.status = issues.length ? "fail" : diagnostics.length ? "review" : surfaces.length < 2 && !declaredContainers ? "not-applicable" : "pass";
+    return { res, nested };
+  }
+
+  function checkRequired(res, roots, opts, dispositions) {
+    const missing = (selector, reason, el) => {
+      res.coverage.requiredMissing.push({ selector, reason });
+      const instance = el ? documentSelector(el) : selector;
+      res.issues.push({
+        ruleId: "surface-contract", severity: "FAIL", verdict: "required-missing",
+        selector: instance, label: el ? labelOf(el) : undefined,
+        message: `应当参与检查的表面 ${selector} 没有参与（${reason}）`,
+      });
+    };
+    for (const selector of new Set(opts.required)) {
+      let matches;
+      try {
+        matches = roots.flatMap((root) => [...root.querySelectorAll(selector)]);
+      } catch {
+        res.issues.push({ ruleId: "surface-contract", severity: "FAIL", verdict: "invalid-required", message: `required 选择器无效：${selector}` });
+        continue;
+      }
+      if (!matches.length) missing(selector, "not-found");
+      for (const el of matches) {
+        const reason = dispositions.get(el);
+        if (reason !== null) missing(selector, reason || hiddenReason(el, opts) || "not-a-surface", el);
+      }
     }
-    return res;
+    if (res.issues.length) res.status = "fail";
+    else if (res.status === "not-applicable") res.status = "pass";
   }
 
   function scan(options) {
@@ -747,8 +805,31 @@
     if (!root) return blocked("root-missing", `页面上没有 ${opts.root}`);
     const t = readTokens(opts.mode);
     if (t.blocking.length) return blocked("tokens-missing", `页面缺少间距 Token：${t.blocking.map((n) => "--" + n).join("、")}`);
-    const res = scanScope(root, opts, t.tokens, 0, opts.root);
-    return Object.assign(head, { tokens: t.tokens, tokensMissing: t.missing }, res);
+    const portals = [];
+    if (opts.root === "main") {
+      for (const el of document.querySelectorAll(DIALOG)) {
+        if (root.contains(el) || el.contains(root) || portals.some((portal) => portal.contains(el))) continue;
+        if (visibleScope(el, opts)) portals.push(el);
+      }
+    }
+
+    const dispositions = opts.required && opts.required.length ? new Map() : null;
+    const main = scanScope(root, opts, t.tokens, dispositions);
+    main.res.scope.id = opts.root;
+    const jobs = [...main.nested, ...portals].map((el) => ({ el, parent: main.res }));
+    for (const job of jobs) {
+      const { res, nested } = scanScope(job.el, opts, t.tokens, dispositions);
+      job.res = res;
+      job.parent.scopes.push(res);
+      for (const el of nested) jobs.push({ el, parent: res });
+    }
+    if (dispositions) checkRequired(main.res, [root, ...portals], opts, dispositions);
+    const order = ["not-applicable", "pass", "review", "fail", "blocked"];
+    for (let i = jobs.length - 1; i >= 0; i--) {
+      const { res, parent } = jobs[i];
+      if (order.indexOf(res.status) > order.indexOf(parent.status)) parent.status = res.status;
+    }
+    return Object.assign(head, { tokens: t.tokens, tokensMissing: t.missing }, main.res);
   }
 
   // Comparable form for the shared contract: ids replaced by labels, numbers rounded, stable order.

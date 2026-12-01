@@ -7,7 +7,8 @@ Each fixture page is scanned and checked twice:
   2 against tools/surface/golden.json, the complete normalized output both adapters must reproduce
 Fixtures marked fallbackToo are run again on the visibility fallback path and must not change.
 The judge table and colour table check the pure threshold and colour functions at their boundaries.
-Finally tools/surface/manifest.json must list the SHA-256 of every contract file.
+Fixture and golden IDs must match one-to-one. The engine's declared and runtime versions must
+agree with the fixtures and manifest. The manifest lists the SHA-256 of each contract file.
 
 Usage:
   python3 tools/surface_contract_test.py                  # check; exit 1 on any mismatch
@@ -19,7 +20,9 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
+from collections import Counter
 
 from playwright.sync_api import sync_playwright
 
@@ -32,6 +35,77 @@ FIXTURES = os.path.join(SURFACE, "fixtures.json")
 GOLDEN = os.path.join(SURFACE, "golden.json")
 MANIFEST = os.path.join(SURFACE, "manifest.json")
 CONTRACT_FILES = ["engine.js", "fixtures.json", "golden.json", "README.md"]
+VERSION_CONSTANTS = {
+    "schemaVersion": "SCHEMA_VERSION",
+    "engineVersion": "ENGINE_VERSION",
+    "ruleSetVersion": "RULESET_VERSION",
+}
+
+
+class ContractError(ValueError):
+    pass
+
+
+def unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key {key!r}")
+        result[key] = value
+    return result
+
+
+def read_json(path):
+    try:
+        with open(path, encoding="utf-8") as file:
+            return json.load(file, object_pairs_hook=unique_json_object)
+    except (OSError, ValueError) as error:
+        raise ContractError(f"{os.path.basename(path)}: {error}") from error
+
+
+def read_contract(write_golden):
+    fixtures = read_json(FIXTURES)
+    ids = [case["id"] for case in fixtures["cases"]]
+    if any(not isinstance(case_id, str) or not case_id.strip() for case_id in ids):
+        raise ContractError("fixtures.json: fixture IDs must be non-empty strings")
+    duplicates = sorted(case_id for case_id, count in Counter(ids).items() if count > 1)
+    if duplicates:
+        raise ContractError(f"fixtures.json: duplicate fixture IDs: {', '.join(duplicates)}")
+
+    case_ids = set(ids)
+    golden = {}
+    if not write_golden:
+        golden = read_json(GOLDEN)
+        if not isinstance(golden, dict):
+            raise ContractError("golden.json: expected an object keyed by fixture ID")
+        missing = sorted(case_ids - golden.keys())
+        extra = sorted(golden.keys() - case_ids)
+        if missing or extra:
+            raise ContractError(f"golden.json: fixture ID mismatch (missing={missing}, extra={extra})")
+
+    source = surface_engine.engine_source()
+    versions = {}
+    for key, name in VERSION_CONSTANTS.items():
+        match = re.search(rf"^\s*const {name}\s*=\s*([^;\n]+);", source, re.MULTILINE)
+        if not match:
+            raise ContractError(f"engine.js: missing version constant {name}")
+        try:
+            versions[key] = json.loads(match[1])
+        except ValueError as error:
+            raise ContractError(f"engine.js: invalid version constant {name}") from error
+    if type(versions["schemaVersion"]) is not int or any(
+        not isinstance(versions[key], str) for key in ("engineVersion", "ruleSetVersion")
+    ):
+        raise ContractError("engine.js: schemaVersion must be an integer and engine and ruleset versions must be strings")
+    check_versions("fixtures.json", {"schemaVersion": versions["schemaVersion"]}, fixtures)
+    return fixtures, golden, versions
+
+
+def check_versions(label, expected, actual):
+    for key, version in expected.items():
+        value = actual.get(key)
+        if type(value) is not type(version) or value != version:
+            raise ContractError(f"{label}: {key} {value!r} does not match engine.js {version!r}")
 
 
 def sha256(path):
@@ -92,9 +166,7 @@ def compare(expect, norm, path=""):
     return bad
 
 
-def run(write_golden=False, out=None):
-    fx = json.load(open(FIXTURES, encoding="utf-8"))
-    golden = {} if write_golden or not os.path.exists(GOLDEN) else json.load(open(GOLDEN, encoding="utf-8"))
+def run(fx, golden, versions, write_golden=False, out=None):
     results = {"engineSha256": surface_engine.engine_sha256(), "cases": {}, "judge": [], "colors": []}
     failures = 0
     with sync_playwright() as p:
@@ -110,17 +182,16 @@ def run(write_golden=False, out=None):
             page.set_content(page_html(fx, case))
             o = case["options"]
             res = surface_engine.scan(page, o.get("root"), mode=o.get("mode", "strict"), required=o.get("required"))
+            check_versions(f'scan result for {case["id"]}', versions, res)
             norm = surface_engine.normalize(page, res)
             bad = compare(case["expect"], norm)
             if case.get("fallbackToo"):
                 res2 = surface_engine.scan(page, o.get("root"), mode=o.get("mode", "strict"), required=o.get("required"), force_visibility_fallback=True)
+                check_versions(f'fallback scan result for {case["id"]}', versions, res2)
                 if surface_engine.normalize(page, res2) != norm:
                     bad.append("visibility fallback path changes the result")
-            if not write_golden:
-                if case["id"] not in golden:
-                    bad.append("missing from golden.json")
-                elif golden[case["id"]] != norm:
-                    bad.append("normalized output differs from golden.json")
+            if not write_golden and golden[case["id"]] != norm:
+                bad.append("normalized output differs from golden.json")
             results["cases"][case["id"]] = norm
             page.close()
             failures += bool(bad)
@@ -128,6 +199,11 @@ def run(write_golden=False, out=None):
         page = contexts[1].new_page()
         page.set_content("<main></main>")
         surface_engine.install(page)
+        api_versions = page.evaluate(
+            "(keys) => Object.fromEntries(keys.map(key => [key, globalThis.TightSurfaceSurfaceEngine[key]]))",
+            list(versions),
+        )
+        check_versions("engine API", versions, api_versions)
         for row in fx["judge"]:
             got = surface_engine.judge(page, {k: row[k] for k in ("gap", "relation", "axis", "focusable")})
             results["judge"].append({**row, "got": got["verdict"]})
@@ -151,23 +227,20 @@ def run(write_golden=False, out=None):
     return failures
 
 
-def manifest(write=False):
-    fx = json.load(open(FIXTURES, encoding="utf-8"))
+def manifest(fx, versions, write=False):
     want = {
-        "schemaVersion": fx["schemaVersion"],
+        **versions,
         "fixtureSetVersion": fx["fixtureSetVersion"],
         "files": {name: sha256(os.path.join(SURFACE, name)) for name in CONTRACT_FILES},
     }
-    with open(os.path.join(SURFACE, "engine.js"), encoding="utf-8") as f:
-        src = f.read()
-    for key, const in (("engineVersion", "ENGINE_VERSION"), ("ruleSetVersion", "RULESET_VERSION")):
-        mark = f'const {const} = "'
-        want[key] = src.split(mark, 1)[1].split('"', 1)[0]
     if write:
         json.dump(want, open(MANIFEST, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
         print(f"wrote {MANIFEST}")
         return 0
-    have = json.load(open(MANIFEST, encoding="utf-8")) if os.path.exists(MANIFEST) else None
+    have = read_json(MANIFEST)
+    if not isinstance(have, dict):
+        raise ContractError("manifest.json: expected an object with versions and contract file hashes")
+    check_versions("manifest.json", versions, have)
     if have != want:
         print("FAIL manifest.json does not match the contract files:")
         print("  have", json.dumps(have, sort_keys=True))
@@ -183,14 +256,19 @@ def main():
     ap.add_argument("--write-manifest", action="store_true")
     ap.add_argument("--out")
     a = ap.parse_args()
-    if a.write_manifest:
-        sys.exit(manifest(write=True))
-    failures = run(write_golden=a.write_golden, out=a.out)
-    total = len(json.load(open(FIXTURES, encoding="utf-8"))["cases"])
-    print(f"{total - min(failures, total)} / {total} fixture pages pass (failures incl. judge / colour rows: {failures})")
-    failures += manifest() if not a.write_golden else 0
-    sys.exit(1 if failures else 0)
+    try:
+        fx, golden, versions = read_contract(a.write_golden and not a.write_manifest)
+        if a.write_manifest:
+            return manifest(fx, versions, write=True)
+        failures = run(fx, golden, versions, write_golden=a.write_golden, out=a.out)
+        total = len(fx["cases"])
+        print(f"{total - min(failures, total)} / {total} fixture pages pass (failures incl. judge / colour rows: {failures})")
+        failures += manifest(fx, versions) if not a.write_golden else 0
+    except ContractError as error:
+        print(f"FAIL {error}")
+        return 1
+    return int(bool(failures))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

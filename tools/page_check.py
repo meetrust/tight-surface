@@ -46,9 +46,9 @@ design rules (Apache-2.0). No code is taken from either.
                   surface-classification   (WARN) a candidate the engine could not classify, a
                                            declaration that conflicts with a role, geometry it
                                            can only approximate
-                The scan root is <main> (--surface-root to change it); dialogs and [data-ts-scope]
-                are scanned as their own roots. --coverage FILE writes every scan's full result
-                (surfaces, exclusions with reasons, pairs, issues) as JSON.
+                The scan root is <main> (--surface-root to change it). Nested scopes and visible
+                dialogs are scanned separately, including portals outside the default <main>.
+                --coverage FILE writes the full scan results (surfaces, exclusions, pairs, issues).
 
   Motion (rules in design-system/motion.md):
   motion-reduce    with prefers-reduced-motion: reduce, an animation or transition still playing

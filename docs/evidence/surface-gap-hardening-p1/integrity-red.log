@@ -1,0 +1,53 @@
+MATCH clean: exit=0 expected=0; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+  manifest OK · engine 1.0.0 · ruleset 1 · engine.js 48c5a109fc07
+DIFFERENT duplicate-fixture: exit=0 expected=1; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  2 / 2 fixture pages pass (failures incl. judge / colour rows: 0)
+  manifest OK · engine 1.0.0 · ruleset 1 · engine.js 48c5a109fc07
+DIFFERENT stale-golden: exit=0 expected=1; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+  manifest OK · engine 1.0.0 · ruleset 1 · engine.js 48c5a109fc07
+MATCH missing-golden: exit=1 expected=1; rewrote=[]
+  FAIL zip-variant_repeat
+      missing from golden.json
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  0 / 1 fixture pages pass (failures incl. judge / colour rows: 1)
+  manifest OK · engine 1.0.0 · ruleset 1 · engine.js 48c5a109fc07
+DIFFERENT duplicate-golden: exit=0 expected=1; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+  manifest OK · engine 1.0.0 · ruleset 1 · engine.js 48c5a109fc07
+DIFFERENT fixture-schema-drift-with-rehash: exit=0 expected=1; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+  manifest OK · engine 1.0.0 · ruleset 1 · engine.js 48c5a109fc07
+DIFFERENT engine-schema-drift-with-rehash: exit=0 expected=1; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+  manifest OK · engine 1.0.0 · ruleset 1 · engine.js f11ffab3f47f
+DIFFERENT scan-schema-drift-with-rehash: exit=0 expected=1; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+  manifest OK · engine 1.0.0 · ruleset 1 · engine.js 58889183bdd3
+MATCH manifest-schema-drift: exit=1 expected=1; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+  FAIL manifest.json does not match the contract files:
+    have {"engineVersion": "1.0.0", "files": {"README.md": "65bc2c83cf1fe2e538677ae79467737974822b4621defb483318c992760e59ba", "engine.js": "48c5a109fc079499dcd3805ce0ea8a99bc787fed69825f9023efc91d263f2611", "fixtures.json": "9b3b50845ee7b0d0c09bbdb434aeb3017e6c9701039c5a1da861d5772eee7e96", "golden.json": "6b3fe37e7ee56d5f902b4d9b448c6339e8ea718d079c5a91365805c4eb762d15"}, "fixtureSetVersion": "1", "ruleSetVersion": "1", "schemaVersion": 2}
+    want {"engineVersion": "1.0.0", "files": {"README.md": "65bc2c83cf1fe2e538677ae79467737974822b4621defb483318c992760e59ba", "engine.js": "48c5a109fc079499dcd3805ce0ea8a99bc787fed69825f9023efc91d263f2611", "fixtures.json": "9b3b50845ee7b0d0c09bbdb434aeb3017e6c9701039c5a1da861d5772eee7e96", "golden.json": "6b3fe37e7ee56d5f902b4d9b448c6339e8ea718d079c5a91365805c4eb762d15"}, "fixtureSetVersion": "1", "ruleSetVersion": "1", "schemaVersion": 1}
+DIFFERENT duplicate-fixture-write-golden: exit=0 expected=1; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  wrote /private/tmp/tight-surface-integrity-tests.hwCtFU/duplicate-fixture-write-golden.9ljpcbha/tools/surface/golden.json
+  2 / 2 fixture pages pass (failures incl. judge / colour rows: 0)
+DIFFERENT fixture-schema-drift-write-manifest: exit=0 expected=1; rewrote=[]
+  wrote /private/tmp/tight-surface-integrity-tests.hwCtFU/fixture-schema-drift-write-manifest.h1d5lij5/tools/surface/manifest.json
+DIFFERENT stale-golden-write-manifest: exit=0 expected=1; rewrote=[]
+  wrote /private/tmp/tight-surface-integrity-tests.hwCtFU/stale-golden-write-manifest.xbjc21cc/tools/surface/manifest.json
+MATCH stale-golden-regenerated: exit=0 expected=0; rewrote=['golden.json']
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  wrote /private/tmp/tight-surface-integrity-tests.hwCtFU/stale-golden-regenerated._y_vthzp/tools/surface/golden.json
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+4/13 case expectations matched.
