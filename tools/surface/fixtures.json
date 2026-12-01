@@ -1,13 +1,14 @@
 {
- "schemaVersion": 1,
- "fixtureSetVersion": "2",
+ "schemaVersion": 2,
+ "fixtureSetVersion": "3",
  "contract": "tools/surface/README.md",
  "sources": {
   "zip": "LoopLab_Surface_Gap_Independent_Fixtures.zip run.py (sha256 9f2cae358811a9ce5d28f84b3ea8612dd2dfd81b3d8a120ac131a2ec11560470)",
   "ts-v2.7.0": "tools/page_check_test.py at 36bda3a",
   "ll-9276888": "LoopLab apps/web/tests/e2e/surface-gap-detector.spec.ts at 9276888",
   "new": "task §7.3 boundary list",
-  "p1": "Surface Gap Engine Hardening review of ab5b4a8"
+  "p1": "Surface Gap Engine Hardening review of ab5b4a8",
+  "p2": "Contract Finalization and Release Gates D-01–D-14, R-01–R-06"
  },
  "styles": {
   "base": "\n  :root { --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --h-tag: 20px; --h-pill: 26px; --h-copy: 28px; --h-filter: 36px;\n          --h-nav-link: 40px; --h-totop: 44px; --h-btn: 48px; --rule: #243049; --panel: #111723; --void: #0a0d14; }\n  [data-theme=\"day\"] { --rule: #dfe4ec; --panel: #ffffff; --void: #f4f6f9; }\n  * { box-sizing: border-box; }\n  body { margin: 0; background: var(--void); color: #888; font: 14px/1.6 sans-serif; }\n  main { width: 640px; padding: 16px; }\n  a.card { display: block; }\n  .card, .note, .fig { border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); padding: 16px; min-height: 64px; }\n  .stack { display: flex; flex-direction: column; gap: 12px; }\n  .stack.lg { gap: 24px; }\n  ul { list-style: none; margin: 0; padding: 0; }\n",
@@ -2002,8 +2003,10 @@
    },
    "html": "<div class=\"stack\" data-ts-gap=\"sp-5\" style=\"gap:23px\"><div class=\"card\">A</div><div class=\"note\">B</div></div>",
    "expect": {
-    "status": "pass",
-    "issues": []
+    "status": "fail",
+    "issues": [
+     "surface-gap:too-close:A->B"
+    ]
    },
    "qa": [
     "QA-06"
@@ -2123,7 +2126,7 @@
    },
    "html": "<ol data-ts-role=\"control-list\" style=\"list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px\"><li style=\"border:1px solid var(--rule);padding:8px;display:flex;justify-content:space-between\">第1步<button>上移</button></li><li style=\"border:1px solid var(--rule);padding:8px;display:flex;justify-content:space-between\">第2步<button>上移</button></li></ol>",
    "expect": {
-    "status": "not-applicable",
+    "status": "pass",
     "issues": []
    },
    "note": "控件行之间 6px 合法（导航、排序等控件，不是内容表面）",
@@ -3664,7 +3667,7 @@
    },
    "html": "<div id=\"root-list\" data-ts-role=\"control-list\" style=\"display:flex;flex-direction:column;gap:5.05px\"><button type=\"button\">One</button><button type=\"button\">Two</button></div>",
    "expect": {
-    "status": "not-applicable",
+    "status": "pass",
     "issues": []
    },
    "qa": [
@@ -3920,6 +3923,790 @@
     "QA-06",
     "QA-10"
    ]
+  },
+  {
+   "id": "p2-independent-23-unmarked",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div style=\"display:flex;flex-direction:column;gap:23px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-gap:too-close:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-independent-23-declared",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-5\" style=\"display:flex;flex-direction:column;gap:23px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-gap:too-close:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-independent-below-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-5\" style=\"display:flex;flex-direction:column;gap:23.875px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-gap:too-close:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-independent-near-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-5\" style=\"display:flex;flex-direction:column;gap:23.9375px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-independent-at-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-5\" style=\"display:flex;flex-direction:column;gap:24px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-independent-at-upper-target",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-5\" style=\"display:flex;flex-direction:column;gap:25px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-independent-above-upper-target",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-5\" style=\"display:flex;flex-direction:column;gap:25.0625px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-contract:gap-mismatch:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-repeat-7-declared",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-2\" data-ts-repeat-group=\"group\" style=\"display:flex;flex-direction:column;gap:7px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-gap:too-close:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-repeat-below-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-2\" data-ts-repeat-group=\"group\" style=\"display:flex;flex-direction:column;gap:7.875px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-gap:too-close:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-repeat-near-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-2\" data-ts-repeat-group=\"group\" style=\"display:flex;flex-direction:column;gap:7.9375px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-repeat-at-floor-unused-inline",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-2 sp-1\" data-ts-repeat-group=\"group\" style=\"display:flex;flex-direction:column;gap:8px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-repeat-at-upper-target",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-2\" data-ts-repeat-group=\"group\" style=\"display:flex;flex-direction:column;gap:9px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-repeat-above-upper-target",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-2\" data-ts-repeat-group=\"group\" style=\"display:flex;flex-direction:column;gap:9.0625px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-contract:gap-mismatch:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-repeat-inline-below-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-1 sp-2\" data-ts-repeat-group=\"group\" style=\"display:flex;flex-direction:row;gap:7px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"width:160px\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"width:160px\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-inline-gap:too-close:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-repeat-inline-near-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-1 sp-2\" data-ts-repeat-group=\"group\" style=\"display:flex;flex-direction:row;gap:7.9375px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"width:160px\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"width:160px\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-nested-block-below-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<section class=\"card\" data-ts-surface=\"panel\" data-ts-label=\"Outer\"><div data-ts-gap=\"sp-2\" style=\"display:flex;flex-direction:column;gap:7px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div></section>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-gap:too-close:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-nested-inline-near-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<section class=\"card\" data-ts-surface=\"panel\" data-ts-label=\"Outer\"><div data-ts-gap=\"sp-1 sp-2\" style=\"display:flex;flex-direction:row;gap:7.9375px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"width:160px\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"width:160px\">B</div></div></section>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-independent-inline-no-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-5 sp-1\" style=\"display:flex;flex-direction:row;gap:3px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"width:160px\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"width:160px\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-declared-focus-at-five",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-5 sp-1\" style=\"display:flex;flex-direction:row;gap:5px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><a class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"width:160px\" href=\"#target\">B</a></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-declared-wrapper-retains-independent-floor",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-2\" data-ts-repeat-group=\"group\" style=\"display:flex;flex-direction:column;gap:7px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-gap:too-close:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-declared-collision-retained",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-5\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"margin-top:-2px\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-overlap:overlap:A->B",
+     "surface-contract:gap-mismatch:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-attached-transparent-overlap",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"border-bottom:2px solid transparent\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"border-top:2px solid rgb(0 0 0 / 0);margin-top:-2px\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-overlap:overlap:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-attached-transparent-touch",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"border-bottom-color:transparent\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"border-top-color:transparent\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-gap:touching:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-attached-visible-semi-transparent",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"border-bottom:2px solid rgb(80 20 30 / .35)\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"border-top:2px solid transparent;margin-top:-2px\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-attached-visible-perceptual-color",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"display:flex\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"width:160px;border-right:2px solid oklch(50% .2 30 / .5)\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"width:160px;border-left:2px solid transparent;margin-left:-2px\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-attached-visible-wide-gamut",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"border-bottom:2px solid color(display-p3 1 0 0 / .5)\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"border-top:2px solid transparent;margin-top:-2px\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-attached-insufficient-visible-width",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"border-bottom:2px solid #444\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"border-top:4px solid transparent;margin-top:-3px\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-overlap:overlap:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-attached-corner-collision",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"width:160px;border-right:2px solid #444;border-bottom:2px solid #444\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"width:160px;margin-top:-2px;margin-left:158px;border-top:2px solid #444;border-left:2px solid #444\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-overlap:overlap:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-attached-projection-at-half",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"width:160px;border-bottom-width:2px\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"width:160px;margin-left:80px;margin-top:-2px;border-top-width:2px\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-attached-projection-under-half",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"width:160px;border-bottom-width:2px\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"width:160px;margin-left:81px;margin-top:-2px;border-top-width:2px\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-overlap:overlap:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-attached-non-adjacent-member",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"display:flex\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\" style=\"width:160px;border-right-width:4px\">A</div><div style=\"width:8px;height:64px\"></div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"width:160px;border-left-width:4px;margin-left:-12px\">B</div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-overlap:overlap:A->B"
+    ]
+   }
+  },
+  {
+   "id": "p2-attached-inline-reverse",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"display:flex;flex-direction:row-reverse\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Right\" style=\"width:160px;border-left:2px solid #444\">Right</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Left\" style=\"width:160px;margin-right:-2px\">Left</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-attached-block-positive-one",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-surface-attached style=\"\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\" style=\"margin-top:1px\">B</div></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-ambiguous-native-li",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<ul><li data-ts-label=\"Item\" style=\"display:flex;flex-direction:column;gap:24px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"A\">A</div><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"B\">B</div></li><li style=\"margin-top:24px\"><div class=\"card\" data-ts-surface=\"card\" data-ts-label=\"C\">C</div></li></ul>",
+   "expect": {
+    "status": "review",
+    "issues": [],
+    "diagnostics": [
+     "surface-contract:ambiguous-list-member:Item"
+    ]
+   }
+  },
+  {
+   "id": "p2-control-zero",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-role=\"control-list\"></div>",
+   "expect": {
+    "status": "not-applicable",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-control-one",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-role=\"control-list\"><button>Action</button></div>",
+   "expect": {
+    "status": "not-applicable",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-control-inline-duplicate-labels",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-role=\"control-list\" style=\"display:flex;gap:6px\"><button id=\"first\">Action</button><button id=\"second\">Action</button></div>",
+   "expect": {
+    "status": "pass",
+    "issues": []
+   }
+  },
+  {
+   "id": "p2-control-geometry-and-review",
+   "source": "Tight Surface P2 decisions",
+   "style": "base",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div style=\"background:#444;min-height:64px\">Unclassified</div><div data-ts-role=\"control-list\" style=\"display:flex;gap:6px\"><button>First</button><button>Second</button></div>",
+   "expect": {
+    "status": "review",
+    "issues": [],
+    "diagnostics": [
+     "surface-classification:unclassified:Unclassified"
+    ]
+   }
+  },
+  {
+   "id": "p2-strict-used-optional-token-missing",
+   "source": "Tight Surface P2 D-06",
+   "style": "zip-raw",
+   "viewport": {
+    "width": 800,
+    "height": 900
+   },
+   "dpr": 1,
+   "theme": null,
+   "options": {
+    "root": "main"
+   },
+   "html": "<div data-ts-gap=\"sp-3\" style=\"display:flex;gap:12px\"><button>One</button><button>Two</button></div>",
+   "expect": {
+    "status": "blocked",
+    "statusReason": "tokens-missing"
+   }
   }
  ],
  "judge": [
@@ -4328,6 +5115,140 @@
    "axis": "block",
    "focusable": true,
    "verdict": "ok"
+  }
+ ],
+ "declaredJudge": [
+  {
+   "gap": 6.99,
+   "target": 8,
+   "floor": 8,
+   "verdict": "gap-mismatch"
+  },
+  {
+   "gap": 7,
+   "target": 8,
+   "floor": 8,
+   "verdict": "too-close"
+  },
+  {
+   "gap": 7.89,
+   "target": 8,
+   "floor": 8,
+   "verdict": "too-close"
+  },
+  {
+   "gap": 7.9,
+   "target": 8,
+   "floor": 8,
+   "verdict": "ok"
+  },
+  {
+   "gap": 7.91,
+   "target": 8,
+   "floor": 8,
+   "verdict": "ok"
+  },
+  {
+   "gap": 8,
+   "target": 8,
+   "floor": 8,
+   "verdict": "ok"
+  },
+  {
+   "gap": 9,
+   "target": 8,
+   "floor": 8,
+   "verdict": "ok"
+  },
+  {
+   "gap": 9.01,
+   "target": 8,
+   "floor": 8,
+   "verdict": "gap-mismatch"
+  },
+  {
+   "gap": 22.99,
+   "target": 24,
+   "floor": 24,
+   "verdict": "gap-mismatch"
+  },
+  {
+   "gap": 23,
+   "target": 24,
+   "floor": 24,
+   "verdict": "too-close"
+  },
+  {
+   "gap": 23.89,
+   "target": 24,
+   "floor": 24,
+   "verdict": "too-close"
+  },
+  {
+   "gap": 23.9,
+   "target": 24,
+   "floor": 24,
+   "verdict": "ok"
+  },
+  {
+   "gap": 23.91,
+   "target": 24,
+   "floor": 24,
+   "verdict": "ok"
+  },
+  {
+   "gap": 24,
+   "target": 24,
+   "floor": 24,
+   "verdict": "ok"
+  },
+  {
+   "gap": 25,
+   "target": 24,
+   "floor": 24,
+   "verdict": "ok"
+  },
+  {
+   "gap": 25.01,
+   "target": 24,
+   "floor": 24,
+   "verdict": "gap-mismatch"
+  },
+  {
+   "gap": 7.9,
+   "target": 8,
+   "floor": 24,
+   "verdict": "declared-below-floor"
+  },
+  {
+   "gap": 8.99,
+   "target": 10,
+   "floor": 8,
+   "verdict": "gap-mismatch"
+  },
+  {
+   "gap": 9,
+   "target": 10,
+   "floor": 8,
+   "verdict": "ok"
+  },
+  {
+   "gap": 3,
+   "target": 4,
+   "floor": null,
+   "verdict": "ok"
+  },
+  {
+   "gap": 2.999,
+   "target": 4,
+   "floor": null,
+   "verdict": "gap-mismatch"
+  },
+  {
+   "gap": 4,
+   "target": 0,
+   "floor": null,
+   "verdict": "illegal-target"
   }
  ],
  "colors": [

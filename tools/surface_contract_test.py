@@ -29,6 +29,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import surface_engine  # noqa: E402
+from surface_raw_assertions import verify_raw  # noqa: E402
 
 SURFACE = os.path.join(HERE, "surface")
 FIXTURES = os.path.join(SURFACE, "fixtures.json")
@@ -63,7 +64,7 @@ def read_json(path):
         raise ContractError(f"{os.path.basename(path)}: {error}") from error
 
 
-def read_contract(write_golden):
+def read_contract(skip_golden, baseline=False):
     fixtures = read_json(FIXTURES)
     ids = [case["id"] for case in fixtures["cases"]]
     if any(not isinstance(case_id, str) or not case_id.strip() for case_id in ids):
@@ -74,7 +75,7 @@ def read_contract(write_golden):
 
     case_ids = set(ids)
     golden = {}
-    if not write_golden:
+    if not skip_golden:
         golden = read_json(GOLDEN)
         if not isinstance(golden, dict):
             raise ContractError("golden.json: expected an object keyed by fixture ID")
@@ -97,7 +98,8 @@ def read_contract(write_golden):
         not isinstance(versions[key], str) for key in ("engineVersion", "ruleSetVersion")
     ):
         raise ContractError("engine.js: schemaVersion must be an integer and engine and ruleset versions must be strings")
-    check_versions("fixtures.json", {"schemaVersion": versions["schemaVersion"]}, fixtures)
+    if not baseline:
+        check_versions("fixtures.json", {"schemaVersion": versions["schemaVersion"]}, fixtures)
     return fixtures, golden, versions
 
 
@@ -166,12 +168,14 @@ def compare(expect, norm, path=""):
     return bad
 
 
-def run(fx, golden, versions, write_golden=False, out=None):
-    results = {"engineSha256": surface_engine.engine_sha256(), "cases": {}, "judge": [], "colors": []}
+def run(fx, golden, versions, write_golden=False, out=None, *, browser_name="chromium", raw_out=None):
+    results = {"engineSha256": surface_engine.engine_sha256(), "cases": {}, "judge": [], "declaredJudge": [], "colors": []}
+    raw_results = {"engineSha256": results["engineSha256"], "cases": {}}
+    case_failures = 0
     failures = 0
     with sync_playwright() as p:
-        browser = p.chromium.launch()
-        results["browser"] = f"chromium {browser.version}"
+        browser = getattr(p, browser_name).launch()
+        results["browser"] = raw_results["browser"] = f"{browser_name} {browser.version}"
         contexts = {}
         for case in fx["cases"]:
             dpr = case.get("dpr", 1)
@@ -184,17 +188,19 @@ def run(fx, golden, versions, write_golden=False, out=None):
             res = surface_engine.scan(page, o.get("root"), mode=o.get("mode", "strict"), required=o.get("required"))
             check_versions(f'scan result for {case["id"]}', versions, res)
             norm = surface_engine.normalize(page, res)
-            bad = compare(case["expect"], norm)
+            bad = compare(case["expect"], norm) + verify_raw(page, case["id"], res)
             if case.get("fallbackToo"):
                 res2 = surface_engine.scan(page, o.get("root"), mode=o.get("mode", "strict"), required=o.get("required"), force_visibility_fallback=True)
                 check_versions(f'fallback scan result for {case["id"]}', versions, res2)
                 if surface_engine.normalize(page, res2) != norm:
                     bad.append("visibility fallback path changes the result")
-            if not write_golden and golden[case["id"]] != norm:
+            if golden and golden[case["id"]] != norm:
                 bad.append("normalized output differs from golden.json")
             results["cases"][case["id"]] = norm
+            if raw_out:
+                raw_results["cases"][case["id"]] = res
             page.close()
-            failures += bool(bad)
+            case_failures += bool(bad)
             print(("PASS " if not bad else "FAIL ") + case["id"] + ("" if not bad else "\n    " + "\n    ".join(bad)))
         page = contexts[1].new_page()
         page.set_content("<main></main>")
@@ -210,6 +216,15 @@ def run(fx, golden, versions, write_golden=False, out=None):
             if got["verdict"] != row["verdict"]:
                 failures += 1
                 print(f"FAIL judge {row} -> {got['verdict']}")
+        for row in fx.get("declaredJudge", []):
+            got = page.evaluate(
+                "(input) => globalThis.TightSurfaceSurfaceEngine.judgeDeclaredGap?.(input) ?? null",
+                {k: row[k] for k in ("gap", "target", "floor")},
+            )
+            results["declaredJudge"].append({**row, "got": got})
+            if got is None or got["verdict"] != row["verdict"]:
+                failures += 1
+                print(f"FAIL judgeDeclaredGap {row} -> {got}")
         for row in fx["colors"]:
             got = page.evaluate("(c) => globalThis.TightSurfaceSurfaceEngine.colorAlpha(c)", row["color"])
             results["colors"].append({**row, "got": got})
@@ -218,13 +233,18 @@ def run(fx, golden, versions, write_golden=False, out=None):
                 failures += 1
                 print(f"FAIL colorAlpha({row['color']}) -> {got}, want {row['alpha']}")
         browser.close()
-    print(f"judge {len(fx['judge'])} rows · colours {len(fx['colors'])} rows · {results['browser']}")
+    print(f"judge {len(fx['judge'])} rows · declared judge {len(fx.get('declaredJudge', []))} rows · colours {len(fx['colors'])} rows · {results['browser']}")
+    total = len(fx["cases"])
+    print(f"{total - case_failures} / {total} fixture pages pass (fixture failures: {case_failures}, threshold / colour failures: {failures})")
+    if raw_out:
+        with open(raw_out, "w", encoding="utf-8") as file:
+            json.dump(raw_results, file, ensure_ascii=False, indent=1, sort_keys=True)
     if write_golden:
         json.dump(results["cases"], open(GOLDEN, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
         print(f"wrote {GOLDEN}")
     if out:
         json.dump(results, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
-    return failures
+    return case_failures + failures
 
 
 def manifest(fx, versions, write=False):
@@ -255,15 +275,22 @@ def main():
     ap.add_argument("--write-golden", action="store_true")
     ap.add_argument("--write-manifest", action="store_true")
     ap.add_argument("--out")
+    ap.add_argument("--raw-out", help="write raw geometry, identity and coverage for every fixture")
+    ap.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
+    ap.add_argument("--expect-only", action="store_true", help="run frozen expectations against the checked-out baseline engine")
     a = ap.parse_args()
+    if a.expect_only and (a.write_golden or a.write_manifest):
+        ap.error("--expect-only cannot write the Golden or manifest")
+    if a.write_golden and a.browser != "chromium":
+        ap.error("only Chromium can write the Golden")
     try:
-        fx, golden, versions = read_contract(a.write_golden and not a.write_manifest)
+        fx, golden, versions = read_contract(a.expect_only or (a.write_golden and not a.write_manifest), baseline=a.expect_only)
         if a.write_manifest:
             return manifest(fx, versions, write=True)
-        failures = run(fx, golden, versions, write_golden=a.write_golden, out=a.out)
-        total = len(fx["cases"])
-        print(f"{total - min(failures, total)} / {total} fixture pages pass (failures incl. judge / colour rows: {failures})")
-        failures += manifest(fx, versions) if not a.write_golden else 0
+        failures = run(fx, golden, versions, write_golden=a.write_golden, out=a.out,
+                       browser_name=a.browser, raw_out=a.raw_out)
+        if not (a.write_golden or a.expect_only):
+            failures += manifest(fx, versions)
     except ContractError as error:
         print(f"FAIL {error}")
         return 1
