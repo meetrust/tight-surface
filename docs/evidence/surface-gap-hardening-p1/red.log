@@ -1,0 +1,199 @@
+Baseline commit: ab5b4a80e4828572920c2c598c014f7a0bf517b3
+48c5a109fc079499dcd3805ce0ea8a99bc787fed69825f9023efc91d263f2611  tools/surface/engine.js
+Command: python3 tools/surface_contract_test.py --write-golden (isolated copy)
+PASS zip-variant_repeat
+PASS zip-clipped_false_positive
+PASS zip-wide_gamut
+PASS zip-invisible_oklch
+PASS zip-control_red
+PASS zip-control_green
+PASS zip-separate_groups
+PASS zip-same_list_5
+PASS zip-role_descendant
+PASS zip-fixed_height
+PASS zip-background_only
+PASS zip-text_surface
+PASS zip-horizontal_touch
+PASS zip-absolute_content
+PASS zip-same_top_overlap
+PASS zip-single_line_border
+PASS zip-inline_block_surface
+PASS zip-covered_by_attached
+PASS zip-clipped_nonrendered
+PASS zip-nearest_pair_hidden
+PASS zip-raw-tokens
+PASS zipm-variant_repeat
+PASS zipm-separate_groups
+PASS zipm-separate_groups-fixed
+PASS zipm-same_list_5
+PASS zipm-background_only
+PASS zipm-text_surface
+PASS zipm-text_surface-fixed
+PASS zipm-absolute_content
+PASS zipm-single_line_border
+PASS zipm-separator-not-surface
+PASS zipm-attached-seam
+PASS zipm-invisible-decoration
+PASS ts270-same_container_at_sp-5
+PASS ts270-borders_touch
+PASS ts270-negative_gap
+PASS ts270-touch_across_a_borderless_wrapper
+PASS ts270-different_kinds_at_sp-3
+PASS ts270-repeated_items_in_li_wrappers_at_sp-3
+PASS ts270-repeated_items_closer_than_the_focus_ring
+PASS ts270-note_nested_in_a_card
+PASS ts270-two_boxes_touch_inside_a_card
+PASS ts270-declared_attached_group
+PASS ts270-same_group_not_declared
+PASS ts270-side_by_side
+PASS ts270-hidden_boxes
+PASS ts270-folded_details
+PASS ts270-opened_details
+PASS ts270-controls_chips_and_layers
+PASS ts270-tab_bar_above_its_panel_at_sp-3
+PASS ts270-reflow_side_by_side
+PASS ts270-reflow_stacked_at_sp-3
+PASS ts270-day_theme_same_geometry
+PASS new-group-same-name-different-owner
+PASS new-group-mixed-types
+PASS new-group-untyped-member
+PASS new-repeat-declared
+PASS new-repeat-nested-group
+PASS new-list-compat
+PASS new-list-mixed-explicit
+PASS new-sg01-prototype
+PASS new-full-overlap
+PASS new-same-top-half-px
+PASS new-partial-under-half
+PASS new-three-layer
+PASS new-side-by-side-legal
+PASS new-nested-two-inner
+PASS new-diagonal
+PASS new-independent-12
+PASS new-independent-24
+PASS new-repeat-8
+PASS new-repeat-12
+PASS new-repeat-16
+PASS new-repeat-7
+PASS new-declared-12-actual-24
+PASS new-declared-24-at-25
+PASS new-declared-24-at-23
+PASS new-declared-24-at-25.5
+PASS new-declared-below-floor
+PASS new-illegal-token
+PASS new-control-list-5
+PASS new-control-list-6
+PASS new-real-controls
+PASS new-interactive-fill
+PASS new-chip-role
+PASS new-table-and-svg
+PASS new-small-declared
+PASS new-vis-hidden-parent-visible-child
+PASS new-vis-opacity-zero
+PASS new-vis-hidden-attr
+PASS new-vis-ancestor-clipped
+PASS new-vis-partial-clip
+PASS new-vis-scroll-container
+PASS new-vis-below-viewport
+PASS new-vis-details-folded
+PASS new-color-modern-rgb-transparent
+PASS new-color-display-p3
+PASS new-color-srgb-alpha0-with-bg
+PASS new-color-oklch-half
+PASS new-attached-legal-seam
+PASS new-attached-out-of-scope
+PASS new-dialog-scope
+PASS new-legal-overlay
+PASS new-tooltip
+PASS new-grid-three-cols
+PASS new-grid-declared
+PASS new-grid-uneven
+PASS new-theme-night
+PASS new-theme-day
+PASS new-dpr-2
+PASS new-root-required
+PASS new-root-missing
+PASS new-no-candidates
+PASS new-required-missing
+PASS new-invalid-role
+PASS new-invalid-type
+PASS new-fallback-mode
+FAIL p1-repeat-wrapped-members
+    status pass != fail
+    issues [] != ['surface-gap:too-close:A->B']
+PASS p1-repeat-direct-selected
+FAIL new-portal-native-modal
+    status pass != fail
+    scopes 0 != 1
+FAIL new-portal-aria-alertdialog
+    status pass != fail
+    scopes 0 != 1
+FAIL new-native-dialog-inside-main
+    status pass != fail
+    scopes 0 != 1
+PASS new-portal-closed-and-ordinary-sibling
+PASS new-custom-root-excludes-external-dialog
+FAIL new-required-all-visible-matches
+    status pass != fail
+    issues [] != ['surface-contract:required-missing:-->-', 'surface-contract:required-missing:-->-']
+FAIL new-required-across-nested-scope
+    status fail != pass
+    issues ['surface-contract:required-missing:-->-'] != []
+FAIL new-required-portal-member
+    status fail != pass
+    issues ['surface-contract:required-missing:-->-'] != []
+    scopes 0 != 1
+FAIL review-declared-wrapper-surface-4
+    status pass != fail
+    issues [] != ['surface-gap:too-close:A->B']
+FAIL review-declared-display-contents-touch
+    status pass != fail
+    issues [] != ['surface-gap:touching:A->B']
+FAIL review-declared-nested-8
+    status fail != pass
+    issues ['surface-contract:declared-below-floor:-->-'] != []
+FAIL review-declared-inline-8
+    status fail != pass
+    issues ['surface-contract:declared-below-floor:-->-'] != []
+FAIL review-declared-mixed-repeat-types
+    status pass != fail
+    issues [] != ['surface-contract:declared-below-floor:-->-']
+FAIL review-declared-unused-column-floor
+    status fail != pass
+    issues ['surface-contract:declared-below-floor:-->-'] != []
+FAIL takeover-attached-block-wrong-axis
+    status pass != fail
+    issues [] != ['surface-overlap:overlap:A->B']
+PASS takeover-attached-block-facing-edge
+FAIL takeover-attached-inline-wrong-axis
+    status pass != fail
+    issues [] != ['surface-overlap:overlap:Left->Right']
+PASS takeover-attached-inline-facing-edge
+FAIL takeover-control-row-only
+    status review != fail
+    issues [] != ['surface-gap:touching:A->B']
+    surfaces [] != ['A', 'B']
+    excluded[Action] control-row != control
+FAIL takeover-control-list-root-five
+    status not-applicable != fail
+    issues [] != ['surface-focus:focus-unsafe:One->Two']
+PASS takeover-control-list-root-above-five
+FAIL takeover-fixed-clipped-by-transform
+    status fail != not-applicable
+    issues ['surface-overlap:overlap:A->B'] != []
+    surfaces ['A', 'B'] != ['A']
+    excluded[B] None != clipped
+PASS takeover-fixed-escapes-ordinary-overflow
+FAIL takeover-hidden-text-is-not-separator
+    status pass != fail
+    issues [] != ['surface-gap:too-close:A->B']
+PASS takeover-visible-text-remains-separator
+FAIL takeover-hidden-replaced-is-not-separator
+    status pass != fail
+    issues [] != ['surface-gap:too-close:A->B']
+PASS takeover-visible-replaced-remains-separator
+FAIL p1-nested-scope-once
+    scopes 5 != 1
+judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+wrote /private/tmp/tight-surface-p1-baseline.bg6mg4xA/tools/surface/golden.json
+126 / 147 fixture pages pass (failures incl. judge / colour rows: 21)
