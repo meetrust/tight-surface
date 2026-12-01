@@ -18,8 +18,8 @@
  },
  "lastChange": {
   "by": "Codex",
-  "at": "2026-12-01T16:38:34Z",
+  "at": "2026-12-01T20:12:51Z",
   "via": "Codex",
-  "note": "v2.8.0 Candidate：定稿声明交集、Attached 接缝与控件适用性。规则集 3，夹具集 3，187 个夹具，raw schema 2。正式版本 v2.7.0。"
+  "note": "v2.8.0 发布准备：定稿声明交集、Attached 接缝与控件适用性，并完成 README 收尾。引擎 1.1.0，规则集与夹具集 3，187 个夹具，raw schema 2。"
  }
 }

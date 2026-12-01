@@ -2,7 +2,7 @@
 
 版本号遵循语义化版本。v2.3.0 是迁入 GitHub 时的第一个标签；更早的版本按 Design System artifact 的修改记录补记，没有对应的 Git 标签。
 
-## v2.8.0 Candidate · 契约定稿与发布门禁
+## [2.8.0] · 契约定稿与发布门禁
 
 相邻表面检查重写为一份共享实现。起因是对 v2.7.0 的独立复核：在 v2.7.0 的 `page_check.py` 与 LoopLab `9276888` 的检测器上，用真实旧代码复现了一组缺陷：
 
@@ -12,7 +12,7 @@
 - `overflow: hidden; height: 0` 里看不见的盒子报出 −40px 的假重叠；
 - 两份手工同步的实现对同一个 `oklch` 边框给出了不同结论。
 
-本候选版本按 P2 的 D-01–D-14 与 R-01–R-06 定稿。正式版本为 v2.7.0。
+本版本按 P2 的 D-01–D-14 与 R-01–R-06 定稿。正式发布以 `v2.8.0` Git 标签为准。
 
 ### P2
 
@@ -37,7 +37,7 @@
   - v2.7.0 的 20 个夹具页面（LoopLab 旧检测器的 17 条用例与它们一一对应）；
   - 64 个新的边界页面。
 - `tools/surface/golden.json`：每个夹具的完整标准化输出，Python 与 TypeScript 两个适配器都必须逐字一致。
-- `tools/surface/manifest.json`：记录引擎、规则集、夹具版本与四个契约文件的 SHA-256。
+- `tools/surface/manifest.json`：记录引擎、规则集、夹具、raw schema 版本与五个契约文件的 SHA-256。
 - `tools/surface_engine.py`：Python 适配器。
 - `tools/surface_contract_test.py`：检查手写期望、golden、可见性兼容路径、阈值表、颜色表与 manifest。已加入 `npm run check`。
 - page_check 新增 `--surface-root`（默认 `main`）和 `--coverage FILE`（写出每次扫描的完整结果）。
@@ -64,6 +64,7 @@
 - 候选独立审查后增加 31 个回归夹具。修复主区外对话框及嵌套扫描、Required 逐实例核验、声明间距和重复组所有权，以及贴合接缝、控件列表和裁剪。共享规则集与夹具集升为 2。
 
 ### 文档
+- README 收尾：移除标题区的空格占位，整理窄屏设计原则的排版。
 - 设计说明“间距与布局”、验收清单“相邻表面”、技能：改写为上述规则，并加一条“重复项要声明”。
 - `docs/maintaining.md`：加“表面检测核心”一节，说明改规则的顺序（先夹具、再引擎、审 golden、更新 manifest）与下游同步方式。
 

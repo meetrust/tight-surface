@@ -9,27 +9,27 @@
 单一琥珀强调、信息优先，<br>用于 AI 应用、开发工具与数据叙事页面。<br>
 *An info-first interface language with Night and Day themes and a single amber accent.*
 
-![版本 v2.8.0 Candidate](https://img.shields.io/badge/version-v2.8.0%20Candidate-ffb347?style=flat-square&labelColor=111723)
+![源码版本 v2.8.0](https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723)
 
-[原则 Principles](#设计原则--principles)&nbsp;· [概览 Overview](#概览--overview)&nbsp;· [目录 Contents](#目录--contents)&nbsp;· [使用 Usage](#使用--usage)&nbsp;· [版本 Versioning](#版本--versioning)
+[原则 Principles](#设计原则--principles) · [概览 Overview](#概览--overview) · [目录 Contents](#目录--contents) · [使用 Usage](#使用--usage) · [结构 Structure](#项目结构--structure)
 
 </div>
 
 ## 设计原则 · Principles
 
-| # | 原则 Principle | 落成的规则 Rule |
-|---|---|---|
-| 1 | 信息优先<br><sub>Information first</sub> | 每个视觉元素都编码信息，每个数字都有出处<br><sub>Every mark encodes data, every number has a source</sub> |
-| 2 | 紧凑<br><sub>Compact</sub> | 4px 间距阶梯，同类元素同一尺寸<br><sub>A 4px spacing scale and one size per element type</sub> |
-| 3 | 平静<br><sub>Calm</sub> | 界面强调色只有琥珀和冰蓝，不用投影<br><sub>Amber and ice are the only UI accents, no shadows</sub> |
-| 4 | 具触感<br><sub>Tactile</sub> | 悬停位移只给精确指针，触控目标不小于 24px<br><sub>Hover lift for fine pointers only, targets of 24px or more</sub> |
-| 5 | 可访问性良好<br><sub>Accessible</sub> | 文字对比度 ≥4.5:1，axe-core 零违规<br><sub>Text contrast of 4.5:1 or more, zero axe-core violations</sub> |
-| 6 | 同一系列，不同版式<br><sub>One family, many layouts</sub> | token、字体和尺寸相同，骨架和首屏可以不同<br><sub>Shared tokens, fonts and sizes with a free skeleton and hero</sub> |
-| 7 | 可验证<br><sub>Verifiable</sub> | 每条规则都有脚本检查，320–1440px 全宽度验收<br><sub>Every rule is scripted and checked from 320 to 1440px</sub> |
-| 8 | 中文排版优先<br><sub>Chinese typography first</sub> | 中英文之间加空格，全角标点，不留单字孤行<br><sub>Spaces between Chinese and Latin, full-width punctuation, no orphans</sub> |
-| 9 | 原生实现优先<br><sub>Native first</sub> | 图表用 HTML、CSS 和内联 SVG，不引入图表库<br><sub>Charts in HTML, CSS and inline SVG, no chart libraries</sub> |
-| 10 | README 原生可读<br><sub>Native README</sub> | 只用 GitHub 能渲染的写法，不放图片，中英对照<br><sub>GitHub-native markup, no images, bilingual</sub> |
-| 11 | 动效说明变化<br><sub>Motion explains change</sub> | 先退出、再移动、后进入，数字不从 0 数起，持续的动效可以暂停<br><sub>Exit, move, then enter; no count-ups; lasting motion can be paused</sub> |
+| 原则 Principle | 落成的规则 Rule |
+|---|---|
+| 信息优先<br><sub>1. Information first</sub> | 每个视觉元素都编码信息，每个数字都有出处<br><sub>Every mark encodes data, every number has a source</sub> |
+| 紧凑<br><sub>2. Compact</sub> | 4px 间距阶梯，同类元素同一尺寸<br><sub>A 4px spacing scale and one size per element type</sub> |
+| 平静<br><sub>3. Calm</sub> | 界面强调色只有琥珀和冰蓝，不用投影<br><sub>Amber and ice are the only UI accents, no shadows</sub> |
+| 具触感<br><sub>4. Tactile</sub> | 悬停位移只给精确指针，触控目标不小于 24px<br><sub>Hover lift for fine pointers only, targets of 24px or more</sub> |
+| 可访问性良好<br><sub>5. Accessible</sub> | 文字对比度 ≥4.5:1，axe-core 零违规<br><sub>Text contrast of 4.5:1 or more, zero axe-core violations</sub> |
+| 同一系列，不同版式<br><sub>6. One family, many layouts</sub> | token、字体和尺寸相同，骨架和首屏可以不同<br><sub>Shared tokens, fonts and sizes with a free skeleton and hero</sub> |
+| 可验证<br><sub>7. Verifiable</sub> | 每条规则都有脚本检查，320–1440px 全宽度验收<br><sub>Every rule is scripted and checked from 320 to 1440px</sub> |
+| 中文排版优先<br><sub>8. Chinese typography first</sub> | 中英文之间加空格，全角标点，不留单字孤行<br><sub>Spaces between Chinese and Latin, full-width punctuation, no orphans</sub> |
+| 原生实现优先<br><sub>9. Native first</sub> | 图表用 HTML、CSS 和内联 SVG，不引入图表库<br><sub>Charts in HTML, CSS and inline SVG, no chart libraries</sub> |
+| README 原生可读<br><sub>10. Native README</sub> | 只用 GitHub 能渲染的写法，不放图片，中英对照<br><sub>GitHub-native markup, no images, bilingual</sub> |
+| 动效说明变化<br><sub>11. Motion explains change</sub> | 先退出、再移动、后进入，数字不从 0 数起，持续的动效可以暂停<br><sub>Exit, move, then enter; no count-ups; lasting motion can be paused</sub> |
 
 <sub>每条原则在 [design-system/README.md](design-system/README.md) 里展开为可检验的规则。<br>Each principle expands into checkable rules in the design system README.</sub>
 
@@ -39,9 +39,13 @@ Tight Surface 是一套跨产品的界面设计语言：同一套 token 和组�
 
 Tight Surface is a cross-product interface language. One set of tokens and components builds handbooks, maps, dashboards and agent apps that still read as one family. Night is the default theme; add `data-theme="day"` to `<html>` for the light Day theme, which changes colours only.
 
+源码版本为 **v2.8.0**，正式发布以仓库的 `v2.8.0` 标签为准。变更见 [CHANGELOG.md](CHANGELOG.md)，严格门禁和消费方接入见[表面契约与迁移说明](tools/surface/CANDIDATE.md)。
+
+The source version is **v2.8.0**. The repository tag `v2.8.0` identifies the formal release. See [CHANGELOG.md](CHANGELOG.md) for changes and the [surface contract and migration guide](tools/surface/CANDIDATE.md) for the strict gate and consumer integration.
+
 | **11** | **2** | **45** | **28** | **25** |
 |---|---|---|---|---|
-| 设计原则<br><sub>Principles</sub> | 主题<br><sub>Themes</sub> | 颜色 token<br><sub>Colour tokens</sub> | 组件<br><sub>Components</sub> | 已适配的 Kumo 组件<br><sub>Kumo components adapted</sub> |
+| 设计原则<br><sub>Principles</sub> | 主题<br><sub>Themes</sub> | 颜色 token<br><sub>Colour tokens</sub> | 组件<br><sub>Components</sub> | Kumo 对照页组件<br><sub>Kumo components in the demo</sub> |
 
 ## 目录 · Contents
 
@@ -72,36 +76,16 @@ Load `tokens.css` first, then `components/bundle.css`; class names and markup ar
 <link rel="stylesheet" href="tight-surface/components/bundle.css">
 ```
 
-修改组件或 token 后，在仓库根目录运行检查，全部零问题再提交：
+交付前按[验收清单](design-system/qa.md)运行页面检查，结果为零项失败后再交付。严格模式按共享契约检查相邻表面间距。
 
-After changing a component or a token, run the checks from the repository root and commit only when they report zero problems:
+Follow the [QA checklist](design-system/qa.md) and run the page check before delivery. Resolve every failure before delivering. Strict mode checks adjacent surface gaps against the shared contract.
 
 ```bash
 python3 -m pip install -r tools/surface/requirements.txt
-python3 -m playwright install chromium webkit
-npm ci
-npm run check
-python3 tools/surface_contract_test.py --browser webkit
-```
-
-交付用 Tight Surface 做的页面前，再跑一遍页面检查：占位内容、按钮文案、可见标签、主操作、并排对齐、行长、贴边、空白、章节间距和相邻表面间距，以及减弱动效、默认可读、可以暂停和动效参数四项动效检查，FAIL 为 0 才交付。
-
-Before delivering a page built with Tight Surface, run the page check for leftover placeholders, generic button labels, visible field labels, one primary action per group, row alignment, line length, edge gaps, blank bands, section spacing and the gap between stacked surfaces, plus four motion checks: reduced motion, readable by default, pausable and motion tokens; deliver only with zero FAILs.
-
-```bash
-python3 tools/page_check.py path/to/index.html   # or a URL such as http://localhost:5173/
+python3 -m playwright install chromium
+python3 tools/page_check.py path/to/index.html
 python3 tools/page_check.py path/to/index.html --strict-surface --surface-root main
 ```
-
-## 版本 · Versioning
-
-当前分支为 **v2.8.0 Candidate**，正式版本为 **v2.7.0**。严格门禁和消费方接入见[候选表面契约](tools/surface/CANDIDATE.md)。
-
-This branch is **v2.8.0 Candidate**. The released version is **v2.7.0**. See the [candidate surface contract](tools/surface/CANDIDATE.md) for the strict gate and adapter migration.
-
-版本号遵循语义化版本：新增或修改规则和组件升次版本号，修正升修订号，删除或改名 token 升主版本号。每个版本的变化写在 [CHANGELOG.md](CHANGELOG.md)，同步到 Design System artifact 和技能的步骤见[维护与同步](docs/maintaining.md)。
-
-Versions follow semantic versioning: new or changed rules and components bump the minor version, fixes bump the patch, and removing or renaming a token bumps the major version. Release notes are in the changelog, and the steps for syncing the artifact and the skill are in the maintenance guide.
 
 ## 项目结构 · Structure
 
