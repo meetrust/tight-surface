@@ -1,0 +1,33 @@
+MATCH clean: exit=0 expected=0; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+  manifest OK · engine 1.0.0 · ruleset 2 · engine.js 9ba89d2ad7ff
+MATCH duplicate-fixture: exit=1 expected=1; rewrote=[]
+  FAIL fixtures.json: duplicate fixture IDs: zip-variant_repeat
+MATCH stale-golden: exit=1 expected=1; rewrote=[]
+  FAIL golden.json: fixture ID mismatch (missing=[], extra=['obsolete-fixture'])
+MATCH missing-golden: exit=1 expected=1; rewrote=[]
+  FAIL golden.json: fixture ID mismatch (missing=['zip-variant_repeat'], extra=[])
+MATCH duplicate-golden: exit=1 expected=1; rewrote=[]
+  FAIL golden.json: duplicate key 'zip-variant_repeat'
+MATCH fixture-schema-drift-with-rehash: exit=1 expected=1; rewrote=[]
+  FAIL fixtures.json: schemaVersion 2 does not match engine.js 1
+MATCH engine-schema-drift-with-rehash: exit=1 expected=1; rewrote=[]
+  FAIL fixtures.json: schemaVersion 1 does not match engine.js 2
+MATCH scan-schema-drift-with-rehash: exit=1 expected=1; rewrote=[]
+  FAIL scan result for zip-variant_repeat: schemaVersion 2 does not match engine.js 1
+MATCH manifest-schema-drift: exit=1 expected=1; rewrote=[]
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+  FAIL manifest.json: schemaVersion 2 does not match engine.js 1
+MATCH duplicate-fixture-write-golden: exit=1 expected=1; rewrote=[]
+  FAIL fixtures.json: duplicate fixture IDs: zip-variant_repeat
+MATCH fixture-schema-drift-write-manifest: exit=1 expected=1; rewrote=[]
+  FAIL fixtures.json: schemaVersion 2 does not match engine.js 1
+MATCH stale-golden-write-manifest: exit=1 expected=1; rewrote=[]
+  FAIL golden.json: fixture ID mismatch (missing=[], extra=['obsolete-fixture'])
+MATCH stale-golden-regenerated: exit=0 expected=0; rewrote=['golden.json']
+  judge 58 rows · colours 10 rows · chromium 145.0.7632.6
+  wrote /private/tmp/tight-surface-gap-hardening/docs/evidence/surface-gap-hardening-p1/stale-golden-regenerated.jotul0i0/tools/surface/golden.json
+  1 / 1 fixture pages pass (failures incl. judge / colour rows: 0)
+13/13 case expectations matched.

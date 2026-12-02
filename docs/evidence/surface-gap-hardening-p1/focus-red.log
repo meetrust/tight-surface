@@ -1,0 +1,4 @@
+Chromium 145.0.7632.6 engine 286843b144ef1f0b626974ff0edc680c44d218df25869285b275944bdde8f169
+p1-declared-inline-focus-unsafe actual {"mode": "strict", "status": "pass", "surfaces": [{"label": "A", "source": "declared", "type": "card", "group": null}, {"label": "B", "source": "declared", "type": "note", "group": null}], "excluded": [], "unclassified": [], "pairs": [{"a": "A", "b": "B", "axis": "inline", "relation": "independent", "gap": 4, "need": 4, "verdict": "declared"}], "issues": [], "diagnostics": [], "scopes": []}
+FAIL status pass != fail
+FAIL issues [] != ['surface-focus:focus-unsafe:A->B']

@@ -2,6 +2,75 @@
 
 版本号遵循语义化版本。v2.3.0 是迁入 GitHub 时的第一个标签；更早的版本按 Design System artifact 的修改记录补记，没有对应的 Git 标签。
 
+## [2.8.0] · 契约定稿与发布门禁
+
+相邻表面检查重写为一份共享实现。起因是对 v2.7.0 的独立复核：在 v2.7.0 的 `page_check.py` 与 LoopLab `9276888` 的检测器上，用真实旧代码复现了一组缺陷：
+
+- 按类名推断“同一列表”，会把不同的组降级、把带 `selected` 类的同组拆开；
+- 只比较“正上方最近的一块”，会漏掉同顶的重叠和被遮挡的重叠；
+- `min-height` 等于固定高度 Token、或位于控件组内部的内容卡被整组排除；
+- `overflow: hidden; height: 0` 里看不见的盒子报出 −40px 的假重叠；
+- 两份手工同步的实现对同一个 `oklch` 边框给出了不同结论。
+
+本版本按 P2 的 D-01–D-14 与 R-01–R-06 定稿。正式发布以 `v2.8.0` Git 标签为准。
+
+### P2
+
+- 声明目标容差与语义下限取交集。声明 `sp-5` 的 23px、声明 `sp-2` 的 7px 现在失败。可聚焦表面和控件行的实测距离仍须严格大于 5px。
+- Attached 需要真实同轴邻接、至少 50% 的正交投影及可见迎面边框。透明迎面边框、角部相交和跨过实际布局成员的接缝照常报告。
+- 控件扫描记录每个有效配对和执行规则。纯控件两行 6px 的结果为 `pass`，真实键盘焦点仍单独验收。一个原生列表项含多个根表面时进入 `review`。
+- `page_check.py --strict-surface` 按主题、视口和作用域执行状态门禁。逐实例节点定位使用实际 DOM 路径。旧 CLI 的默认退出码与 `--json` 列表兼容。
+- 引擎 1.1.0、规则集 3、夹具集 3、raw schema 2。187 个共享夹具、80 条数学阈值、10 条颜色检查。Normalized Golden 保留原格式。迁移与取证方式见[候选表面契约](tools/surface/CANDIDATE.md)和 [P2 工程记录](docs/surface-gap-hardening-p2.md)。
+
+### 新增
+- `tools/surface/engine.js`：相邻表面规则的唯一实现。page_check 和组件预览检查执行这份字节，消费方可按提交固定并验证同一份实现。契约写在 `tools/surface/README.md`，主要内容：
+  - 分类：先看声明，再看推断。声明用 `data-ts-surface` 类型、`data-ts-role` 角色、`data-ts-repeat-group` 重复组、`data-ts-gap` 容器间距、`data-ts-scope` 与对话框作用域。推断不了的候选列为未分类，不静默消失。
+  - 二维重叠：任意两块独立表面不得在两个轴上相交（`surface-overlap`）。
+  - 纵向与横向间距：`surface-gap`、`surface-inline-gap`。
+  - 控件列表的焦点安全：`surface-focus`。
+  - 声明契约：`surface-contract`。
+  - 可见性与裁剪按可见盒计算，颜色透明度读浏览器实际绘制的像素。
+  - 缺扫描根、缺间距 Token 时状态为 `blocked`。
+  - 每次扫描输出候选、排除理由、配对、问题与状态。
+- `tools/surface/fixtures.json`：PR #3 原候选有 117 个夹具页面，每个都有手写期望和对应的审查编号。另有阈值边界 58 行、颜色 10 行。来源：
+  - 独立复核的 20 个场景保留原始 HTML，并加入 12 个声明对照和 1 个原始 Token 缺失对照；
+  - v2.7.0 的 20 个夹具页面（LoopLab 旧检测器的 17 条用例与它们一一对应）；
+  - 64 个新的边界页面。
+- `tools/surface/golden.json`：每个夹具的完整标准化输出，Python 与 TypeScript 两个适配器都必须逐字一致。
+- `tools/surface/manifest.json`：记录引擎、规则集、夹具、raw schema 版本与五个契约文件的 SHA-256。
+- `tools/surface_engine.py`：Python 适配器。
+- `tools/surface_contract_test.py`：检查手写期望、golden、可见性兼容路径、阈值表、颜色表与 manifest。已加入 `npm run check`。
+- page_check 新增 `--surface-root`（默认 `main`）和 `--coverage FILE`（写出每次扫描的完整结果）。
+
+### 变更（可能让原先通过的页面失败）
+- 同一组重复内容表面的下限从 6px 改为 `sp-2`。6px 只在控件列表（`data-ts-role="control-list"`，导航、排序控件）里合法，判定是“间距大于焦点环外伸的 5px”。
+- 重复组不再按类名推断：`ul` / `ol` 的直接列表项自动算一组；其他容器要加 `data-ts-repeat-group`，成员用 `data-ts-surface` 标明类型。未声明的同类卡片按不同表面处理，要求 `sp-5`。
+- 三种容差分开：
+  - 相接：±1px；
+  - 声明的目标值：±1px；
+  - 下限：只留 0.1px，7px 过不了 8px 的下限；
+  - 焦点安全：严格大于 5px。
+- 固定高度 Token 不再是排除依据；控件组只排除自身，后代照常分类。
+- 只有底色、或只有上下边框的盒子列为未分类（WARN）；可聚焦元素只有底色时，视为控件的高亮状态（`interactive-fill`），排除并记录。
+- 扫描根必须显式给出，不再退回 `body`。
+- `data-surface-attached` 只豁免直接成员之间、不超过边框宽度的接缝。
+- page_check 的 surface-gap 输出改为引擎的规则编号（`surface-overlap`、`surface-gap`、`surface-inline-gap`、`surface-focus`、`surface-contract`、`surface-classification`）。
+
+### 修正
+- 五个组件预览改为声明自己是什么，几何不变：
+  - Icon 图标格、ElementTile 课程元素格、ThinkingTrace 的两个示例：声明为重复组；
+  - StatTile 的数据条、Cover：声明为表面。
+- 引擎去掉两个未使用的 `catch` 绑定。
+- 候选独立审查后增加 31 个回归夹具。修复主区外对话框及嵌套扫描、Required 逐实例核验、声明间距和重复组所有权，以及贴合接缝、控件列表和裁剪。共享规则集与夹具集升为 2。
+
+### 文档
+- README 收尾：移除标题区的空格占位，整理窄屏设计原则的排版。
+- 设计说明“间距与布局”、验收清单“相邻表面”、技能：改写为上述规则，并加一条“重复项要声明”。
+- `docs/maintaining.md`：加“表面检测核心”一节，说明改规则的顺序（先夹具、再引擎、审 golden、更新 manifest）与下游同步方式。
+
+### 验收
+- 接续分支的 148 个夹具、跨浏览器验证、真实 Red / Green 日志和待批准事项见 [P1 加固记录](docs/surface-gap-hardening-p1.md)。
+
 ## [2.7.0] · 2026-11-30
 
 新增一项页面检查。起因是 LoopLab 的三处缺陷（参考资料、结业答辩、学习记录）：最后一块卡片或图与下一块提醒或卡片的边框直接相接，实测间距为 0。三处的成因相同：前一块在一个靠 `gap` 排列的容器里，后一块是容器外的兄弟节点；`gap` 只作用于直接子项，组件本身又不带外边距，于是这条边界没有任何规则提供间距。v2.6.4 的 page_check 在这三个页面上是 0 FAIL、0 WARN，已有检查都量不到同一章节里上下两块之间的净间距。

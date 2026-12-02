@@ -17,9 +17,9 @@
   "sections": []
  },
  "lastChange": {
-  "by": "韩同学",
-  "at": "2026-11-30T09:16:00Z",
-  "via": "Claude chat",
-  "note": "v2.7.0 新增：上下相邻的独立表面由共同的布局容器提供间距（页面一级 sp-5、同一列表的重复项至少 6px、表面内部至少 sp-2）；page_check 增加 surface-gap 检查与夹具，组件预览同样检查。"
+  "by": "Codex",
+  "at": "2026-12-01T20:12:51Z",
+  "via": "Codex",
+  "note": "v2.8.0 发布准备：定稿声明交集、Attached 接缝与控件适用性，并完成 README 收尾。引擎 1.1.0，规则集与夹具集 3，187 个夹具，raw schema 2。"
  }
 }
