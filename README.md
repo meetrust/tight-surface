@@ -18,9 +18,9 @@
 
 | 任务 Task | 从这里开始 Start here |
 |---|---|
-| 让 Agent 审阅界面<br><sub>Review a UI with an agent</sub> | 指定[仓内 Skill](skill/SKILL.md) 和目标文件<br><sub>Select the local skill and the file to review</sub> |
+| 让 Agent<br>审阅界面<br><sub>Review a UI with an agent</sub> | 指定[仓内 Skill](skill/SKILL.md)<br>和目标文件<br><sub>Select the local skill and the file to review</sub> |
 | 设计页面<br><sub>Design a page</sub> | 用[间距与布局](design-system/README.md#间距与布局)组织信息<br><sub>Group related information with spacing</sub> |
-| 编写首页<br><sub>Write a README</sub> | 按[阅读规范](design-system/github-readme.md)检查双语与链接<br><sub>Check both languages and links</sub> |
+| 编写首页<br><sub>Write a README</sub> | [阅读规范](design-system/github-readme.md)：双语与链接<br><sub>Check both languages and links</sub> |
 
 <sub>v3.0.0 研发预览。当前需显式选择仓内 Skill。<br>v3.0.0 development preview. Select the local skill explicitly.</sub>
 
@@ -42,12 +42,12 @@ Use spacing to group labels, values and actions. Amber marks the current item an
 
 | 需要做什么 Task | 参考资料 Reference |
 |---|---|
-| 选颜色、字阶和间距<br><sub>Choose colours, type and spacing</sub> | [设计基础](design-system/README.md)与[设计变量](design-system/tokens.css)<br><sub>Foundations and CSS variables</sub> |
-| 检查面板间距与焦点环<br><sub>Check panel gaps and focus rings</sub> | [表面契约](tools/surface/README.md#规则)<br><sub>Surface contract</sub> |
-| 发现内容溢出与数据不一致<br><sub>Find overflow and data mismatches</sub> | [内容契约](docs/content-contract/specification.md)<br><sub>Content contract</sub> |
-| 核对按钮尺寸与命中区域<br><sub>Check button sizes and hit targets</sub> | [按钮指南](design-system/components/Button/README.md)与[控件契约](docs/control-contract/specification.md)<br><sub>Button guide and Control contract</sub> |
-| 处理加载、取消与重试<br><sub>Handle loading, cancellation and retries</sub> | [交互](design-system/interaction.md)、[动效](design-system/motion.md)与[异步报告](design-system/async-action.md)<br><sub>Interaction, motion and the async report</sub> |
-| 设计任务审批与结果预览<br><sub>Design approvals and result previews</sub> | [Agent 界面模式](design-system/agent-ui-patterns.md)<br><sub>Agent UI patterns</sub> |
+| 配色、字阶与间距<br><sub>Choose colours, type and spacing</sub> | [设计基础](design-system/README.md)<br>[设计变量](design-system/tokens.css)<br><sub>Foundations and CSS variables</sub> |
+| 面板间距与焦点环<br><sub>Check panel gaps and focus rings</sub> | [表面契约](tools/surface/README.md#规则)<br><sub>Surface contract</sub> |
+| 发现内容溢出<br>与数据不一致<br><sub>Find overflow and data mismatches</sub> | [内容契约](docs/content-contract/specification.md)<br><sub>Content contract</sub> |
+| 核对按钮尺寸<br>与命中区域<br><sub>Check button sizes and hit targets</sub> | [按钮指南](design-system/components/Button/README.md)<br>[控件契约](docs/control-contract/specification.md)<br><sub>Button guide and Control contract</sub> |
+| 加载、取消与重试<br><sub>Handle loading, cancellation and retries</sub> | [交互](design-system/interaction.md)、[动效](design-system/motion.md)<br>[异步报告](design-system/async-action.md)<br><sub>Interaction, motion and the async report</sub> |
+| 设计任务审批<br>与结果预览<br><sub>Design approvals and result previews</sub> | [Agent 界面模式](design-system/agent-ui-patterns.md)<br><sub>Agent UI patterns</sub> |
 
 ## 本地运行 · Run locally
 
@@ -71,9 +71,9 @@ For example, the [sample styles](tools/control-contract/reference/interaction-la
 
 **运行检查 · Run checks**
 
-在仓库根目录，用已配好[锁定依赖](tools/surface/requirements.txt)的 Python 环境检查首页和 Skill。第一条命令检查 README 格式和仓内链接，第二条核对入口、规则和版本。按报错修正后，重跑对应命令。
+在仓库根目录，用已配好[锁定依赖](tools/surface/requirements.txt)的 Python 环境检查首页和 Skill。第一条命令检查 README 格式和仓内链接，第二条核对入口、规则和版本。按报错修正后，重跑对应命令。要保留末尾换行，请打开 README.md 的 Raw 视图，从代码首行的行首选到结束围栏的行首。
 
-From the repository root, use a Python environment with the [pinned dependencies](tools/surface/requirements.txt). The first command checks README formatting and local links. The second checks skill entry points, rules and versions. Fix reported errors and rerun the affected command.
+From the repository root, use a Python environment with the [pinned dependencies](tools/surface/requirements.txt). The first command checks README formatting and local links. The second checks skill entry points, rules and versions. Fix reported errors and rerun the affected command. To keep the final newline, open README.md in Raw view and select from the start of the first code line to the start of the closing fence.
 
 ```sh
 python3 -IB \
