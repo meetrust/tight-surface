@@ -1,0 +1,58 @@
+.panel-reference .reading-bar { display: flex; padding-inline: var(--sp-4); }
+.panel-reference .reading-tools { flex-wrap: wrap; }
+.panel-reference main { max-inline-size: 64ch; }
+.panel-reference main section {
+  margin-block-start: var(--sp-5);
+  padding: var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--panel);
+}
+.panel-reference main p { margin-block: 0 var(--sp-3); }
+.panel-reference main [tabindex] { scroll-margin-block-start: calc(var(--reading-bar) + var(--sp-4)); }
+.panel-reference #reading-scroll { scrollbar-gutter: stable; scroll-behavior: auto; }
+.panel-reference [hidden] { display: none; }
+html[data-panel-locked], .panel-reference #reading-scroll[data-panel-locked] {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scroll-behavior: auto;
+}
+
+@media (width > 1024px) {
+  .panel-reference #reading-scroll { padding-inline-end: calc(var(--toc-w) + var(--sp-4)); }
+}
+@media (max-width: 760px) {
+  html:has(.panel-reference) { --reading-bar: calc(var(--nav-h) + 1px); }
+}
+.reader-panel {
+  box-sizing: border-box;
+  z-index: 2;
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  overscroll-behavior: contain;
+}
+.reader-panel:is([open], [data-panel-exit]) { display: grid; gap: var(--sp-2); }
+.reader-panel:modal {
+  inset-block-start: var(--sp-4);
+  max-block-size: calc(100dvh - 2 * var(--sp-4));
+  box-shadow: var(--shadow-drawer);
+}
+.reader-panel::backdrop { background: var(--void); opacity: .7; }
+.reader-panel h2 { font-size: var(--fs-lg); }
+.reader-panel label { display: grid; gap: var(--sp-1); }
+.reader-panel textarea { min-inline-size: 0; resize: block; }
+.reader-panel[data-panel-exit] { inset: auto; z-index: 0; max-block-size: none; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-panel-enter] { animation: reader-panel-enter var(--dur-drawer) var(--ease) both; }
+  [data-panel-exit] { animation: reader-panel-exit var(--dur-drawer) var(--ease) both; }
+}
+@keyframes reader-panel-enter { from { transform: translateX(var(--panel-from, var(--enter-shift))); } }
+@keyframes reader-panel-exit {
+  from { transform: translateX(var(--panel-from)); opacity: 1; }
+  to { transform: translateX(var(--enter-shift)); opacity: var(--enter-opacity); }
+}
+@media (forced-colors: active) {
+  .reader-panel::backdrop { background: Canvas; opacity: .8; }
+  .reader-panel { border-color: CanvasText; }
+}

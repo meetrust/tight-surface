@@ -1,0 +1,165 @@
+[
+  {
+    "id": "field-label-visibility",
+    "file": "field-labels.html",
+    "checks": [
+      {
+        "id": "CC-SEM-01",
+        "selector": "#visible-explicit",
+        "region": "visible-explicit",
+        "component": "Field",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#visible-wrap",
+        "region": "visible-wrap",
+        "component": "Field",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#visible-aria",
+        "region": "visible-aria",
+        "component": "Field",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#visible-partial",
+        "region": "visible-partial",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#sr-only-label",
+        "region": "sr-only-label",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#modern-hidden-label",
+        "region": "modern-hidden-label",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#label-in-overflow",
+        "region": "label-in-overflow",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#ancestor-hidden-label",
+        "region": "ancestor-hidden-label",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#unassociated-label",
+        "region": "unassociated-label",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#aria-name-only",
+        "region": "aria-name-only",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#transparent-label",
+        "region": "transparent-label",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#filtered-label",
+        "region": "filtered-label",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#masked-label",
+        "region": "masked-label",
+        "component": "Field",
+        "status": "UNSUPPORTED"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#shape-unknown",
+        "region": "shape-unknown",
+        "component": "Field",
+        "status": "UNSUPPORTED"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#hidden-controls",
+        "region": "hidden-controls",
+        "component": "Field",
+        "status": "N/A"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#pagination",
+        "region": "pagination",
+        "component": "Field",
+        "status": "N/A"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#below-fold",
+        "region": "below-fold",
+        "component": "Field",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "id": "content-region-distinguishability",
+    "file": "content-regions.html",
+    "checks": [
+      {
+        "id": "CC-SEM-02",
+        "selector": "#repeated-formula",
+        "region": "repeated-formula",
+        "component": "ScrollRegion",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-02",
+        "selector": "#scoped-legal",
+        "region": "scoped-legal",
+        "component": "ScrollRegion",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-02",
+        "selector": "#non-scrolling",
+        "region": "non-scrolling",
+        "component": "ScrollRegion",
+        "status": "N/A"
+      },
+      {
+        "id": "CC-SEM-02",
+        "selector": "#unnamed-region",
+        "region": "unnamed-region",
+        "component": "ScrollRegion",
+        "status": "FAIL"
+      }
+    ],
+    "widths": [
+      320,
+      1440
+    ]
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tight Surface Content Contract v1 candidate result",
+  "type": "object",
+  "required": ["schema_version", "contract_version", "fixture_version", "registry_sha256", "host", "declaration", "declaration_trust", "results", "views", "required_checks", "gate"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "contract_version": {"type": "string"},
+    "fixture_version": {"type": ["string", "null"]},
+    "registry_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "host": {"type": "object"},
+    "declaration": {"type": ["object", "null"]},
+    "declaration_trust": {
+      "type": "object",
+      "required": ["reason_and_evidence", "independent_review"],
+      "properties": {
+        "reason_and_evidence": {"const": "caller_asserted"},
+        "independent_review": {"const": "not_verified"}
+      }
+    },
+    "views": {"type": "array", "items": {"type": "object"}},
+    "results": {"type": "array", "items": {"$ref": "#/$defs/result"}},
+    "required_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["identity", "origin", "result_index"],
+        "properties": {
+          "identity": {"$ref": "#/$defs/check_identity"},
+          "origin": {"enum": ["target_required_rule", "explicit_required_rule", "explicit_required_check", "default_required_check"]},
+          "result_index": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "required": ["mode", "targets", "passed", "required", "required_completed", "required_unobserved", "coverage_complete", "manual_review_required", "blocking", "counts"],
+      "properties": {
+        "mode": {"enum": ["formal", "diagnostic"]},
+        "targets": {"type": "integer", "minimum": 0},
+        "passed": {"type": "boolean"},
+        "required": {"type": "integer", "minimum": 0},
+        "required_completed": {"type": "integer", "minimum": 0},
+        "required_unobserved": {"type": "integer", "minimum": 0},
+        "coverage_complete": {"type": "boolean"},
+        "manual_review_required": {"type": "integer", "minimum": 0},
+        "blocking": {"type": "integer", "minimum": 0},
+        "counts": {"type": "object", "required": ["PASS", "FAIL", "N/A", "UNSUPPORTED", "NOT_TESTED", "ERROR"], "additionalProperties": {"type": "integer", "minimum": 0}}
+      }
+    }
+  },
+  "$defs": {
+    "check_identity": {
+      "type": "object",
+      "required": ["target_index", "check_index", "route", "state", "adapter", "browser", "region", "rule_id", "selector"],
+      "properties": {
+        "target_index": {"type": "integer", "minimum": 0},
+        "check_index": {"type": ["integer", "null"], "minimum": 0},
+        "route": {"type": ["string", "null"]},
+        "state": {"type": ["string", "null"]},
+        "adapter": {"type": ["string", "null"]},
+        "browser": {"type": ["string", "null"]},
+        "region": {"type": ["string", "null"]},
+        "rule_id": {"type": ["string", "null"]},
+        "selector": {"type": ["string", "null"]}
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": ["contract_version", "rule_id", "rule_version", "rule_sha256", "rule_sources", "check_identity", "repository", "commit", "git_tree", "route", "state", "region", "component", "browser_engine", "browser_version", "viewport", "product_theme", "system_preferences", "expected", "observed", "status", "reason", "required", "evidence_refs"],
+      "properties": {
+        "contract_version": {"type": "string"},
+        "rule_id": {"type": ["string", "null"]},
+        "rule_version": {"type": ["integer", "null"]},
+        "rule_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "rule_sources": {"type": ["array", "null"], "minItems": 1, "items": {"type": "string"}},
+        "check_identity": {"anyOf": [{"$ref": "#/$defs/check_identity"}, {"type": "null"}]},
+        "repository": {"type": ["string", "null"]},
+        "commit": {"type": ["string", "null"]},
+        "git_tree": {"type": ["string", "null"]},
+        "route": {"type": ["string", "null"]},
+        "state": {"type": ["string", "null"]},
+        "region": {"type": ["string", "null"]},
+        "component": {"type": ["string", "null"]},
+        "browser_engine": {"type": ["string", "null"]},
+        "browser_version": {"type": ["string", "null"]},
+        "viewport": {"type": ["object", "null"]},
+        "product_theme": {"type": ["object", "null"]},
+        "system_preferences": {"type": ["object", "null"]},
+        "expected": {"type": "object", "minProperties": 1},
+        "observed": {"type": "object", "minProperties": 1},
+        "status": {"enum": ["PASS", "FAIL", "N/A", "UNSUPPORTED", "NOT_TESTED", "ERROR"]},
+        "reason": {"type": "string", "minLength": 1},
+        "required": {"type": "boolean"},
+        "acceptance": {
+          "type": "object",
+          "required": ["reason", "evidence", "evidence_verification"],
+          "properties": {
+            "reason": {"type": "string", "minLength": 1},
+            "evidence": {"type": "string", "minLength": 1},
+            "evidence_verification": {"const": "manual_review_required"}
+          }
+        },
+        "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^#/"}}
+      },
+      "if": {"properties": {"status": {"const": "PASS"}}},
+      "then": {
+        "properties": {
+          "rule_id": {"type": "string"}, "rule_version": {"type": "integer"}, "rule_sha256": {"type": "string"},
+          "repository": {"type": "string"}, "commit": {"pattern": "^[a-f0-9]{40}$", "type": "string"}, "git_tree": {"pattern": "^[a-f0-9]{40}$", "type": "string"},
+          "route": {"type": "string"}, "state": {"type": "string"}, "region": {"type": "string"}, "component": {"type": "string"},
+          "browser_engine": {"enum": ["chromium", "webkit"]}, "browser_version": {"type": "string"}, "viewport": {"type": "object"},
+          "product_theme": {"type": "object"}, "system_preferences": {"type": "object"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,462 @@
+[
+  {
+    "id": "adapter-native",
+    "adapter": "native",
+    "file": "dist/native.html",
+    "widths": [
+      320,
+      1440
+    ],
+    "checks": [
+      {
+        "id": "CC-SEM-01",
+        "selector": "#visible-label",
+        "region": "run-filters",
+        "component": "RunInput",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#hidden-label",
+        "region": "run-filters",
+        "component": "OwnerInput",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#existing-anchor",
+        "region": "report-sections",
+        "component": "SummaryLink",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#missing-anchor",
+        "region": "report-sections",
+        "component": "DetailsLink",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#wrapped-run",
+        "region": "run-summary",
+        "component": "WrappedRunId",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#clipped-run",
+        "region": "run-summary",
+        "component": "ClippedRunId",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#results",
+        "region": "run-results",
+        "component": "DataTable",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "Last column",
+          "requireOverflow": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "adapter-kumo",
+    "adapter": "kumo",
+    "file": "dist/kumo.html",
+    "widths": [
+      320,
+      1440
+    ],
+    "ready": "html[data-fixture-ready=\"true\"]",
+    "checks": [
+      {
+        "id": "CC-SEM-01",
+        "selector": "#visible-label",
+        "region": "run-filters",
+        "component": "RunInput",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#hidden-label",
+        "region": "run-filters",
+        "component": "OwnerInput",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#existing-anchor",
+        "region": "report-sections",
+        "component": "SummaryLink",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#missing-anchor",
+        "region": "report-sections",
+        "component": "DetailsLink",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#wrapped-run",
+        "region": "run-summary",
+        "component": "WrappedRunId",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#clipped-run",
+        "region": "run-summary",
+        "component": "ClippedRunId",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#results",
+        "region": "run-results",
+        "component": "DataTable",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "Last column",
+          "requireOverflow": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "adapter-base-ui",
+    "adapter": "base-ui",
+    "file": "dist/base-ui.html",
+    "widths": [
+      320,
+      1440
+    ],
+    "ready": "html[data-fixture-ready=\"true\"]",
+    "checks": [
+      {
+        "id": "CC-SEM-01",
+        "selector": "#visible-label",
+        "region": "run-filters",
+        "component": "RunInput",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#hidden-label",
+        "region": "run-filters",
+        "component": "OwnerInput",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#existing-anchor",
+        "region": "report-sections",
+        "component": "SummaryLink",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#missing-anchor",
+        "region": "report-sections",
+        "component": "DetailsLink",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#wrapped-run",
+        "region": "run-summary",
+        "component": "WrappedRunId",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#clipped-run",
+        "region": "run-summary",
+        "component": "ClippedRunId",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#results",
+        "region": "run-results",
+        "component": "DataTable",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "Last column",
+          "requireOverflow": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "adapter-native-remediation",
+    "adapter": "native",
+    "file": "dist/native.html",
+    "widths": [
+      320,
+      1440
+    ],
+    "checks": [
+      {
+        "id": "CC-SEM-01",
+        "selector": "#remediation-full-label",
+        "region": "full-label",
+        "component": "CampaignOwnerInput",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#remediation-clipped-label",
+        "region": "clipped-label",
+        "component": "CampaignOwnerInput",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#remediation-visible-count",
+        "region": "visible-count",
+        "component": "RunCount",
+        "status": "PASS",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-adapter-runs",
+            "path": "remediation-count.json",
+            "sha256": "b59c0e1504efaa225d9a95feeab046bcacdc29d2aba974933b1a6fdb4883e583"
+          },
+          "basis": "unique run IDs in the adapter fixture snapshot",
+          "count": {
+            "selector": ":scope"
+          }
+        }
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#remediation-transparent-count",
+        "region": "transparent-count",
+        "component": "RunCount",
+        "status": "NOT_TESTED",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-adapter-runs",
+            "path": "remediation-count.json",
+            "sha256": "b59c0e1504efaa225d9a95feeab046bcacdc29d2aba974933b1a6fdb4883e583"
+          },
+          "basis": "unique run IDs in the adapter fixture snapshot",
+          "count": {
+            "selector": ":scope"
+          }
+        }
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#remediation-machine-count",
+        "region": "machine-count",
+        "component": "RunCount",
+        "status": "PASS",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-adapter-runs",
+            "path": "remediation-count.json",
+            "sha256": "b59c0e1504efaa225d9a95feeab046bcacdc29d2aba974933b1a6fdb4883e583"
+          },
+          "basis": "unique run IDs in the adapter fixture snapshot",
+          "count": {
+            "selector": ":scope",
+            "attribute": "value"
+          }
+        }
+      }
+    ],
+    "state": "remediation Day/Night cases",
+    "params": {
+      "remediation": "1"
+    }
+  },
+  {
+    "id": "adapter-kumo-remediation",
+    "adapter": "kumo",
+    "file": "dist/kumo.html",
+    "widths": [
+      320,
+      1440
+    ],
+    "ready": "html[data-fixture-ready=\"true\"]",
+    "checks": [
+      {
+        "id": "CC-SEM-01",
+        "selector": "#remediation-full-label",
+        "region": "full-label",
+        "component": "CampaignOwnerInput",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#remediation-clipped-label",
+        "region": "clipped-label",
+        "component": "CampaignOwnerInput",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#remediation-visible-count",
+        "region": "visible-count",
+        "component": "RunCount",
+        "status": "PASS",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-adapter-runs",
+            "path": "remediation-count.json",
+            "sha256": "b59c0e1504efaa225d9a95feeab046bcacdc29d2aba974933b1a6fdb4883e583"
+          },
+          "basis": "unique run IDs in the adapter fixture snapshot",
+          "count": {
+            "selector": ":scope"
+          }
+        }
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#remediation-transparent-count",
+        "region": "transparent-count",
+        "component": "RunCount",
+        "status": "NOT_TESTED",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-adapter-runs",
+            "path": "remediation-count.json",
+            "sha256": "b59c0e1504efaa225d9a95feeab046bcacdc29d2aba974933b1a6fdb4883e583"
+          },
+          "basis": "unique run IDs in the adapter fixture snapshot",
+          "count": {
+            "selector": ":scope"
+          }
+        }
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#remediation-machine-count",
+        "region": "machine-count",
+        "component": "RunCount",
+        "status": "PASS",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-adapter-runs",
+            "path": "remediation-count.json",
+            "sha256": "b59c0e1504efaa225d9a95feeab046bcacdc29d2aba974933b1a6fdb4883e583"
+          },
+          "basis": "unique run IDs in the adapter fixture snapshot",
+          "count": {
+            "selector": ":scope",
+            "attribute": "value"
+          }
+        }
+      }
+    ],
+    "state": "remediation Day/Night cases",
+    "params": {
+      "remediation": "1"
+    }
+  },
+  {
+    "id": "adapter-base-ui-remediation",
+    "adapter": "base-ui",
+    "file": "dist/base-ui.html",
+    "widths": [
+      320,
+      1440
+    ],
+    "ready": "html[data-fixture-ready=\"true\"]",
+    "checks": [
+      {
+        "id": "CC-SEM-01",
+        "selector": "#remediation-full-label",
+        "region": "full-label",
+        "component": "CampaignOwnerInput",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#remediation-clipped-label",
+        "region": "clipped-label",
+        "component": "CampaignOwnerInput",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#remediation-visible-count",
+        "region": "visible-count",
+        "component": "RunCount",
+        "status": "PASS",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-adapter-runs",
+            "path": "remediation-count.json",
+            "sha256": "b59c0e1504efaa225d9a95feeab046bcacdc29d2aba974933b1a6fdb4883e583"
+          },
+          "basis": "unique run IDs in the adapter fixture snapshot",
+          "count": {
+            "selector": ":scope"
+          }
+        }
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#remediation-transparent-count",
+        "region": "transparent-count",
+        "component": "RunCount",
+        "status": "NOT_TESTED",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-adapter-runs",
+            "path": "remediation-count.json",
+            "sha256": "b59c0e1504efaa225d9a95feeab046bcacdc29d2aba974933b1a6fdb4883e583"
+          },
+          "basis": "unique run IDs in the adapter fixture snapshot",
+          "count": {
+            "selector": ":scope"
+          }
+        }
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#remediation-machine-count",
+        "region": "machine-count",
+        "component": "RunCount",
+        "status": "PASS",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-adapter-runs",
+            "path": "remediation-count.json",
+            "sha256": "b59c0e1504efaa225d9a95feeab046bcacdc29d2aba974933b1a6fdb4883e583"
+          },
+          "basis": "unique run IDs in the adapter fixture snapshot",
+          "count": {
+            "selector": ":scope",
+            "attribute": "value"
+          }
+        }
+      }
+    ],
+    "state": "remediation Day/Night cases",
+    "params": {
+      "remediation": "1"
+    }
+  }
+]

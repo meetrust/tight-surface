@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content completeness and scroll terminal regression</title>
+<script>
+  if (new URLSearchParams(location.search).get("theme") === "day") document.documentElement.dataset.theme = "day";
+</script>
+<style>
+  :root { background: #141414; color: #eee; color-scheme: dark; font: 16px/1.5 Arial, sans-serif }
+  :root[data-theme="day"] { background: #faf8f3; color: #202020; color-scheme: light }
+  body { margin: 8px }
+  .narrow { width: 120px }
+  .hide { display: none }
+  .fade { opacity: 0 }
+  .rounded-clip { clip-path: inset(0 round 2em) }
+  .ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .alternate { display: none }
+  @media (max-width: 400px) {
+    .responsive { display: none }
+    .alternate { display: inline }
+  }
+  .assistant-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .scroll { width: 120px; overflow: auto; margin-block: 0.6rem }
+  .wide { display: block; width: 500px; text-align: right }
+  .code-scroll { width: 180px }
+  .scroll table { width: 500px; table-layout: fixed; border-spacing: 0; text-align: right }
+  .overlay-example { position: relative; width: max-content }
+  .overlay-cover { position: absolute; inset: 0; background: Canvas; z-index: 1 }
+</style>
+<main>
+<h1>Content completeness</h1>
+<p id="complete">Visible prefix <span>critical suffix</span></p>
+<p id="lost-display">Visible prefix <span class="hide">critical suffix</span></p>
+<p id="lost-opacity">Visible prefix <span class="fade">critical suffix</span></p>
+<p id="lost-filter" style="filter:opacity(0)">Entire text invisible</p>
+<p id="visibility-override" style="visibility:hidden"><span style="visibility:visible">Visible text</span></p>
+<p id="legitimate-wrap" class="narrow">Content wraps over several lines and stays readable.</p>
+<p id="legitimate-ellipsis" class="narrow ellipsis" title="Long optional annotation for the active view">Long optional annotation for the active view</p>
+<p id="legitimate-helper">Region <span class="assistant-note">Choose one of the known regions</span></p>
+<p id="legitimate-responsive"><span class="responsive">Key account details</span><strong class="alternate">Key account details</strong></p>
+<div id="legitimate-disclosure"><details><summary>More details</summary><p class="folded">Supporting content</p></details></div>
+<p id="legitimate-hidden" hidden>Separate preview unavailable in this state</p>
+<p id="unexpected-visible">Separate preview unavailable in this state</p>
+<div class="overlay-example"><p id="covered">Text behind a painted layer</p><div class="overlay-cover"></div></div>
+<p id="unknown-rounded" class="rounded-clip">A rounded clip has unmodeled corners</p>
+<p id="unknown-shadow" style="color:transparent;text-shadow:0 0 2px currentcolor">Text with additional paint</p>
+<div class="scroll" id="local-text"><div class="wide">Long horizontal content is locally scrollable</div></div>
+<div class="scroll" id="terminal-loss"><div class="wide"><span class="terminal">End <span class="hide">important</span></span></div></div>
+<div class="scroll" id="terminal-retained"><div class="wide"><span class="terminal">End <span>important</span></span></div></div>
+<div class="scroll" id="table-retained"><table><tr><th>Course</th><th class="terminal">Last column</th></tr></table></div>
+<div class="scroll" id="table-loss"><table><tr><th>Course</th><th class="terminal">Last <span class="fade">column</span></th></tr></table></div>
+<div class="scroll code-scroll" id="code-retained"><code class="wide">npm run check <span class="terminal">--validate-only</span></code></div>
+<div class="scroll code-scroll" id="code-loss"><code class="wide">npm run check <span class="terminal">--validate-<span class="hide">only</span></span></code></div>
+<div class="scroll" id="formula-retained"><div class="wide"><span class="terminal">λ + ρ</span></div></div>
+<div class="scroll" id="formula-loss"><div class="wide"><span class="terminal">λ + <span style="color:transparent">ρ</span></span></div></div>
+<div class="scroll" id="identifier-retained"><code class="wide">run-0123456789-<span class="terminal">c9c8b</span></code></div>
+<div class="scroll" id="identifier-loss"><code class="wide">run-0123456789-<span class="terminal">c9<span style="visibility:hidden">c8b</span></span></code></div>
+<div class="scroll" id="retained-loss"><code class="wide">run-<span style="display:none">0123456789-</span><span class="terminal">c9c8b</span></code></div>
+</main>
+<script>
+  document.getElementById("terminal-retained").scrollLeft = 37;
+  document.documentElement.dataset.fixtureReady = "true";
+</script>

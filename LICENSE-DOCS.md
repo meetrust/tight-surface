@@ -21,3 +21,17 @@ This applies to original documentation prose in the root `README.md` and `CHANGE
 - Original source: https://github.com/meetrust/tight-surface
 - License overview: https://creativecommons.org/licenses/by/4.0/
 - Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## 补充适用范围 · Additional coverage
+
+下列七份文件中，项目有权许可的原创说明文字也适用 CC BY 4.0，范围包括现行版本及可确认由项目拥有相应权利的历史版本。代码示例沿用 MIT，第三方材料仍遵循各自的许可。
+
+CC BY 4.0 also covers the original explanatory text in the seven files listed below to the extent the project has the right to license it. This includes current versions and earlier versions for which the project’s rights can be confirmed. Code examples remain under MIT. Third-party materials retain their own licenses.
+
+- `AGENTS.md`
+- `tools/content/fixtures/adapters/README.md`
+- `tools/control-contract/reference/README.md`
+- `tools/control-contract/reference/interaction-lab/README.md`
+- `tools/control-contract/reference/interaction-lab/patterns/latency.md`
+- `tools/surface/CANDIDATE.md`
+- `tools/surface/README.md`

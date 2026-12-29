@@ -1,0 +1,113 @@
+[
+  {
+    "id": "ts-p02-r03-label-integrity",
+    "file": "field-label-integrity.html",
+    "checks": [
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-explicit",
+        "region": "r03-explicit",
+        "component": "Field",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-wrapping",
+        "region": "r03-wrapping",
+        "component": "Field",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-aria",
+        "region": "r03-aria",
+        "component": "Field",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-pixel-clip",
+        "region": "r03-pixel-clip",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-sliver",
+        "region": "r03-sliver",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-wide-partial-clip",
+        "region": "r03-wide-partial-clip",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-covered-label",
+        "region": "r03-covered-label",
+        "component": "Field",
+        "status": "NOT_TESTED"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-hidden-word",
+        "region": "r03-hidden-word",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-multiline",
+        "region": "r03-multiline",
+        "component": "Field",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-description",
+        "region": "r03-description",
+        "component": "Field",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-hidden-and-visible",
+        "region": "r03-hidden-and-visible",
+        "component": "Field",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-hidden-only",
+        "region": "r03-hidden-only",
+        "component": "Field",
+        "status": "N/A"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-aria-hidden-unlabeled",
+        "region": "r03-aria-hidden-unlabeled",
+        "component": "Field",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-aria-hidden-labeled",
+        "region": "r03-aria-hidden-labeled",
+        "component": "Field",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-SEM-01",
+        "selector": "#r03-aria-hidden-fragment",
+        "region": "r03-aria-hidden-fragment",
+        "component": "Field",
+        "status": "FAIL"
+      }
+    ]
+  }
+]

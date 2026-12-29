@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tight Surface Control Contract v1 candidate result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "contractVersion", "fixtureVersion", "registrySha256", "plan", "profile", "source", "ruleSources", "host", "results", "requiredChecks", "gate"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "contractVersion": {"const": "1.0.0-rc.1"},
+    "fixtureVersion": {"type": ["string", "null"]},
+    "registrySha256": {"$ref": "#/$defs/sha256"},
+    "plan": {"$ref": "#/$defs/artifact"},
+    "profile": {"$ref": "#/$defs/artifact"},
+    "source": {
+      "type": "object", "required": ["repository", "commit", "gitTree", "dirty"],
+      "properties": {"repository":{"type":"string"}, "commit":{"$ref":"#/$defs/sha1"}, "gitTree":{"$ref":"#/$defs/sha1"}, "dirty":{"type":["boolean","null"]}}
+    },
+    "ruleSources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/sha256"}},
+    "host": {"type": "object", "required": ["platform", "architecture", "osRelease", "osVersion", "node"]},
+    "error": {"type": "string", "minLength": 1},
+    "results": {"type": "array", "items": {"$ref": "#/$defs/result"}},
+    "requiredChecks": {"type": "array", "items": {
+      "type": "object", "required": ["identity", "resultIndex"],
+      "properties": {"identity":{"$ref":"#/$defs/identity"}, "resultIndex":{"type":"integer","minimum":0}}
+    }},
+    "gate": {
+      "type": "object", "required": ["mode", "passed", "required", "requiredCompleted", "unobserved", "blocking", "pendingManualReview", "counts"],
+      "properties": {
+        "mode": {"enum": ["formal", "diagnostic"]}, "passed": {"type": "boolean"},
+        "required": {"$ref": "#/$defs/count"}, "requiredCompleted": {"$ref": "#/$defs/count"},
+        "unobserved": {"$ref": "#/$defs/count"}, "blocking": {"$ref": "#/$defs/count"}, "pendingManualReview": {"$ref": "#/$defs/count"},
+        "counts": {"type":"object", "required":["PASS", "FAIL", "N/A", "UNSUPPORTED", "NOT_TESTED", "ERROR"], "additionalProperties":{"$ref":"#/$defs/count"}}
+      },
+      "if": {"properties": {"mode": {"const": "diagnostic"}}}, "then": {"properties": {"passed": {"const": false}}}
+    }
+  },
+  "$defs": {
+    "count": {"type":"integer", "minimum": 0},
+    "sha256": {"type":"string", "pattern":"^[a-f0-9]{64}$"},
+    "sha1": {"type":["string", "null"], "pattern":"^[a-f0-9]{40}$"},
+    "artifact": {
+      "type": ["object", "null"], "required": ["sha256", "bytes"],
+      "properties": {"sha256":{"$ref":"#/$defs/sha256"}, "bytes":{"$ref":"#/$defs/count"}}
+    },
+    "identity": {
+      "type": "object", "required": ["target", "state", "route", "adapter", "environment", "region", "control", "rule"],
+      "properties": {
+        "target": {"type":"string"}, "state": {"type":"string"}, "route": {"type":"string"},
+        "adapter": {"enum":["native","kumo","base-ui"]}, "region": {"type":"string"}, "control": {"type":"string"},
+        "rule": {"type":"string", "pattern":"^CTL-[A-Z]+-[0-9]+$"},
+        "environment": {
+          "type":"object", "required":["engine", "width", "height", "theme", "input", "forcedColors", "reducedMotion", "deviceScaleFactor", "mobileViewport"],
+          "properties": {
+            "engine": {"enum":["chromium","webkit"]}, "width": {"type":"integer","minimum":1}, "height": {"type":"integer","minimum":1},
+            "theme": {"enum":["day","night"]}, "input": {"enum":["mouse","keyboard","touch","hybrid"]},
+            "forcedColors": {"enum":["active","none"]}, "reducedMotion": {"enum":["reduce","no-preference"]},
+            "deviceScaleFactor": {"type":"number","exclusiveMinimum":0}, "mobileViewport": {"type":"boolean"}
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["identity", "selector", "ruleVersion", "status", "reason", "expected", "observed", "browser", "view", "evidence"],
+      "properties": {
+        "identity": {"$ref":"#/$defs/identity"}, "selector": {"type":"string","minLength":1}, "ruleVersion":{"type":"integer","minimum":1},
+        "status": {"enum":["PASS", "FAIL", "N/A", "UNSUPPORTED", "NOT_TESTED", "ERROR"]}, "reason":{"type":"string","minLength":1},
+        "expected": {"type":"object"}, "observed":{"type":"object"}, "view":{"type":["object","null"]},
+        "browser": {"type":["object","null"], "required":["engine","version","playwright","driverRevision","inputSource"]},
+        "evidence": {"type":"array","minItems":2,"items":{"type":"string","pattern":"^#/results/[0-9]+/(observed|view)$"}},
+        "exception": {
+          "type":"object", "required":["kind","reason","evidence","evidenceVerification"],
+          "properties":{"kind":{"type":"string"}, "reason":{"type":"string"}, "evidence":{"type":"string"}, "evidenceVerification":{"const":"manual_review_required"}}
+        }
+      },
+      "if": {"properties":{"status":{"const":"PASS"}}},
+      "then": {"properties":{"expected":{"minProperties":1},"observed":{"minProperties":1},"browser":{"type":"object"},"view":{"type":"object","required":["url","viewport","theme","capabilities","resources"]}}}
+    }
+  }
+}

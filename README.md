@@ -4,116 +4,116 @@
 
 # Tight Surface
 
-**暗夜与白昼两套主题的界面设计语言**
+**界面设计语言 · Interface design language**
 
-单一琥珀强调、信息优先，<br>用于 AI 应用、开发工具与数据叙事页面。<br>
-*An info-first interface language with Night and Day themes and a single amber accent.*
+让读者看清数据，找到下一步操作。<br>
+*See the data and what to do next.*
 
-![源码版本 v2.8.0](https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723)
+[![源码版本 v2.8.0](https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723)](package.json)
+<br><sub>根包版本 · Root package version</sub>
 
-[原则 Principles](#设计原则--principles) · [概览 Overview](#概览--overview) · [目录 Contents](#目录--contents) · [使用 Usage](#使用--usage) · [结构 Structure](#项目结构--structure)
+[概览 Overview](#概览--overview) · [内容 Contents](#页面内容--contents) · [运行 Run](#本地运行--run-locally)
 
 </div>
 
-## 设计原则 · Principles
-
-| 原则 Principle | 落成的规则 Rule |
+| 任务 Task | 从这里开始 Start here |
 |---|---|
-| 信息优先<br><sub>1. Information first</sub> | 每个视觉元素都编码信息，每个数字都有出处<br><sub>Every mark encodes data, every number has a source</sub> |
-| 紧凑<br><sub>2. Compact</sub> | 4px 间距阶梯，同类元素同一尺寸<br><sub>A 4px spacing scale and one size per element type</sub> |
-| 平静<br><sub>3. Calm</sub> | 界面强调色只有琥珀和冰蓝，不用投影<br><sub>Amber and ice are the only UI accents, no shadows</sub> |
-| 具触感<br><sub>4. Tactile</sub> | 悬停位移只给精确指针，触控目标不小于 24px<br><sub>Hover lift for fine pointers only, targets of 24px or more</sub> |
-| 可访问性良好<br><sub>5. Accessible</sub> | 文字对比度 ≥4.5:1，axe-core 零违规<br><sub>Text contrast of 4.5:1 or more, zero axe-core violations</sub> |
-| 同一系列，不同版式<br><sub>6. One family, many layouts</sub> | token、字体和尺寸相同，骨架和首屏可以不同<br><sub>Shared tokens, fonts and sizes with a free skeleton and hero</sub> |
-| 可验证<br><sub>7. Verifiable</sub> | 每条规则都有脚本检查，320–1440px 全宽度验收<br><sub>Every rule is scripted and checked from 320 to 1440px</sub> |
-| 中文排版优先<br><sub>8. Chinese typography first</sub> | 中英文之间加空格，全角标点，不留单字孤行<br><sub>Spaces between Chinese and Latin, full-width punctuation, no orphans</sub> |
-| 原生实现优先<br><sub>9. Native first</sub> | 图表用 HTML、CSS 和内联 SVG，不引入图表库<br><sub>Charts in HTML, CSS and inline SVG, no chart libraries</sub> |
-| README 原生可读<br><sub>10. Native README</sub> | 只用 GitHub 能渲染的写法，不放图片，中英对照<br><sub>GitHub-native markup, no images, bilingual</sub> |
-| 动效说明变化<br><sub>11. Motion explains change</sub> | 先退出、再移动、后进入，数字不从 0 数起，持续的动效可以暂停<br><sub>Exit, move, then enter; no count-ups; lasting motion can be paused</sub> |
+| 让 Agent 审阅界面<br><sub>Review a UI with an agent</sub> | 指定[仓内 Skill](skill/SKILL.md) 和目标文件<br><sub>Select the local skill and the file to review</sub> |
+| 设计页面<br><sub>Design a page</sub> | 用[间距与布局](design-system/README.md#间距与布局)组织信息<br><sub>Group related information with spacing</sub> |
+| 编写首页<br><sub>Write a README</sub> | 按[阅读规范](design-system/github-readme.md)检查双语与链接<br><sub>Check both languages and links</sub> |
 
-<sub>每条原则在 [design-system/README.md](design-system/README.md) 里展开为可检验的规则。<br>Each principle expands into checkable rules in the design system README.</sub>
+<sub>v3.0.0 研发预览。当前需显式选择仓内 Skill。<br>v3.0.0 development preview. Select the local skill explicitly.</sub>
 
 ## 概览 · Overview
 
-Tight Surface 是一套跨产品的界面设计语言：同一套 token 和组件，可以搭出手册、地图、仪表盘和 Agent 应用等不同版式，但一眼就能认出是同一个系列。默认主题是暗夜（Night）；在 `<html>` 上加 `data-theme="day"` 就切换到浅色的白昼（Day），组件和尺寸不变，只换颜色。
+Tight Surface 是一套开源设计语言，适用于开发工具、数据页面和 Agent 应用。你和编程助手可以沿用项目的技术栈，按同一套规则构建和审阅界面。
 
-Tight Surface is a cross-product interface language. One set of tokens and components builds handbooks, maps, dashboards and agent apps that still read as one family. Night is the default theme; add `data-theme="day"` to `<html>` for the light Day theme, which changes colours only.
+用间距将相关的标签、数值和操作分组。琥珀色标出当前项，冰蓝色标出链接。默认主题是暗夜（Night）。在根元素上设置 `data-theme="day"` 切换到白昼（Day），布局和尺寸保持不变。
 
-源码版本为 **v2.8.0**，正式发布以仓库的 `v2.8.0` 标签为准。变更见 [CHANGELOG.md](CHANGELOG.md)，严格门禁和消费方接入见[表面契约与迁移说明](tools/surface/CANDIDATE.md)。
+Tight Surface is an open-source design language for developer tools, data pages and agent apps. You and your coding agent can build and review interfaces in your existing stack using the same rules.
 
-The source version is **v2.8.0**. The repository tag `v2.8.0` identifies the formal release. See [CHANGELOG.md](CHANGELOG.md) for changes and the [surface contract and migration guide](tools/surface/CANDIDATE.md) for the strict gate and consumer integration.
+Use spacing to group labels, values and actions. Amber marks the current item and ice blue marks links. Night is the default theme. Set `data-theme="day"` on the root element to switch to Day without changing layout or sizing.
 
-| **11** | **2** | **45** | **28** |
-|---|---|---|---|
-| 原则<br><sub>Principles</sub> | 主题<br><sub>Themes</sub> | 颜色 token<br><sub>Colour tokens</sub> | 组件<br><sub>Components</sub> |
+| **2** | **28** | **29** |
+|---|---|---|
+| 主题<br><sub>Themes</sub> | 组件说明<br><sub>Component guides</sub> | 预览片段<br><sub>Previews</sub> |
 
-## 目录 · Contents
+## 页面内容 · Contents
 
-| 文档 Document | 内容 What it covers |
+| 需要做什么 Task | 参考资料 Reference |
 |---|---|
-| [README.md](design-system/README.md) | 设计原则、文案、颜色、字体、间距、图标、组件选择<br><sub>Principles, copy, colour, type, spacing, icons, component choice</sub> |
-| [day-theme.md](design-system/day-theme.md) | 白昼主题的取值规则与对比度<br><sub>Day theme values and contrast</sub> |
-| [interaction.md](design-system/interaction.md) | 聚焦高亮、指针类型与固定按钮<br><sub>Focus highlight, pointer types and pin toggles</sub> |
-| [motion.md](design-system/motion.md) | 动效参数、八条规则、标准模式与反例<br><sub>Motion tokens, eight rules, standard patterns and counterexamples</sub> |
-| [charts.md](design-system/charts.md) · [data-viz.md](design-system/data-viz.md) | 原生图表与数据可视化<br><sub>Native charts and data visualization</sub> |
-| [qa.md](design-system/qa.md) | 交付验收清单，共七组<br><sub>The delivery checklist in seven groups</sub> |
-| [github-readme.md](design-system/github-readme.md) | README 规范与检查<br><sub>README rules and checks</sub> |
-| [kumo.md](design-system/kumo.md) | Kumo 适配，对照页含 25 个组件<br><sub>Kumo adapter with 25 components in its demo</sub> |
-| [icons](design-system/icons) | Lucide 图标 sprite 与许可声明<br><sub>The Lucide icon sprite and its license</sub> |
-| [components](design-system/components) | 28 个组件的说明与预览<br><sub>Notes and previews for 28 components</sub> |
-| [SKILL.md](skill/SKILL.md) | 同一套规则的 Claude 技能版本<br><sub>The same rules as a Claude skill</sub> |
+| 选颜色、字阶和间距<br><sub>Choose colours, type and spacing</sub> | [设计基础](design-system/README.md)与[设计变量](design-system/tokens.css)<br><sub>Foundations and CSS variables</sub> |
+| 检查面板间距与焦点环<br><sub>Check panel gaps and focus rings</sub> | [表面契约](tools/surface/README.md#规则)<br><sub>Surface contract</sub> |
+| 发现内容溢出与数据不一致<br><sub>Find overflow and data mismatches</sub> | [内容契约](docs/content-contract/specification.md)<br><sub>Content contract</sub> |
+| 核对按钮尺寸与命中区域<br><sub>Check button sizes and hit targets</sub> | [按钮指南](design-system/components/Button/README.md)与[控件契约](docs/control-contract/specification.md)<br><sub>Button guide and Control contract</sub> |
+| 处理加载、取消与重试<br><sub>Handle loading, cancellation and retries</sub> | [交互](design-system/interaction.md)、[动效](design-system/motion.md)与[异步报告](design-system/async-action.md)<br><sub>Interaction, motion and the async report</sub> |
+| 设计任务审批与结果预览<br><sub>Design approvals and result previews</sub> | [Agent 界面模式](design-system/agent-ui-patterns.md)<br><sub>Agent UI patterns</sub> |
 
-## 使用 · Usage
+## 本地运行 · Run locally
 
-在页面里依次引入 `tokens.css` 和 `components/bundle.css` 两个文件，组件的类名和写法见各组件的说明。用 React 写表单、浮层这类应用控件时，按 [kumo.md](design-system/kumo.md) 接入 Kumo 和适配层。图标统一用 Lucide 1.71.0：静态页面从 `icons/sprite.svg` 复制需要的图标，React 项目用 `lucide-react`，写法见 Icon 组件的说明。
+根包 `tight-surface@2.8.0` 标为 `private: true`。v3.0.0 尚未发布，`npx` 安装和升级仍在规划中。已在 Codex 中手动选用仓内 Skill 审阅页面、按钮和首页。尚未验证全局注册或自动发现。
 
-Load `tokens.css` first, then `components/bundle.css`; class names and markup are in each component's notes. For app controls such as forms and overlays in React, add Kumo and the adapter as described in kumo.md. Icons are Lucide 1.71.0: static pages copy what they need from `icons/sprite.svg`, React projects use `lucide-react`, as the Icon notes describe.
+The root package `tight-surface@2.8.0` is marked `private: true`. v3.0.0 is unreleased. Installation via `npx` and upgrades are planned. In Codex, we selected the local skill explicitly to review a page, a button and a README. Global registration and automatic discovery remain unverified.
 
-```html
-<!-- Night 是默认主题；加 data-theme="day" 切换到 Day -->
-<html lang="zh-CN" data-theme="day">
-<link rel="stylesheet" href="tight-surface/tokens.css">
-<link rel="stylesheet" href="tight-surface/components/bundle.css">
+**试用指南 · Try the skill**
+
+确保编程助手能读取本仓库的[项目说明](AGENTS.md)和 Skill。选中[异步报告页面](tools/control-contract/reference/interaction-lab/async/index.html)，发送下面的指令。审阅自己的项目时，换成实际文件和按钮名称。
+
+Give your coding agent access to this repository, including the [project instructions](AGENTS.md) and skill. Select the [async report page](tools/control-contract/reference/interaction-lab/async/index.html) and send this prompt. For your own project, substitute your file and button labels.
+
+> 先读 `AGENTS.md`，使用 `skill/SKILL.md` 中的 `tight-surface-ui`。审阅所选页面的“生成报告”和“取消”按钮。检查主操作、按钮间距和键盘焦点。给出文件、行号和修正建议，注明哪些行为尚未实测。
+
+> Read `AGENTS.md` and use `tight-surface-ui` from `skill/SKILL.md`. Review the `生成报告` (Generate report) and `取消` (Cancel) buttons on the selected page. Check the primary action, spacing and keyboard focus. Cite files and lines, suggest fixes and flag any untested behaviour.
+
+[示例样式](tools/control-contract/reference/interaction-lab/async/report.css)用父容器的 `gap: var(--sp-2)` 给按钮留出 8 px。若按钮的外边距让间距过大，移除多余的外边距，再量实际间距，用 Tab 检查焦点环。
+
+For example, the [sample styles](tools/control-contract/reference/interaction-lab/async/report.css) set `gap: var(--sp-2)` on the parent to space buttons 8 px apart. If button margins add extra space, remove the redundant margins, measure the gap again and press Tab to check the focus ring.
+
+**运行检查 · Run checks**
+
+在仓库根目录，用已配好[锁定依赖](tools/surface/requirements.txt)的 Python 环境检查首页和 Skill。第一条命令检查 README 格式和仓内链接，第二条核对入口、规则和版本。按报错修正后，重跑对应命令。
+
+From the repository root, use a Python environment with the [pinned dependencies](tools/surface/requirements.txt). The first command checks README formatting and local links. The second checks skill entry points, rules and versions. Fix reported errors and rerun the affected command.
+
+```sh
+python3 -IB \
+  tools/readme_check.py \
+  README.md
+python3 -IB \
+  tools/skill_check.py
 ```
 
-按[验收清单](design-system/qa.md)运行页面检查，通过后再交付。严格模式按共享契约核验相邻表面间距。
+在现有页面中，先加载设计变量，再加载[组件样式](design-system/components/bundle.css)。按[契约索引](skill/contracts.json)选择检查，用[验收清单](design-system/qa.md)核对实际页面。
 
-Follow the [QA checklist](design-system/qa.md) and run the page check before delivery. Resolve every failure before delivering. Strict mode checks adjacent surface gaps against the shared contract.
+On an existing page, load the CSS variables before the [component styles](design-system/components/bundle.css). Choose checks from the [contract index](skill/contracts.json) and apply the [QA checklist](design-system/qa.md) to the live page.
 
-```bash
-python3 -m pip install -r tools/surface/requirements.txt
-python3 -m playwright install chromium
-python3 tools/page_check.py path/to/index.html
-python3 tools/page_check.py path/to/index.html --strict-surface --surface-root main
-```
+预览片段只展示外观。按[运行说明](tools/control-contract/reference/interaction-lab/README.md#异步操作与四种-loader)构建交互示例。控件检查只覆盖部分行为，示例结果仅适用于实测环境和输入方式。
+
+Previews show appearance only. Follow the [lab instructions](tools/control-contract/reference/interaction-lab/README.md#异步操作与四种-loader) to build the interactive example. Control checks cover a subset of behaviours. Example results apply only to the environments and inputs tested.
 
 ## 项目结构 · Structure
 
-```text
-design-system/        设计系统本体，与 artifact 的 project/ 一一对应 · The design system, mirroring the artifact
-  README.md           设计原则与视觉基础 · Principles and foundations
-  tokens.json / .css  两套主题的 token · Tokens for both themes
-  components/         bundle.css 与 28 个组件 · bundle.css and 28 components
-  kumo/               Kumo 适配层与对照页 · Kumo adapter and demo
-  icons/              Lucide 图标 sprite 与许可 · Lucide sprite and license
-  *.md                白昼主题、交互、动效、图表、验收、README 规则 · Day, interaction, motion, charts, QA, README rules
-skill/SKILL.md        tight-surface-ui 技能 · The Claude skill
-tools/                组件、页面、类名和 README 检查，文件清单 · Component, page, class-name and README checks, manifest
-  surface/            相邻表面规则的唯一实现与共享契约 · The surface engine and its shared contract
-docs/maintaining.md   版本与同步流程 · Release and sync steps
-CHANGELOG.md          版本记录 · Release notes
+```md
+- design-system/ 规范 · Specs
+- skill/ 指南 · Guide
+- tools/ 检查 · Checks
+- docs/ 契约 · Contracts
 ```
+
+## 数据说明 · Data notes
+
+2026-12-29 按[主题定义](design-system/tokens.json)和[组件目录](design-system/components/)核对，共 2 个主题、28 份组件说明和 29 个预览片段。按子目录分别计数 `README.md` 和 `preview.html`。`Cover` 只有预览。
+
+Checked on 2026-12-29 against the theme definitions and component directory. There are 2 themes, 28 component guides and 29 previews. Each subdirectory contributes its `README.md` and `preview.html` separately. `Cover` has only a preview.
 
 ## 同系列 · Companion projects
 
-| 页面 Page | 版式 Layout | 仓库 Repository |
-|---|---|---|
-| [大模型可视化学习指南](https://meetrust.github.io/llm-visual-guide/)<br><sub>LLM Visual Guide</sub> | 手册版式，左侧目录<br><sub>Handbook layout with a side TOC</sub> | [llm-visual-guide](https://github.com/meetrust/llm-visual-guide) |
-| [斯坦福 AI 课程地图](https://meetrust.github.io/stanford-ai-courses/)<br><sub>Stanford AI Course Map</sub> | 地图版式，顶部导航<br><sub>Map layout with a top nav</sub> | [stanford-ai-courses](https://github.com/meetrust/stanford-ai-courses) |
-| [大模型 Attention 架构与技术路线对照](https://meetrust.github.io/attention-architectures/)<br><sub>Attention Architectures</sub> | 白昼主题，顶部导航<br><sub>Day theme with a top nav</sub> | [attention-architectures](https://github.com/meetrust/attention-architectures) |
+- [大模型可视化学习指南](https://github.com/meetrust/llm-visual-guide)<br><sub>A visual guide to large language models</sub>
+- [斯坦福 AI 课程地图](https://github.com/meetrust/stanford-ai-courses)<br><sub>Map of Stanford AI courses</sub>
+- [大模型 Attention 架构与技术路线对照](https://github.com/meetrust/attention-architectures)<br><sub>Comparing attention architectures and approaches in large language models</sub>
 
 ## 许可证 · License
 
-代码、样式表、token 和脚本采用 [MIT](LICENSE) 许可；README、设计说明等原创文档采用 [CC BY 4.0](LICENSE-DOCS.md) 许可。图标来自 [Lucide](https://lucide.dev)，采用 ISC 许可，声明见 [LICENSE-lucide.txt](design-system/icons/LICENSE-lucide.txt)。
-
-Code, stylesheets, tokens and scripts are under the MIT license; original documentation such as this README and the design notes is under CC BY 4.0. Icons come from Lucide under the ISC license; see the Lucide notice in the icons folder.
+- [MIT](LICENSE) 适用于项目代码、样式、设计变量、配置、脚本和文档中的代码示例<br><sub>Project code, styles, tokens, configuration, scripts and code examples in the docs</sub>
+- [CC BY 4.0](LICENSE-DOCS.md) 适用于许可范围内的原创说明文字<br><sub>Original prose covered by the documentation license</sub>
+- 第三方材料遵循各自的许可，图标集见 [Lucide 与 Feather 声明](design-system/icons/LICENSE-lucide.txt)<br><sub>Third-party materials retain their own licenses. See the Lucide and Feather notices for the icon sprite.</sub>

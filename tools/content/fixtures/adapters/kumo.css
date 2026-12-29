@@ -1,0 +1,5 @@
+@layer ts-important, theme, base, ts-base, components, utilities, ts-kumo;
+@import 'tailwindcss';
+@import '@cloudflare/kumo/styles/tailwind';
+@import '../../../../design-system/kumo/kumo-tight-surface.css';
+@source './node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}';

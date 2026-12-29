@@ -1,0 +1,5 @@
+{
+  "id": "remediation-data-one",
+  "basis": "unique entity IDs in the selected fixture snapshot",
+  "entities": [{ "id": "a", "name": "Alpha Beta", "rank": 1 }]
+}

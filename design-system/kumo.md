@@ -79,7 +79,7 @@ Kumo 的四档控件高度正好落在已有的尺寸 token 上，按下表使�
 |---|---|---|---|
 | `xs` | 20px | `h-tag` | 微型标签、Badge |
 | `sm` | 26px | `h-pill` | 表格和工具栏里的紧凑控件 |
-| `base` | 36px | `h-filter` | 默认：操作按钮、输入框、下拉、Tabs、筛选 |
+| `base` | 36px | `h-filter` | 默认视觉档位（`regular`）：操作按钮、输入框、下拉、Tabs、筛选 |
 | `lg` | 40px | `h-nav-link` | 只用于导航 |
 | `ResourceButton` | 48px | `h-btn` | 两行标签的资源链接按钮 |
 
@@ -89,7 +89,7 @@ Kumo 的四档控件高度正好落在已有的尺寸 token 上，按下表使�
 |---|---|---|
 | 采用 | Input、InputArea、Select、Combobox、Autocomplete、Checkbox、Radio、Switch、Slider、DatePicker、TagInput、SensitiveInput、Field、Label | 默认 36px；示例里常见的 `w-72`（288px）在窄屏改成 `w-full max-w-72` |
 | 采用 | Dialog、Popover、Tooltip、DropdownMenu、CommandPalette、Toasty | 浮层：`pop` 底色加 `rule-2` 描边，无投影；Toast 标题与说明为 14 / 13px |
-| 采用 | Button、LinkButton、ButtonGroup、Tabs、Breadcrumbs、Pagination、Sidebar、MenuBar、Toolbar、Collapsible | 按钮走适配组件；导航用下划线 Tabs，当前项是 2px 琥珀底线；Sidebar 当前项是琥珀淡底加 3px 琥珀竖条 |
+| 采用 | Button、LinkButton、ButtonGroup、Tabs、Breadcrumbs、Pagination、Sidebar、MenuBar、Toolbar、Collapsible | 按钮走适配组件；导航用下划线 Tabs，当前项是 2px 琥珀底线。下划线和分段 Tabs 都按实际按钮的边框盒（border box）核对视觉档位，命中范围另测。单独记录 `tablist` 外框高度，不能用外框、底线或选中块代替按钮测量。Sidebar 当前项是琥珀淡底加 3px 琥珀竖条 |
 | 采用 | Banner、Badge（状态变体）、Meter、Loader、ClipboardText、InlineCopyText | Meter 表示数据系列时用 `indicatorClassName` 换成 `--c` |
 | 采用，放进 `.tbl` | Table | 表头和单元格与 DataTable 一致，保留行选择和吸顶列 |
 | 用 TS 的 | Empty、TableOfContents、Code、Text（标题）、LayerCard | 分别改用 EmptyState、SideToc、CodeBlock、SectionHead、Figure / ModuleCard |

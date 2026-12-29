@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course inventory declaration</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || 'day';</script>
+<style>
+  :root { color-scheme: light; background: #f8f6f1; color: #242323; }
+  :root[data-theme="night"] { color-scheme: dark; background: #161616; color: #f1eee9; }
+  li { overflow-wrap: anywhere; }
+</style>
+<main>
+  <section id="matching"><h2>Selected courses</h2><p>Courses <output>11</output></p><ul></ul></section>
+  <section id="drift"><h2>Selected courses</h2><p>Courses <output>10</output></p><ul></ul></section>
+  <section id="field-drift"><h2>Selected courses</h2><p>Courses <output>11</output></p><ul></ul></section>
+  <section id="empty"><h2>Selected courses</h2><p>Courses <output>0</output></p><ul></ul><p>No courses match.</p></section>
+  <section id="incomplete"><h2>Selected courses</h2><output hidden>11</output></section>
+  <section id="closed"><details><summary>Course total</summary><p>Courses <output>11</output></p></details></section>
+</main>
+<script>
+  const rows = [
+    ['CS221', 'Artificial Intelligence'], ['CS224N', 'Natural Language Processing'],
+    ['CS224W', 'Machine Learning with Graphs'], ['CS229', 'Machine Learning'],
+    ['CS230', 'Deep Learning'], ['CS231N', 'Computer Vision'], ['CS234', 'Reinforcement Learning'],
+    ['CS236', 'Deep Generative Models'], ['CS25', 'Transformers United'],
+    ['CS336', 'Language Modeling from Scratch'], ['CS329Z', 'Machine Learning Systems'],
+  ];
+  for (const id of ['matching', 'drift', 'field-drift']) {
+    const list = document.querySelector(`#${id} ul`);
+    for (const [code, title] of rows) {
+      const li = list.appendChild(document.createElement('li'));
+      li.dataset.course = code;
+      li.append(`${code} `);
+      li.appendChild(document.createElement('span')).textContent = id === 'field-drift' && code === 'CS229' ? 'Other course' : title;
+    }
+  }
+</script>

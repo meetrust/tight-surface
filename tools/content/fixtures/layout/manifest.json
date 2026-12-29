@@ -1,0 +1,477 @@
+[
+  {
+    "id": "content-geometry-reachability",
+    "file": "content.html",
+    "widths": [
+      320,
+      1440
+    ],
+    "checks": [
+      {
+        "id": "CC-GEO-01",
+        "selector": "#wrapped",
+        "region": "wrapping",
+        "component": "BilingualParagraph",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#identifiers",
+        "region": "wrapping",
+        "component": "LongIdentifiers",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#token-kept",
+        "region": "unbroken-token",
+        "component": "RunIdentifier",
+        "status": "PASS",
+        "options": {
+          "unbroken": [
+            "RUN_A1B2C3"
+          ]
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#identifiers",
+        "region": "split-token",
+        "component": "LongIdentifiers",
+        "status": "FAIL",
+        "options": {
+          "unbroken": [
+            "RUN_A1B2C3D4E5F6G7H8I9J0K"
+          ]
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#cjk-orphan",
+        "region": "cjk-orphan",
+        "component": "CjkCopy",
+        "status": "FAIL",
+        "options": {
+          "minLastLineGraphemes": 2
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#cjk-balanced",
+        "region": "cjk-balanced",
+        "component": "CjkCopy",
+        "status": "PASS",
+        "options": {
+          "minLastLineGraphemes": 2
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#ellipsis",
+        "region": "declared-ellipsis",
+        "component": "OptionalAnnotation",
+        "status": "PASS",
+        "options": {
+          "policy": "ellipsis",
+          "reason": "The optional annotation may shorten in this chip",
+          "evidence": "Title retains the exact annotation in this static fixture"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#ellipsis",
+        "region": "undeclared-ellipsis",
+        "component": "OptionalAnnotation",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#undeclared-clip",
+        "region": "undeclared-crop",
+        "component": "LongIdentifier",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#outside-box",
+        "region": "box-overshoot",
+        "component": "InsetParagraph",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#ancestor",
+        "region": "ancestor-clip",
+        "component": "NestedParagraph",
+        "status": "FAIL",
+        "options": {
+          "target": "#ancestor-text"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#tiny",
+        "region": "block-clip",
+        "component": "Paragraph",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#shaped",
+        "region": "unsupported-shape",
+        "component": "ShapedParagraph",
+        "status": "UNSUPPORTED"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#no-paint",
+        "region": "no-text-geometry",
+        "component": "EmptyContainer",
+        "status": "NOT_TESTED"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#pseudo",
+        "region": "generated-content",
+        "component": "GeneratedCopy",
+        "status": "UNSUPPORTED"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#reflow",
+        "region": "responsive-alternate",
+        "component": "AccountDetails",
+        "status": "PASS",
+        "options": {
+          "target": ".responsive",
+          "policy": "responsive-hidden",
+          "reason": "Equivalent narrow rendering",
+          "evidence": "Fixture shows exact text equivalence at the 400 CSS px breakpoint",
+          "maxWidth": 400,
+          "alternative": ".alternate"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#lost",
+        "region": "responsive-content-missing",
+        "component": "RunDetails",
+        "status": "FAIL",
+        "widths": [
+          320
+        ]
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#lost",
+        "region": "responsive-content-restored",
+        "component": "RunDetails",
+        "status": "PASS",
+        "widths": [
+          1440
+        ]
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#closed",
+        "region": "closed-details",
+        "component": "OptionalDetails",
+        "status": "FAIL",
+        "options": {
+          "target": ".folded"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#closed",
+        "region": "closed-disclosure",
+        "component": "OptionalDetails",
+        "status": "N/A",
+        "options": {
+          "target": ".folded",
+          "policy": "disclosure",
+          "reason": "Disclosure supporting copy is available from the visible summary in the declared state",
+          "evidence": "Independent open-disclosure fixture renders the supporting copy"
+        },
+        "allow_na": {
+          "reason": "Disclosure supporting copy is available from the visible summary in the declared state",
+          "evidence": "Independent open-disclosure fixture renders the supporting copy"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#open",
+        "region": "open-disclosure",
+        "component": "OptionalDetails",
+        "status": "PASS",
+        "options": {
+          "target": ".folded",
+          "policy": "disclosure",
+          "reason": "Disclosure supporting copy is available from the visible summary in the declared state",
+          "evidence": "Independent open-disclosure fixture renders the supporting copy"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#code",
+        "region": "declared-code-scroll",
+        "component": "CodeBlock",
+        "status": "PASS",
+        "options": {
+          "target": "code",
+          "policy": "local-scroll",
+          "reason": "Preserve source lines and use the preformatted code scrollport",
+          "evidence": "Matching CC-REACH-01 code region and terminal marker"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#nested-clip",
+        "region": "hidden-inner-restriction",
+        "component": "Identifier",
+        "status": "FAIL",
+        "options": {
+          "target": ".wide-line",
+          "policy": "local-scroll",
+          "reason": "Try to preserve source content in this local scrollport",
+          "evidence": "Matching CC-REACH-01 internally-clipped proof"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#ellipsis",
+        "region": "missing-declaration-evidence",
+        "component": "OptionalAnnotation",
+        "status": "ERROR",
+        "options": {
+          "policy": "ellipsis",
+          "reason": "Evidence required"
+        }
+      },
+      {
+        "id": "CC-GEO-02",
+        "selector": "#adjacent-ok",
+        "region": "adjacent-clear",
+        "component": "InlineLabels",
+        "status": "PASS",
+        "options": {
+          "first": ".primary",
+          "second": ".adjacent"
+        }
+      },
+      {
+        "id": "CC-GEO-02",
+        "selector": "#adjacent-overlap",
+        "region": "adjacent-collision",
+        "component": "InlineLabels",
+        "status": "FAIL",
+        "options": {
+          "first": ".primary",
+          "second": ".adjacent"
+        }
+      },
+      {
+        "id": "CC-GEO-02",
+        "selector": "#adjacent-overlap",
+        "region": "intentional-overlap",
+        "component": "InlineLabels",
+        "status": "PASS",
+        "options": {
+          "first": ".primary",
+          "second": ".adjacent",
+          "allowed": {
+            "reason": "Fixture exercises explicitly layered annotation",
+            "evidence": "Declared pair is the only intended intersection"
+          }
+        }
+      },
+      {
+        "id": "CC-GEO-03",
+        "selector": "html",
+        "region": "document-contained",
+        "component": "Document",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#table",
+        "region": "table-last-column",
+        "component": "DataTable",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "Last column",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#table-clip",
+        "region": "clipped-table",
+        "component": "DataTable",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "Last column",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#code",
+        "region": "code-last-token",
+        "component": "CodeBlock",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "--validate-only",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#formula",
+        "region": "formula-last-term",
+        "component": "MathBlock",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "λ + ρ",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#identifier",
+        "region": "long-identifier",
+        "component": "RunIdentifier",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "c9c8b",
+          "requireOverflow": true,
+          "content": ".wide-line",
+          "expectedContent": "run-0123456789abcdefghijklmnopqrstwxyz-0007-2026-12-06-implementations-c9c8b"
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#nested-clip",
+        "region": "internally-clipped",
+        "component": "RunIdentifier",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "c9c8b",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#covered",
+        "region": "persistent-occlusion",
+        "component": "DataScroller",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "Final output",
+          "requireOverflow": true,
+          "occluders": [
+            ".overlay-example .cover"
+          ]
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#rtl",
+        "region": "right-to-left-scroll",
+        "component": "RunIdentifier",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "نهاية",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#vertical",
+        "region": "vertical-scroll",
+        "component": "DataScroller",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "Final note",
+          "requireOverflow": true,
+          "axis": "y"
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#removed-data",
+        "region": "changed-content",
+        "component": "RunIdentifier",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "expected suffix",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#removed-data",
+        "region": "text-fits-without-scroll",
+        "component": "RunIdentifier",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "missing suffix",
+          "requireOverflow": false
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#removed-data",
+        "region": "required-overflow-missing",
+        "component": "RunIdentifier",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "missing suffix",
+          "requireOverflow": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "document-horizontal-reflow",
+    "file": "document-overflow.html",
+    "widths": [
+      320,
+      1440
+    ],
+    "checks": [
+      {
+        "id": "CC-GEO-03",
+        "selector": "html",
+        "region": "narrow-document-overflow",
+        "component": "Document",
+        "status": "FAIL",
+        "widths": [
+          320
+        ]
+      },
+      {
+        "id": "CC-GEO-03",
+        "selector": "html",
+        "region": "wide-document-contained",
+        "component": "Document",
+        "status": "PASS",
+        "widths": [
+          1440
+        ]
+      }
+    ]
+  }
+]

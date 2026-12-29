@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<meta charset="utf-8">
+<title>Field label completeness regressions</title>
+<style>
+  :root { color-scheme: light; background: white; color: #24292f; }
+  :root[data-theme="night"] { color-scheme: dark; background: #101417; color: #ecf1f5; }
+  body { font: 16px Arial; }
+  main > div { margin-block: 0.75rem; }
+  .narrow { display: block; white-space: nowrap; overflow: hidden; }
+  .one-pixel { width: 1px; height: 1px; }
+  .sliver { width: 3px; }
+  .cutoff { width: 58px; }
+  .multiline { display: block; max-width: 7rem; }
+  .covered { position: relative; }
+  .covered label { display: block; }
+  .overlay { position: absolute; inset: 0 auto auto 0; width: 110px; height: 18px; background: gray; }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+<script>
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (theme === "night" || theme === "day") document.documentElement.dataset.theme = theme;
+</script>
+<main>
+  <div id="r03-explicit">
+    <label for="course">Course name</label>
+    <input id="course">
+  </div>
+  <div id="r03-wrapping">
+    <label>Report format <select><option>CSV</option></select></label>
+  </div>
+  <div id="r03-aria">
+    <span id="owner-label">Owner</span> <span id="name-label">name</span>
+    <input aria-labelledby="owner-label name-label">
+  </div>
+  <div id="r03-pixel-clip">
+    <label for="pixel" class="narrow one-pixel">Course name</label>
+    <input id="pixel">
+  </div>
+  <div id="r03-sliver">
+    <label for="sliver" class="narrow sliver">Course name</label>
+    <input id="sliver">
+  </div>
+  <div id="r03-wide-partial-clip">
+    <label for="cutoff" class="narrow cutoff">Course name</label>
+    <input id="cutoff">
+  </div>
+  <div id="r03-covered-label" class="covered">
+    <label for="covered-label">Course name</label>
+    <div class="overlay"></div>
+    <input id="covered-label">
+  </div>
+  <div id="r03-hidden-word">
+    <label for="hidden-word">Course <span style="display: none">name</span></label>
+    <input id="hidden-word">
+  </div>
+  <div id="r03-multiline">
+    <label for="multiline" class="multiline">Long course description</label>
+    <input id="multiline">
+  </div>
+  <div id="r03-description">
+    <label for="region">Region</label>
+    <input id="region" required aria-describedby="requirement">
+    <span id="requirement" class="visually-hidden">Select the delivery region.</span>
+  </div>
+  <div id="r03-hidden-and-visible">
+    <div hidden><input></div>
+    <input class="visually-hidden">
+    <label for="visible">Visible field</label>
+    <input id="visible">
+  </div>
+  <div id="r03-hidden-only">
+    <div hidden><input></div>
+    <input class="visually-hidden">
+  </div>
+  <div id="r03-aria-hidden-unlabeled">
+    <div aria-hidden="true"><input></div>
+    <label for="other">Other field</label>
+    <input id="other">
+  </div>
+  <div id="r03-aria-hidden-labeled">
+    <div aria-hidden="true">
+      <label for="visual-only">Visual field label</label>
+      <input id="visual-only">
+    </div>
+  </div>
+  <div id="r03-aria-hidden-fragment">
+    <span id="program-label">Program</span>
+    <span id="identifier-label" style="opacity: 0">identifier</span>
+    <input aria-labelledby="program-label identifier-label">
+  </div>
+</main>
+</html>

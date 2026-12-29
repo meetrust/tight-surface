@@ -1,0 +1,358 @@
+{
+  "source": {
+    "filename": "TS-P02-independent-review-evidence.json",
+    "sha256": "0ecd2ca485fa91a9ec888c24216833fa25a3bacb71d60f7a153ed6dc397c37ca",
+    "bytes": 65359,
+    "candidate": {
+      "commit": "3eb0e49515e171cf7abaec66203057540c26346e",
+      "tree": "00570578860eb9614c12ef0f0046cf38a25a2ff4",
+      "parent": "498c6c44cbc69cda352ee11309e080d9dff8d898",
+      "bundle_sha256": "d7691004fb612423db190ec9539290ded148f8722cf2d5e3d02f74225387dc7b"
+    },
+    "environment": {
+      "browser": "Chromium 144.0.7559.96",
+      "platform": "Linux Debian 13",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "driver": "1.57.0-beta-1764944708000",
+      "method": "Python Playwright set_content, exact Git blob JS evaluated with measure(rule, root, options); no candidate source edits"
+    },
+    "data_scope": "The browser data core receives a synthetic snapshot directly, assuming source validation. The 64-zero SHA is placeholder metadata in this isolated core test, not a claimed verified snapshot or a CLI/source-loader test."
+  },
+  "fixtures": [
+    {
+      "fixture": "TS-P02-R01-IR-01",
+      "issue": "TS-P02-R01",
+      "reviewedIssue": null,
+      "name": "GEO positive",
+      "module": "tools/content/browser/layout.js",
+      "module_sha256": "18803fd02ba1c9c18b4c27ef988db218339bd64ac670cc1e1e9dac3cf720937c",
+      "rule": "CC-GEO-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><p id='s'>Normal content</p>",
+      "root": "#s",
+      "options": {},
+      "expected_review_disposition": "PASS",
+      "reviewed": "PASS",
+      "green": [
+        "PASS"
+      ],
+      "reason": "Normal content has all required Range fragments."
+    },
+    {
+      "fixture": "TS-P02-R01-IR-02",
+      "issue": "TS-P02-R01",
+      "reviewedIssue": "TS-P02-R01",
+      "name": "GEO partial hidden",
+      "module": "tools/content/browser/layout.js",
+      "module_sha256": "18803fd02ba1c9c18b4c27ef988db218339bd64ac670cc1e1e9dac3cf720937c",
+      "rule": "CC-GEO-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><p id='s'>Visible prefix <span style='display:none'>critical suffix</span></p>",
+      "root": "#s",
+      "options": {},
+      "expected_review_disposition": "FAIL or NOT_TESTED when intent is ambiguous",
+      "reviewed": "PASS",
+      "green": [
+        "FAIL"
+      ],
+      "reason": "A required suffix is suppressed by display:none."
+    },
+    {
+      "fixture": "TS-P02-R01-IR-03",
+      "issue": "TS-P02-R01",
+      "reviewedIssue": "TS-P02-R01",
+      "name": "GEO transparent filter",
+      "module": "tools/content/browser/layout.js",
+      "module_sha256": "18803fd02ba1c9c18b4c27ef988db218339bd64ac670cc1e1e9dac3cf720937c",
+      "rule": "CC-GEO-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><p id='s' style='filter:opacity(0)'>Entire text invisible</p>",
+      "root": "#s",
+      "options": {},
+      "expected_review_disposition": "FAIL or UNSUPPORTED",
+      "reviewed": "PASS",
+      "green": [
+        "FAIL"
+      ],
+      "reason": "The content is suppressed by a zero-opacity filter."
+    },
+    {
+      "fixture": "TS-P02-R01-IR-04",
+      "issue": "TS-P02-R01",
+      "reviewedIssue": "TS-P02-R01",
+      "name": "GEO unauthorized transparent suffix",
+      "module": "tools/content/browser/layout.js",
+      "module_sha256": "18803fd02ba1c9c18b4c27ef988db218339bd64ac670cc1e1e9dac3cf720937c",
+      "rule": "CC-GEO-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><p id='s'>Visible prefix <span style='opacity:0'>critical suffix</span></p>",
+      "root": "#s",
+      "options": {},
+      "expected_review_disposition": "FAIL or NOT_TESTED when intent is ambiguous",
+      "reviewed": "PASS",
+      "green": [
+        "FAIL"
+      ],
+      "reason": "A required suffix is suppressed by opacity:0."
+    },
+    {
+      "fixture": "TS-P02-R03-IR-01",
+      "issue": "TS-P02-R03",
+      "reviewedIssue": null,
+      "name": "SEM visible control",
+      "module": "tools/content/browser/semantics.js",
+      "module_sha256": "f2754d465324c1eb05fdf5b8f35f5f7edeb00816747fad6086d1fdc6f01eae46",
+      "rule": "CC-SEM-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><div id='s'><label for='f'>Course name</label><input id='f'></div>",
+      "root": "#s",
+      "options": {},
+      "expected_review_disposition": "PASS",
+      "reviewed": "PASS",
+      "green": [
+        "PASS"
+      ],
+      "reason": "The explicit associated label is completely visible."
+    },
+    {
+      "fixture": "TS-P02-R03-IR-02",
+      "issue": "TS-P02-R03",
+      "reviewedIssue": "TS-P02-R03",
+      "name": "SEM 3px sliver",
+      "module": "tools/content/browser/semantics.js",
+      "module_sha256": "f2754d465324c1eb05fdf5b8f35f5f7edeb00816747fad6086d1fdc6f01eae46",
+      "rule": "CC-SEM-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><div id='s'><label for='f' style='display:block;width:3px;white-space:nowrap;overflow:hidden'>Course name</label><input id='f'></div>",
+      "root": "#s",
+      "options": {},
+      "expected_review_disposition": "FAIL or NOT_TESTED",
+      "reviewed": "PASS",
+      "green": [
+        "FAIL"
+      ],
+      "reason": "A 3px sliver cannot prove the whole label is visible.",
+      "greenEvidence": [
+        {
+          "path": [
+            "observed",
+            "measured",
+            0,
+            "candidates",
+            0,
+            "domText"
+          ],
+          "equals": "Course name"
+        },
+        {
+          "path": [
+            "observed",
+            "measured",
+            0,
+            "candidates",
+            0,
+            "visibleText"
+          ],
+          "equals": ""
+        },
+        {
+          "path": [
+            "observed",
+            "measured",
+            0,
+            "candidates",
+            0,
+            "complete"
+          ],
+          "equals": false
+        }
+      ]
+    },
+    {
+      "fixture": "TS-P02-R03-IR-03",
+      "issue": "TS-P02-R03",
+      "reviewedIssue": "TS-P02-R03-review",
+      "name": "SEM visible aria-hidden unlabeled",
+      "module": "tools/content/browser/semantics.js",
+      "module_sha256": "f2754d465324c1eb05fdf5b8f35f5f7edeb00816747fad6086d1fdc6f01eae46",
+      "rule": "CC-SEM-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><div id='s'><input id='f' aria-hidden='true'><label for='g'>Other field</label><input id='g'></div>",
+      "root": "#s",
+      "options": {},
+      "expected_review_disposition": "applicability review; no silent visual obligation exclusion",
+      "reviewed": "PASS",
+      "green": [
+        "FAIL"
+      ],
+      "reason": "The visibly rendered aria-hidden field remains subject to a visual label obligation.",
+      "greenEvidence": [
+        {
+          "path": [
+            "observed",
+            "measured",
+            0,
+            "id"
+          ],
+          "equals": "f"
+        },
+        {
+          "path": [
+            "observed",
+            "measured",
+            0,
+            "ariaHidden"
+          ],
+          "equals": true
+        },
+        {
+          "path": [
+            "observed",
+            "measured",
+            0,
+            "status"
+          ],
+          "equals": "FAIL"
+        }
+      ]
+    },
+    {
+      "fixture": "TS-P02-R03-IR-04",
+      "issue": "TS-P02-R03",
+      "reviewedIssue": null,
+      "name": "SEM hidden-only red",
+      "module": "tools/content/browser/semantics.js",
+      "module_sha256": "f2754d465324c1eb05fdf5b8f35f5f7edeb00816747fad6086d1fdc6f01eae46",
+      "rule": "CC-SEM-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><div id='s'><label for='f' style='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)'>Course name</label><input id='f'></div>",
+      "root": "#s",
+      "options": {},
+      "expected_review_disposition": "FAIL",
+      "reviewed": "FAIL",
+      "green": [
+        "FAIL"
+      ],
+      "reason": "The entire associated label is clipped."
+    },
+    {
+      "fixture": "TS-P02-R04-IR-01",
+      "issue": "TS-P02-R04",
+      "reviewedIssue": null,
+      "name": "DATA visible control",
+      "module": "tools/content/browser/data.js",
+      "module_sha256": "e0ca0fc8271f9deb677a916da2dfd02e21868e025aaac44cb9dc11ab61cd1a81",
+      "rule": "CC-DATA-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><div id='s'><span id='count'>1</span></div>",
+      "root": "#s",
+      "options": {
+        "snapshot": {
+          "kind": "local",
+          "id": "c",
+          "path": "c.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "basis": "one",
+          "entities": [
+            {
+              "id": "a"
+            }
+          ]
+        },
+        "count": {
+          "selector": "#count"
+        }
+      },
+      "expected_review_disposition": "PASS",
+      "reviewed": "PASS",
+      "green": [
+        "PASS"
+      ],
+      "reason": "The full displayed count agrees with the synthetic core snapshot."
+    },
+    {
+      "fixture": "TS-P02-R04-IR-02",
+      "issue": "TS-P02-R04",
+      "reviewedIssue": "TS-P02-R04",
+      "name": "DATA clipped count",
+      "module": "tools/content/browser/data.js",
+      "module_sha256": "e0ca0fc8271f9deb677a916da2dfd02e21868e025aaac44cb9dc11ab61cd1a81",
+      "rule": "CC-DATA-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><div id='s'><span id='count' style='display:block;clip-path:inset(50%);width:80px'>1</span></div>",
+      "root": "#s",
+      "options": {
+        "snapshot": {
+          "kind": "local",
+          "id": "c",
+          "path": "c.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "basis": "one",
+          "entities": [
+            {
+              "id": "a"
+            }
+          ]
+        },
+        "count": {
+          "selector": "#count"
+        }
+      },
+      "expected_review_disposition": "NOT_TESTED or FAIL",
+      "reviewed": "PASS",
+      "green": [
+        "NOT_TESTED"
+      ],
+      "reason": "The user-visible count lacks visible text due to clip-path."
+    },
+    {
+      "fixture": "TS-P02-R04-IR-03",
+      "issue": "TS-P02-R04",
+      "reviewedIssue": "TS-P02-R04",
+      "name": "DATA transparent count",
+      "module": "tools/content/browser/data.js",
+      "module_sha256": "e0ca0fc8271f9deb677a916da2dfd02e21868e025aaac44cb9dc11ab61cd1a81",
+      "rule": "CC-DATA-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><div id='s'><span id='count' style='color:transparent'>1</span></div>",
+      "root": "#s",
+      "options": {
+        "snapshot": {
+          "kind": "local",
+          "id": "c",
+          "path": "c.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "basis": "one",
+          "entities": [
+            {
+              "id": "a"
+            }
+          ]
+        },
+        "count": {
+          "selector": "#count"
+        }
+      },
+      "expected_review_disposition": "NOT_TESTED or FAIL",
+      "reviewed": "PASS",
+      "green": [
+        "NOT_TESTED"
+      ],
+      "reason": "The user-visible count lacks visible text due to transparent paint."
+    },
+    {
+      "fixture": "TS-P02-R02-IR-01",
+      "issue": "TS-P02-R02",
+      "reviewedIssue": "TS-P02-R02",
+      "name": "REACH partial lost text",
+      "module": "tools/content/browser/layout.js",
+      "module_sha256": "18803fd02ba1c9c18b4c27ef988db218339bd64ac670cc1e1e9dac3cf720937c",
+      "rule": "CC-REACH-01",
+      "html": "<!doctype html><meta charset=utf-8><style>body{font:16px Arial}</style><div id='s' style='width:120px;overflow:auto'><div style='width:500px; text-align:right'><span id='end'>End <span style='display:none'>important</span></span></div></div>",
+      "root": "#s",
+      "options": {
+        "terminal": "#end",
+        "expectedText": "End important",
+        "requireOverflow": true
+      },
+      "expected_review_disposition": "FAIL or NOT_TESTED",
+      "reviewed": "PASS",
+      "green": [
+        "FAIL"
+      ],
+      "reason": "Reaching the scroll maximum does not make the required suffix visible."
+    }
+  ]
+}

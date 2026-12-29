@@ -1,0 +1,186 @@
+[
+  {
+    "id": "fragment-edges",
+    "file": "fragments.html",
+    "checks": [
+      {
+        "id": "CC-REF-01",
+        "selector": "#valid",
+        "region": "valid",
+        "component": "DocumentReference",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#missing",
+        "region": "missing",
+        "component": "DocumentReference",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#dynamic",
+        "region": "dynamic",
+        "component": "DocumentReference",
+        "status": "NOT_TESTED",
+        "options": {
+          "pendingTargets": [
+            {
+              "id": "expanded-result",
+              "state": "expanded",
+              "trigger": "Run calculation",
+              "reason": "The result output is rendered after a successful calculation.",
+              "evidence": "references/fragments.html?state=expanded#expanded-result"
+            }
+          ]
+        }
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#insufficient",
+        "region": "insufficient",
+        "component": "DocumentReference",
+        "status": "NOT_TESTED",
+        "options": {
+          "pendingTargets": [
+            {
+              "id": "user-details",
+              "state": "authenticated",
+              "reason": "No signed-in state was captured.",
+              "evidence": "references/fragments.html#insufficient"
+            }
+          ]
+        }
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#non-fragment",
+        "region": "non-fragment",
+        "component": "DocumentReference",
+        "status": "N/A"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#text-directive",
+        "region": "text-directive",
+        "component": "DocumentReference",
+        "status": "UNSUPPORTED"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#with-text-directive",
+        "region": "with-text-directive",
+        "component": "DocumentReference",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#duplicates",
+        "region": "duplicates",
+        "component": "DocumentReference",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-REF-02",
+        "selector": "#duplicates",
+        "region": "duplicates",
+        "component": "DocumentReference",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-REF-02",
+        "selector": "#target",
+        "region": "target",
+        "component": "DocumentReference",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#missing-conditional",
+        "region": "missing-conditional",
+        "component": "DocumentReference",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-REF-02",
+        "selector": "a[name=\"legacy-name\"]",
+        "region": "legacy-anchor-no-id",
+        "component": "DocumentReference",
+        "status": "N/A"
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#missing",
+        "region": "invalid-pending-declaration",
+        "component": "DocumentReference",
+        "status": "ERROR",
+        "options": {
+          "pendingTargets": [
+            {
+              "id": "missing-section",
+              "state": "loaded"
+            }
+          ]
+        }
+      },
+      {
+        "id": "CC-REF-01",
+        "selector": "#missing",
+        "region": "out-of-scope-pending-declaration",
+        "component": "DocumentReference",
+        "status": "ERROR",
+        "options": {
+          "pendingTargets": [
+            {
+              "id": "expanded-result",
+              "state": "expanded",
+              "trigger": "Run calculation",
+              "reason": "The result output is rendered after a successful calculation.",
+              "evidence": "references/fragments.html?state=expanded#expanded-result"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "fragment-expanded",
+    "file": "fragments.html",
+    "checks": [
+      {
+        "id": "CC-REF-01",
+        "selector": "#dynamic",
+        "region": "dynamic-result-present",
+        "component": "DocumentReference",
+        "status": "PASS",
+        "options": {
+          "pendingTargets": [
+            {
+              "id": "expanded-result",
+              "state": "expanded",
+              "trigger": "Run calculation",
+              "reason": "The result output is rendered after a successful calculation.",
+              "evidence": "references/fragments.html?state=expanded#expanded-result"
+            }
+          ]
+        }
+      }
+    ],
+    "params": {
+      "state": "expanded"
+    }
+  },
+  {
+    "id": "fragment-base-uri",
+    "file": "base-uri.html",
+    "checks": [
+      {
+        "id": "CC-REF-01",
+        "selector": "#base-uri-check",
+        "region": "base-uri-check",
+        "component": "DocumentReference",
+        "status": "N/A"
+      }
+    ]
+  }
+]

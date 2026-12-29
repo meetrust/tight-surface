@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content geometry and reachability fixtures</title>
+<script>
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (theme === "night" || theme === "day") document.documentElement.dataset.theme = theme;
+</script>
+<style>
+  :root { color-scheme: dark; background: #141414; color: #eee; font: 16px/1.5 system-ui; }
+  :root[data-theme="day"] { color-scheme: light; background: #faf8f3; color: #202020; }
+  body { margin: 20px; }
+  .narrow { width: 140px; }
+  .wrap { overflow-wrap: anywhere; }
+  .clip { overflow: hidden; white-space: nowrap; }
+  .ellipsis { text-overflow: ellipsis; }
+  .row { position: relative; margin-block: 12px; }
+  .row > span { display: inline-block; }
+  .bad .adjacent { position: absolute; left: 24px; }
+  .offside { position: relative; left: 44px; }
+  .alternate { display: none; }
+  @media (max-width: 400px) {
+    .responsive { display: none; }
+    .alternate { display: inline; }
+  }
+  .scroller { width: min(230px, 100%); overflow-x: auto; margin-block: 12px; }
+  .table { width: 640px; border-spacing: 0; table-layout: fixed; }
+  th, td { padding: 4px; text-align: left; }
+  .table th:first-child { position: sticky; left: 0; width: 62px; background: Canvas; }
+  .table .terminal { text-align: right; }
+  .unreachable { overflow-x: clip; }
+  .overlay-example { position: relative; }
+  .cover { position: absolute; z-index: 1; background: Canvas; inset: 0 auto 0 0; width: min(230px, 100%); pointer-events: none; }
+  .wide-line { display: block; width: max-content; }
+  .truncated { width: 640px; display: block; }
+  .blocked { width: 230px; overflow-x: hidden; }
+  .long-math { width: 660px; text-align: right; padding-right: 4px; }
+  .vertical { width: 145px; height: 75px; overflow-y: auto; }
+  .vertical-spacer { min-height: 100px; }
+  .tiny-clip { overflow: hidden; height: 2px; }
+  .ancestor-shift { position: relative; left: 70px; }
+  .shaped { clip-path: circle(48%); }
+  .pseudo { font-size: 0; }
+  .pseudo::after { content: "Generated text"; font-size: 16px; }
+  .rtl-scroll { direction: rtl; }
+  caption { text-align: left; }
+</style>
+<main>
+<h1>Content geometry and reachability</h1>
+<p id="wrapped" class="narrow wrap">A long phrase should wrap legally. 本页面用于检查可读内容是否完整并测试换行。</p>
+<p id="token-kept" class="narrow">Run <code>RUN_A1B2C3</code> complete.</p>
+<p id="cjk-orphan" class="narrow" lang="zh">模型训练结果有效<br>性</p>
+<p id="cjk-balanced" class="narrow" lang="zh">模型训练结果<br>有效</p>
+<p id="identifiers" class="narrow wrap">https://example.test/workbench/identifier/run-2026-abcdefghijklmnop RUN_A1B2C3D4E5F6G7H8I9J0K</p>
+<p id="ellipsis" class="narrow clip ellipsis" title="Long optional annotation for the active view">Long optional annotation for the active view</p>
+<p id="undeclared-clip" class="narrow clip">RUN_A1B2C3D4E5F6G7H8I9J0K</p>
+<p id="outside-box" class="narrow"><span class="offside">Uncontained text</span></p>
+<div id="ancestor" class="narrow clip"><span class="ancestor-shift" id="ancestor-text">Ancestor clips this text</span></div>
+<p id="tiny" class="tiny-clip">A two pixel fragment is not enough.</p>
+<p id="shaped" class="shaped">A nonrectangular clip needs additional evidence.</p>
+<p id="pseudo" class="pseudo">Zero-size source text</p>
+<p id="reflow"><span class="responsive">Key account details</span><strong class="alternate">Key account details</strong></p>
+<p id="lost"><span class="responsive">Required run details</span></p>
+<details id="closed"><summary>Optional explanation</summary><p class="folded">Hidden content</p></details>
+<details id="open" open><summary>Expanded explanation</summary><p class="folded">Visible content</p></details>
+<p id="adjacent-ok" class="row"><span class="primary">First label</span> <span class="adjacent">Second label</span></p>
+<p id="adjacent-overlap" class="row bad"><span class="primary">First label</span> <span class="adjacent">Second label</span></p>
+<div id="table" class="scroller" tabindex="0" role="region" aria-label="Run comparison">
+  <table class="table">
+    <caption>Run comparison</caption>
+    <thead><tr><th scope="col">Run</th><th scope="col">Step one</th><th scope="col">Step two</th><th scope="col" class="terminal">Last column</th></tr></thead>
+    <tbody><tr><th scope="row">Run 42</th><td>12</td><td>18</td><td>24</td></tr></tbody>
+  </table>
+</div>
+<div id="table-clip" class="scroller unreachable" role="region" aria-label="Clipped run comparison">
+  <table class="table">
+    <caption>Clipped run comparison</caption>
+    <thead><tr><th scope="col">Run</th><th scope="col">Step one</th><th scope="col">Step two</th><th scope="col" class="terminal">Last column</th></tr></thead>
+  </table>
+</div>
+<div class="overlay-example">
+  <div id="covered" class="scroller" tabindex="0" role="region" aria-label="Covered comparison">
+    <div class="truncated" style="text-align:right"><span class="terminal">Final output</span></div>
+  </div>
+  <div class="cover" aria-hidden="true">Overlay</div>
+</div>
+<div id="code" class="scroller" tabindex="0" role="region" aria-label="Code example">
+  <pre><code>deploy --token=0123456789abcdefghijklmnopqrstuvwxyz <span class="terminal">--validate-only</span></code></pre>
+</div>
+<div id="nested-clip" class="scroller" tabindex="0" role="region" aria-label="Incomplete identifier browser">
+  <div class="truncated">
+    <div class="blocked"><span class="wide-line">run-0123456789abcdefghijklmnopqrstwxyz-0007-2026-12-06-implementations-<span class="terminal">c9c8b</span></span></div>
+  </div>
+</div>
+<div id="formula" class="scroller" tabindex="0" role="region" aria-label="Formula details">
+  <div class="long-math">Σ i × (f(xᵢ) + εᵢ) = <span class="terminal">λ + ρ</span></div>
+</div>
+<div id="identifier" class="scroller" tabindex="0" role="region" aria-label="Run identifier">
+  <span class="wide-line">run-0123456789abcdefghijklmnopqrstwxyz-0007-2026-12-06-implementations-<span class="terminal">c9c8b</span></span>
+</div>
+<div id="rtl" class="scroller rtl-scroll" tabindex="0" role="region" aria-label="Arabic run identifier">
+  <p class="wide-line" dir="rtl">الرقم التسلسلي يحتوي على بيانات توضيحية طويلة لتجربة التمرير في الاتجاه الآخر <span class="terminal">نهاية</span></p>
+</div>
+<div id="vertical" class="vertical" tabindex="0" role="region" aria-label="Long data card">
+  <div class="vertical-spacer">Dataset summary</div>
+  <div class="terminal">Final note</div>
+</div>
+<div id="no-paint"></div>
+<p id="removed-data">Run summary <span class="terminal">missing suffix</span></p>
+</main>
+</html>

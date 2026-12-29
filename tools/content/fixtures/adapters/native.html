@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Native Content Contract reference</title>
+    <script type="module" src="./theme.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Content Contract reference</h1>
+      <form aria-label="Run filters">
+        <label for="visible-label">Run ID</label>
+        <input id="visible-label" name="run">
+        <label for="hidden-label" class="sr-only">Owner</label>
+        <input id="hidden-label" name="owner">
+      </form>
+      <nav aria-label="Report sections">
+        <a id="existing-anchor" href="#run-summary">Run summary</a>
+        <a id="missing-anchor" href="#missing-details">Missing details</a>
+      </nav>
+      <section aria-labelledby="run-summary">
+        <h2 id="run-summary">Run summary</h2>
+        <p id="wrapped-run" class="wrap">run_2026_12_06_volcanic_crane_frosted_cedar_pine_1792</p>
+        <p id="clipped-run" class="clip">run_2026_12_06_volcanic_crane_frosted_cedar_pine_1792</p>
+      </section>
+      <div id="results" class="table-scroll" role="region" aria-label="Run results" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Run</th><th scope="col">State</th><th scope="col" class="terminal">Last column</th></tr></thead>
+          <tbody><tr><td>Run 1792</td><td>Ready</td><td>Archived</td></tr></tbody>
+        </table>
+      </div>
+      <section id="remediation" aria-labelledby="remediation-heading">
+        <h2 id="remediation-heading">Run ownership</h2>
+        <form aria-label="Ownership filters">
+          <label for="remediation-full-label">Campaign owner</label>
+          <input id="remediation-full-label" name="campaign-owner">
+          <label for="remediation-clipped-label"><span class="remediation-label-clip">Campaign owner</span></label>
+          <input id="remediation-clipped-label" name="clipped-campaign-owner">
+        </form>
+        <p>Runs <output id="remediation-visible-count">1</output></p>
+        <p>Runs <output id="remediation-transparent-count" class="remediation-transparent">1</output></p>
+        <data id="remediation-machine-count" value="1" hidden></data>
+      </section>
+    </main>
+  </body>
+</html>

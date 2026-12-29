@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<meta charset="utf-8">
+<title>Document base fragment resolution</title>
+<base href="other.html">
+<style>
+  :root { color-scheme: light; background: white; color: #24292f; }
+  :root[data-theme="night"] { color-scheme: dark; background: #101417; color: #ecf1f5; }
+</style>
+<script>
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (theme === "night" || theme === "day") document.documentElement.dataset.theme = theme;
+</script>
+<main id="base-uri-check">
+  <a href="#missing-on-this-page">This resolves to the base document.</a>
+</main>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "@tight-surface/control-contract-candidate",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": { "gate": "node cli.mjs", "test": "node fixtures/run.mjs" },
+  "dependencies": { "axe-core": "4.14.0", "playwright": "1.65.1" }
+}

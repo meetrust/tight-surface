@@ -1,0 +1,23 @@
+{
+  "name": "@tight-surface/content-reference-adapters",
+  "version": "1.0.0-rc.2",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": { "build": "vite build" },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@cloudflare/kumo": "2.18.1",
+    "@phosphor-icons/react": "2.1.10",
+    "lucide-react": "1.71.0",
+    "react": "19.3.1",
+    "react-day-picker": "9.14.0",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-react": "6.3.0",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.0"
+  }
+}

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "fixtureSetVersion": "3",
+ "fixtureSetVersion": "4",
  "contract": "tools/surface/README.md",
  "sources": {
   "zip": "LoopLab_Surface_Gap_Independent_Fixtures.zip run.py (sha256 9f2cae358811a9ce5d28f84b3ea8612dd2dfd81b3d8a120ac131a2ec11560470)",
@@ -8,7 +8,8 @@
   "ll-9276888": "LoopLab apps/web/tests/e2e/surface-gap-detector.spec.ts at 9276888",
   "new": "task §7.3 boundary list",
   "p1": "Surface Gap Engine Hardening review of ab5b4a8",
-  "p2": "Contract Finalization and Release Gates D-01–D-14, R-01–R-06"
+  "p2": "Contract Finalization and Release Gates D-01–D-14, R-01–R-06",
+  "ts-up-01": "TS-P01 upstream audit, TS-UP-01; historical replay uses the approved v2.8.0 engine"
  },
  "styles": {
   "base": "\n  :root { --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --h-tag: 20px; --h-pill: 26px; --h-copy: 28px; --h-filter: 36px;\n          --h-nav-link: 40px; --h-totop: 44px; --h-btn: 48px; --rule: #243049; --panel: #111723; --void: #0a0d14; }\n  [data-theme=\"day\"] { --rule: #dfe4ec; --panel: #ffffff; --void: #f4f6f9; }\n  * { box-sizing: border-box; }\n  body { margin: 0; background: var(--void); color: #888; font: 14px/1.6 sans-serif; }\n  main { width: 640px; padding: 16px; }\n  a.card { display: block; }\n  .card, .note, .fig { border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); padding: 16px; min-height: 64px; }\n  .stack { display: flex; flex-direction: column; gap: 12px; }\n  .stack.lg { gap: 24px; }\n  ul { list-style: none; margin: 0; padding: 0; }\n",
@@ -4707,6 +4708,668 @@
     "status": "blocked",
     "statusReason": "tokens-missing"
    }
+  },
+  {
+   "id": "ts-up-01-implicit-true-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:Editor->Nearby"
+    ],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": true,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-implicit-plaintext-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"plaintext-only\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:Editor->Nearby"
+    ],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": true,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-explicit-zero-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" tabindex=\"0\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:Editor->Nearby"
+    ],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": true,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-explicit-positive-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" tabindex=\"2\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:Editor->Nearby"
+    ],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": true,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-invalid-tabindex-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" tabindex=\"invalid\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:Editor->Nearby"
+    ],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": true,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-boundary-gap-5",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:5px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:Editor->Nearby"
+    ],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": true,
+    "gap": 5,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-clearance-gap-6",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:6px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "pass",
+    "issues": [],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": true,
+    "gap": 6,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-nested-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<div id=\"ancestor\" contenteditable=\"true\"><section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section></div>",
+   "expect": {
+    "status": "pass",
+    "issues": [],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": false,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-nested-explicit-zero-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<div id=\"ancestor\" contenteditable=\"true\"><section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" tabindex=\"0\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:Editor->Nearby"
+    ],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": true,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-inherited-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<div id=\"ancestor\" contenteditable=\"true\"><section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section></div>",
+   "expect": {
+    "status": "pass",
+    "issues": [],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": false,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-false-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<div id=\"ancestor\" contenteditable=\"true\"><section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"false\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section></div>",
+   "expect": {
+    "status": "pass",
+    "issues": [],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": false,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-editing-island-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<div contenteditable=\"true\"><div id=\"ancestor\" contenteditable=\"false\"><section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section></div></div>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:Editor->Nearby"
+    ],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": true,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-negative-tabindex-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" tabindex=\"-1\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "pass",
+    "issues": [],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": false,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-other-negative-tabindex-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" tabindex=\"-2\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "pass",
+    "issues": [],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": false,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-inert-host-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<div id=\"ancestor\" inert><section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section></div>",
+   "expect": {
+    "status": "pass",
+    "issues": [],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": false,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-inert-explicit-zero-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<div id=\"ancestor\" inert><section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" tabindex=\"0\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section></div>",
+   "expect": {
+    "status": "pass",
+    "issues": [],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": false,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-aria-disabled-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" aria-disabled=\"true\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "fail",
+    "issues": [
+     "surface-focus:focus-unsafe:Editor->Nearby"
+    ],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": true,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-hidden-host-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#nearby"
+    ]
+   },
+   "html": "<section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" contenteditable=\"true\" style=\"width:140px;min-height:48px;visibility:hidden\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section>",
+   "expect": {
+    "status": "pass",
+    "issues": [],
+    "surfaces": [
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": false,
+    "gap": 4,
+    "hidden": true
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
+  },
+  {
+   "id": "ts-up-01-inert-inherited-tabindex-gap-4",
+   "source": "ts-up-01",
+   "style": "base",
+   "viewport": {
+    "width": 390,
+    "height": 700
+   },
+   "options": {
+    "root": "main",
+    "required": [
+     "#editor",
+     "#nearby"
+    ]
+   },
+   "html": "<div id=\"ancestor\" inert contenteditable><section class=\"edit-pair\" style=\"display:flex;gap:4px\"><div id=\"editor\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Editor\" tabindex=\"0\" style=\"width:140px;min-height:48px\">Edit this card</div><article id=\"nearby\" class=\"card\" data-ts-surface=\"card\" data-ts-label=\"Nearby\" style=\"width:140px;min-height:48px\">Nearby card</article></section></div>",
+   "expect": {
+    "status": "pass",
+    "issues": [],
+    "surfaces": [
+     "Editor",
+     "Nearby"
+    ]
+   },
+   "focusInput": {
+    "target": "#editor",
+    "sequential": false,
+    "gap": 4,
+    "hidden": false
+   },
+   "qa": [
+    "TS-UP-01"
+   ]
   }
  ],
  "judge": [

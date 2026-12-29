@@ -1,0 +1,116 @@
+.context-page { display: grid; gap: var(--sp-5); }
+.context-page :where(h1, h2, h3, p, ol, figure) { margin: 0; }
+.context-page h2 { font-size: var(--fs-lg); }
+.context-page h3 { font-size: 1rem; }
+.context-page :where(a) { color: var(--ice); }
+.context-page :where(.context-key a) { display: inline-block; line-height: 1.5; }
+.context-page :where(a, button, [tabindex]) { scroll-margin-block: var(--sp-4); }
+.context-page .context-graph, .context-page .context-details {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--panel);
+}
+.context-graph .context-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+@media (max-width: 600px) {
+  .context-graph .context-content { grid-template-columns: minmax(0, 1fr); }
+}
+.context-graph .context-map {
+  --context-edge: var(--l0);
+  --context-label-ink: #eef2f8;
+  display: grid;
+  justify-items: center;
+  padding: var(--sp-2);
+}
+[data-theme='day'] .context-graph .context-map { --context-label-ink: var(--ink); }
+.context-graph .context-map > .context-node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 12rem);
+  min-block-size: var(--h-btn);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.context-graph .context-map .context-node-shape {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--dim);
+  border-radius: var(--r-sm);
+  background: var(--panel-2);
+}
+.context-graph .context-map .context-node-text {
+  position: relative;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.context-graph .context-map > .context-edge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 44px;
+}
+.context-graph .context-map .context-edge svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+.context-graph .context-map .context-line {
+  fill: none;
+  stroke: var(--context-edge);
+  stroke-width: 2;
+}
+.context-graph .context-map .context-edge-label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--h-tag);
+  line-height: 1.3;
+  padding-inline: var(--sp-2);
+  border: 1px solid var(--context-edge);
+  border-radius: var(--r-sm);
+  background: var(--chart-label-bg);
+  color: var(--context-label-ink);
+  font-size: var(--fs-xs);
+}
+.context-graph .context-map > [data-unrelated] .context-line { opacity: .12; }
+.context-graph .context-map > [data-unrelated] .context-node-shape { opacity: .3; }
+.context-graph .context-map > [data-unrelated] .context-node-text { color: color-mix(in srgb, var(--ink) 30%, var(--dim)); }
+.context-graph .context-map > [data-unrelated] .context-edge-label {
+  color: color-mix(in srgb, var(--context-label-ink) 24%, var(--dim));
+  border-color: color-mix(in srgb, var(--context-edge) 30%, var(--chart-label-bg));
+}
+.context-graph[data-active] .context-map > :not([data-unrelated]) .context-line { stroke-width: 3; }
+.context-graph[data-active] .context-map > :not([data-unrelated]) .context-node-shape { border-width: 2px; }
+.context-graph .context-key { display: grid; gap: var(--sp-2); overflow-wrap: anywhere; }
+.context-graph .context-key ol { display: grid; gap: var(--sp-3); padding-inline-start: var(--sp-5); }
+.context-graph .context-key .ref-button {
+  margin-block-start: var(--sp-2);
+  border-color: var(--dim);
+  cursor: pointer;
+}
+.context-graph .context-pin-mark {
+  display: inline-block;
+  inline-size: var(--icon-sm);
+  block-size: var(--icon-sm);
+  vertical-align: -.1em;
+  visibility: hidden;
+}
+.context-graph .context-key button[aria-pressed='true'] .context-pin-mark { visibility: visible; }
+@media (forced-colors: active) {
+  .context-graph .context-map .context-line { stroke: CanvasText; }
+  .context-graph .context-map .context-edge-label { background: Canvas; }
+}

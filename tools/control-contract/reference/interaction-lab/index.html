@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interaction Lab · Tight Surface</title>
+  <script type="module" src="./lab.mjs"></script>
+</head>
+<body>
+  <!-- @license lucide-static v1.71.0 - ISC -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  </svg>
+  <main class="ref lab">
+    <h1>Interaction Lab</h1>
+    <nav aria-label="Reference implementations">
+      <a href="?adapter=native">Native DOM</a>
+      <a href="?adapter=react">React</a>
+    </nav>
+    <section class="lab-panel" data-ts-surface="panel" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">Intelligent Dropdown</h2>
+      <p>Choose an export format or a sharing action.</p>
+      <div id="menu-slot"></div>
+      <p id="menu-result" role="status">No action selected.</p>
+    </section>
+    <section class="lab-panel" data-ts-surface="panel" aria-labelledby="disclosure-heading">
+      <h2 id="disclosure-heading">Intent-based Disclosure</h2>
+      <p>Use “Toggle pin button” to show or hide “Pin notes”.</p>
+      <div id="disclosure-slot"></div>
+      <p id="notes-status" role="status">Notes ready.</p>
+      <p id="notes-preview" hidden>Review the outline before the next meeting.</p>
+    </section>
+    <p><a id="scroll-reference" href="./scroll.html">Scroll and focus reference</a> ·
+      <a id="panel-reference" href="./panel.html">Reading panel reference</a> ·
+      <a id="context-reference" href="./context.html">Focus and context reference</a> ·
+      <a id="chart-reference" href="./chart.html">Interactive data visualization reference</a></p>
+    <noscript><p>Interactive examples require JavaScript.</p></noscript>
+  </main>
+</body>
+</html>
