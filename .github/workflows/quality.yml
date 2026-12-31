@@ -1,4 +1,4 @@
-name: Quality and RC
+name: Quality and release packages
 
 'on':
   workflow_call:
@@ -13,12 +13,15 @@ permissions:
 env:
   RC: meetrust-tight-surface-3.0.0-rc.1.tgz
   RC_SHA256: d1765e99e291bd42cdfe55a8f50daa59ea2cbba7827117b5bc0f9e4197c45cba
+  STABLE: meetrust-tight-surface-3.0.0.tgz
+  STABLE_SHA256: 02878fd9a843467981dcd0fc23908476811c482e10810174b2005ade0ff8320d
 
 jobs:
   check:
     runs-on: macos-15
     outputs:
       quality: ${{ steps.quality.outcome }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,7 +67,7 @@ jobs:
         run: |
           git diff --cached --exit-code
           shasum -a 256 README.md
-          sh tools/check-and-pack.sh 2>&1 | tee "$RUNNER_TEMP/check.log"
+          sh tools/check-and-pack.sh --with-stable 2>&1 | tee "$RUNNER_TEMP/check.log"
       - name: Verify the expected refusal
         if: inputs.wrong-link
         run: |
@@ -86,13 +89,16 @@ jobs:
         run: |
           git diff --exit-code HEAD
           out=$(sed -n '1s/^RC output //p' "$RUNNER_TEMP/check.log")
-          shasum -a 256 "$out/$RC"
-          echo "path=$out/$RC" >> "$GITHUB_OUTPUT"
+          shasum -a 256 "$out/$RC" "$out/$STABLE"
+          echo "path=$out" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        id: upload
         if: github.event_name == 'push' && !inputs.wrong-link && steps.quality.outcome == 'success'
         with:
-          name: rc-${{ github.sha }}-${{ github.run_attempt }}
-          path: ${{ steps.pack.outputs.path }}
+          name: packages-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.pack.outputs.path }}/${{ env.RC }}
+            ${{ steps.pack.outputs.path }}/${{ env.STABLE }}
           if-no-files-found: error
 
   publish:
@@ -100,17 +106,23 @@ jobs:
     if: >-
       needs.check.outputs.quality == 'success' && github.event_name == 'push' &&
       github.repository == 'meetrust/tight-surface' && github.ref == 'refs/heads/v3.0.0-preview' &&
-      github.event.before == 'ae27f0be181eaa6432dcc1185239cc823af1ed07'
+      github.event.before == '512c4447e12a91027617c36f2a4f78df9afdad4d'
     runs-on: ubuntu-latest
     # This job authorizes only the verified artifact. Registry access stays off the runners.
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: rc-${{ github.sha }}-${{ github.run_attempt }}
-      - name: Verify the exact locally tested tarball
+          artifact-ids: ${{ needs.check.outputs.artifact }}
+          merge-multiple: true
+      - name: Verify artifact ${{ needs.check.outputs.artifact }}
+        shell: bash
         run: |
-          echo "$RC_SHA256  $RC" | shasum -a 256 -c -
-          tar -xOzf "$RC" package/package.json | jq -e '
-            .name == "@meetrust/tight-surface" and .version == "3.0.0-rc.1" and .private == false and
-            .publishConfig == {registry:"https://registry.npmjs.org/", access:"public", tag:"rc"}'
-          echo "Eligible RC $GITHUB_SHA, run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT"
+          verify() {
+            echo "$2  $1" | shasum -a 256 -c -
+            tar -xOzf "$1" package/package.json | jq -e --arg version "$3" --arg tag "$4" '
+              .name == "@meetrust/tight-surface" and .version == $version and .private == false and
+              .publishConfig == {registry:"https://registry.npmjs.org/", access:"public", tag:$tag}'
+          }
+          verify "$RC" "$RC_SHA256" 3.0.0-rc.1 rc
+          verify "$STABLE" "$STABLE_SHA256" 3.0.0 latest
+          echo "Verified packages $GITHUB_SHA, run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT"

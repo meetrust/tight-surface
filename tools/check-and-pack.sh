@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 
+case "${1:-}" in
+  ""|--with-stable) ;;
+  *) echo "Usage: sh tools/check-and-pack.sh [--with-stable]" >&2; exit 2 ;;
+esac
+
 out=$(mktemp -d "${TMPDIR:-/tmp}/tight-surface.XXXXXXXX")
 printf 'RC output %s\n' "$out"
 
@@ -10,4 +15,7 @@ ASTRO_TELEMETRY_DISABLED=1 npm run build --prefix site
 
 pack=$PWD/skill/pack.mjs
 cd "$out"
-exec node "$pack" 3.0.0-rc.1
+node "$pack" 3.0.0-rc.1
+if [ "${1:-}" = --with-stable ]; then
+  node "$pack" 3.0.0
+fi

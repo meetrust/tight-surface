@@ -1,4 +1,4 @@
-// Run in an empty output directory. Use tools/check-and-pack.sh for the RC.
+// Build from a fresh staging directory for each version after tools/check-and-pack.sh checks.
 import { execFileSync } from "node:child_process";
 import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -8,9 +8,10 @@ import surface from "../tools/surface/manifest.json" with { type: "json" };
 import fixtures from "../tools/surface/fixtures.json" with { type: "json" };
 
 const version = process.argv[2];
-const rc = version === "3.0.0-rc.1";
-if (!rc && !/^0\.0\.0-local\.[1-9]\d*$/.test(version)) throw new Error("Expected 3.0.0-rc.1 or 0.0.0-local.N");
-const bin = rc ? "tight-surface" : "tight-surface-ui-local";
+const tag = version === "3.0.0-rc.1" ? "rc" : version === "3.0.0" ? "latest" : null;
+if (!tag && !/^0\.0\.0-local\.[1-9]\d*$/.test(version)) throw new Error("Expected 3.0.0-rc.1, 3.0.0 or 0.0.0-local.N");
+const bin = tag ? "tight-surface" : "tight-surface-ui-local";
+const label = tag === "rc" ? "Codex 预发布候选" : tag ? "Codex 稳定版候选（仅作门禁验证）" : "本地试验版";
 
 const root = join(import.meta.dirname, "..");
 const source = readFileSync(join(root, "skill/SKILL.md"), "utf8");
@@ -57,8 +58,8 @@ description: 用原生 HTML 和 CSS 创建或审阅摘要页、数据概览和�
 
 # Tight Surface UI · ${version}
 
-${rc ? "Codex 预发布候选" : "本地试验版"}。从项目根运行 \`npx --offline --yes --package="$TGZ" ${bin}\` 安装或升级，TGZ 指向本地包的绝对路径。请保留安装目录原样，页面放在项目中。
-${rc ? "使用公开源前先核对版本、rc 标签和完整性。确认可用后，固定版本命令为 `npx --yes @meetrust/tight-surface@3.0.0-rc.1`。" : ""}
+${label}。从项目根运行 \`npx --offline --yes --package="$TGZ" ${bin}\` 安装或升级，TGZ 指向本地包的绝对路径。请保留安装目录原样，页面放在项目中。
+${tag === "rc" ? "使用公开源前先核对版本、rc 标签和完整性。确认可用后，固定版本命令为 `npx --yes @meetrust/tight-surface@3.0.0-rc.1`。" : ""}
 只随包提供原生摘要页指南、StatTile 结构片段与 Surface 页面检查。Content、Control、Interaction（含 Motion）和 README 检查需在完整同版源码仓运行。
 按[本版索引](contracts.json)使用原生页面规范和 Surface 检查。下文链接与检查命令相对此目录，PAGE 用绝对路径。记录实际版本、视口、诊断和复验结果。
 
@@ -68,10 +69,10 @@ ${shared[1].replaceAll("](../", "](")}`);
   copyFileSync(join(import.meta.dirname, "install.mjs"), join(dir, "install.mjs"));
   chmodSync(join(dir, "install.mjs"), 0o755);
   const pkg = {
-    name: rc ? "@meetrust/tight-surface" : bin, version, private: !rc,
+    name: tag ? "@meetrust/tight-surface" : bin, version, private: !tag,
     bin: { [bin]: "install.mjs" }, engines: { node: ">=22.12" }, license: "(MIT AND CC-BY-4.0)",
   };
-  if (rc) pkg.publishConfig = { registry: "https://registry.npmjs.org/", access: "public", tag: "rc" };
+  if (tag) pkg.publishConfig = { registry: "https://registry.npmjs.org/", access: "public", tag };
   writeFileSync(join(dir, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
   execFileSync("npm", ["pack", "--offline", "--ignore-scripts", "--json", dir], { stdio: "inherit" });
 } finally {

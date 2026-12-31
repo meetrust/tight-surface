@@ -17,7 +17,7 @@ sh tools/check-and-pack.sh
 1. [根检查](../package.json)依次核对类名、Surface、组件预览、页面、严格 CLI 和根 README。遇到 `missing relative target`，按报错行从 README 所在目录核对目标路径和大小写，修复引用。外链和 GitHub 实际显示另验。
 2. `python3 -IB tools/skill_check.py` 核对 Skill 引用、索引、规则和版本。
 3. `npm run build --prefix site` 在关闭 Astro 遥测后生成 `site/dist/`，同次构建包含参考示例。按日志区分 Astro 与 Vite 错误。
-4. 前三步均成功后，[打包脚本](../skill/pack.mjs)才在该空目录生成 `meetrust-tight-surface-3.0.0-rc.1.tgz`。核对 npm 输出的文件列表、版本和完整性。根包保留 `tight-surface@2.8.0` 和 `private: true`。
+4. 前三步均成功后，[打包脚本](../skill/pack.mjs)才在该空目录生成 `meetrust-tight-surface-3.0.0-rc.1.tgz`。用 `sh tools/check-and-pack.sh --with-stable` 复现 CI，同一轮检查通过后还会从源码单独生成 `meetrust-tight-surface-3.0.0.tgz`，仅供验证稳定版门禁。分别核对文件列表、版本和完整性。根包保留 `tight-surface@2.8.0` 和 `private: true`。
 
 将 `TGZ` 设为本次输出中候选包的绝对路径。在独立项目根运行下列命令，新装或从未改动的本地试验版升级。用 Codex 打开项目，检查技能列表和 `.agents/skills/tight-surface-ui/contracts.json` 中的实际版本。已有外来目录或本地修改时，安装器保留原目录并退出。
 
@@ -29,11 +29,14 @@ npx --offline --yes --package="$TGZ" tight-surface
 
 根检查只覆盖上述范围。用 `node tools/contracts.mjs list` 查五类契约，按[仓内指南](../skill/SKILL.md#选检查与反例)选择适用的正式检查。协议 1 只在 `execution=COMPLETED` 且 `qualityGate=PASS` 时放行。发现、普通 findings、诊断、执行错误和缺证都不能放行。`verify` 退出 0 仅说明证据相符，已核验的失败仍然阻断。
 
-PR 只检查和打包。预览分支的推送及重跑先在隔离检出中故意把 MIT 徽章改指文档许可。原生检查须仅报该错误，输出目录须为空，发布任务须跳过。恢复原文后用同一工作流在干净检出中构建。每次尝试的产物独立命名。只有受准快照的正常检查通过后，`publish` 任务才能取回本次产物并核准本地已测摘要、版本、访问级别和标签。运行器没有 npm 发布身份。
+PR 只检查和打包。预览分支推送及故障恢复先在隔离检出中把 MIT 徽章改指文档许可。原生检查须仅报该错误，输出目录须为空，两个版本都不能上传或进入下游。恢复原文后用同一工作流在干净检出中构建。每次尝试单独上传两个原包组成的产物。只有获准快照的检查通过后，`publish` 任务才能按产物 ID 取回两包，逐一核对本地已测摘要、包名、版本、访问级别和标签。运行器没有 npm 发布身份。
 
-### 仅限获准的 RC 预发布
+### 核验受检包与发布授权
 
-在对应的干净源码仓使用已登录的 GitHub CLI 和 npm 官方身份。将 `RUN` 设为该快照的推送运行号，`TGZ` 指向本地检查的原包。先运行 `python3 -IB tools/publish-rc.py "$RUN" "$TGZ"` 核对最新尝试、远端尖端、树、拒绝及放行任务、下载包字节、作用域权限和标签。普通 PR、被拒绝的副本及旧尝试都不能提供发布输入。
+在对应的干净源码仓使用已登录的 GitHub CLI。将 `RUN` 设为该快照的推送运行号，`TGZ` 和 `STABLE_TGZ` 分别指向本地检查的 RC 与稳定版原包。两条命令都核对最新尝试、远端尖端和父提交、树、拒绝及放行任务、产物 ID、ZIP 摘要和对应版本的下载字节。普通 PR、被拒绝的副本和旧尝试都不能提供发布输入。
+
+- `python3 -IB tools/publish-rc.py "$RUN" "$STABLE_TGZ" --stable` 验包成功后仍以非零码停止，提示缺少独立的稳定版授权。该路径不调用 npm，不写入任何标签。
+- `python3 -IB tools/publish-rc.py "$RUN" "$TGZ"` 继续向 npm 官方源预检交互登录身份、作用域、版本、标签和双因素认证。首次创建按作用域控制权、已登录的包清单与查询结果核对。已有包还须公开且可写。需本人验证时只在 npm 官方界面完成。
 
 只有取得该版本的一次性授权、核清原始日志与后续重跑、确认未尝试写入后，才可在同一命令末尾追加 `--publish-once`。[发布入口](../tools/publish-rc.py) 使用 CI 下载原包，只向 npm 官方源公开写入 `@meetrust/tight-surface@3.0.0-rc.1`，标签仅 `rc`。仓内 Git 管理目录中的尝试记录只保护当前副本。任何结果不明时只读核查，禁止重跑写入或换副本补发。核回 `latest` 不变、`rc`、完整性与下载字节后，在全新项目用 `npx --yes @meetrust/tight-surface@3.0.0-rc.1` 验证实际安装。
 
