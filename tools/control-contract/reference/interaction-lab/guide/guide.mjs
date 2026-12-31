@@ -49,7 +49,7 @@ export function bindGuide(root) {
   const thumb = find('.seg-thumb');
   const tabs = [...seg.querySelectorAll('[role=tab]')];
   let current;
-  let source;
+  let source = location.hash.slice(1);
 
   if (!families.querySelector('input')) {
     for (const name of new Set(['', ...entries.map(page => page.family)])) {

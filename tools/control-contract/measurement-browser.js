@@ -335,10 +335,19 @@ function hitSize(root, options) {
   if (level === 'touch' && !observed.view.media['(any-pointer: coarse)']) {
     return outcome('N/A', 'The current environment does not report a coarse pointer', expected, observed);
   }
-  const supported = simpleRectangle(root) && !options.hit && !options.inset && !options.arrow && !visibilityElement(root).unsupported.length;
-  if (!supported) return outcome('UNSUPPORTED', 'Analytic size and spacing currently require a rectangular operation box; sample other declarations separately', expected, observed);
-  const small = bounds.width < minimum || bounds.height < minimum;
-  if (!small) {
+  const style = getComputedStyle(root);
+  const rounded = /^\d+(?:\.\d+)?px$/.test(style.borderRadius) && root.getClientRects().length === 1 &&
+    (!style.cornerShape || ['round', 'superellipse(1)'].includes(style.cornerShape)) &&
+    (root.currentCSSZoom ?? 1) === 1;
+  if ((!simpleRectangle(root) && !rounded) || options.hit || options.inset || options.arrow || visibilityElement(root).unsupported.length) {
+    return outcome('UNSUPPORTED', 'Size requires one rectangle or uniform circular corners in CSS pixels', expected, observed);
+  }
+  // CSS scales overlapping radii. By symmetry the centered square has the most clearance.
+  const { width, height } = bounds;
+  const radius = rounded ? Math.min(parseFloat(style.borderRadius), width / 2, height / 2) : 0;
+  observed.radius = radius;
+  const corner = Math.hypot(Math.max(0, radius - (width - minimum) / 2), Math.max(0, radius - (height - minimum) / 2));
+  if (width >= minimum && height >= minimum && corner <= radius) {
     const cx = (bounds.left + bounds.right) / 2;
     const cy = (bounds.top + bounds.bottom) / 2;
     observed.square = rect(cx - minimum / 2, cy - minimum / 2, cx + minimum / 2, cy + minimum / 2);
@@ -350,11 +359,12 @@ function hitSize(root, options) {
     if (observed.samples.some(sample => sample.status !== 'owned')) {
       return outcome('NOT_TESTED', 'The central square was interrupted; the algorithm did not prove a qualifying alternate square', expected, observed);
     }
-    return outcome('PASS', 'The candidate square fits the declared rectangle and all square probes are owned', expected, observed);
+    return outcome('PASS', 'The candidate square fits the declared shape and all square probes are owned', expected, observed);
   }
   if (minimum !== 24) {
-    return outcome('FAIL', 'The declared rectangular target bounds cannot contain the applicable square', expected, observed);
+    return outcome('FAIL', 'The declared target cannot contain the applicable square', expected, observed);
   }
+  if (radius) return outcome('UNSUPPORTED', 'The square does not fit and spacing is only measured for rectangles', expected, observed);
   if (!options.spacingScope) return outcome('NOT_TESTED', 'An undersized target needs an explicit neighbor inventory scope', expected, observed);
   const scope = one(options.spacingScope);
   if (!scope.contains(root)) return outcome('ERROR', 'Spacing inventory scope does not contain the measured operation', expected, observed);

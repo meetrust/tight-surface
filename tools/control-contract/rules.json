@@ -34,7 +34,7 @@
     {
       "id": "CTL-HIT-02", "version": 1, "owner": "Control / product input adapter and exception reviewer", "title": "Target size and spacing",
       "sources": [{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum","level":"WCAG 2.2 AA"},{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced","level":"WCAG 2.2 AAA"}],
-      "applies": "Declared active rectangular controls with measured reach or an inspectable spacing inventory",
+      "applies": "Active rectangular controls, including uniform circular corners in CSS pixels for size only",
       "measurement": "CSS-pixel action extent, hit ownership and neighbor geometry under the declared policy",
       "expectation": "24 CSS px minimum or applicable spacing evidence; enhanced/touch profile uses 44 CSS px when declared",
       "examples": ["fixtures/measurement-cases.mjs"],

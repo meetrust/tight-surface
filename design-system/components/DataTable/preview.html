@@ -1,5 +1,5 @@
 <!-- @dsCard group="Data" height=320 -->
-<div style="padding:24px">
+<div style="padding:24px" data-table-demo>
   <div class="tbl sticky-first heat" tabindex="0" role="region" aria-label="学习耗时与难度热力表（可横向滚动）">
     <table>
       <thead><tr><th>项目</th><th>预计耗时</th><th>数学强度</th><th>调试难度</th><th>实操门槛</th></tr></thead>
@@ -11,3 +11,14 @@
     </table>
   </div>
 </div>
+<script>
+(() => {
+  const box = document.querySelector("[data-table-demo] .tbl");
+  box.onkeydown = e => {
+    if (e.target !== box || e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+        box.scrollWidth <= box.clientWidth || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    box.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * box.clientWidth / 4, behavior: "instant" });
+  };
+})();
+</script>

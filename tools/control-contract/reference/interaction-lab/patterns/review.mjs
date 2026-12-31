@@ -235,7 +235,7 @@ export function bindReview(root, adapter = 'Native DOM') {
   byId('events').replaceChildren();
   text('count', 0);
   clearResult();
-  render('先预览报告，再启动本次检查。');
+  render('可直接启动检查，也可先预览报告。');
   root.dataset.adapter = adapter;
   return () => life.abort();
 }

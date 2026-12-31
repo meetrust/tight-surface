@@ -1,0 +1,68 @@
+---
+import Doc from '../components/Doc.astro';
+import Code from '../components/Code.astro';
+import Pointer from '../components/Pointer.astro';
+import Icon from '../components/Icon.astro';
+import Loaders from '../components/Loaders.astro';
+import source from '@lab/guide/index.html?raw';
+import { actions } from '../ir';
+
+const entries = [...source.matchAll(/<h2 id="(IR-\d+)"[^>]*><code>[^<]+<\/code> <span>([^<]+)<\/span> <small lang="en">([^<]+)<\/small><\/h2>\s*<p class="family" lang="en">([^<]+)<\/p>/g)];
+const topics = [
+  ['Pointer', '指针交互', '让鼠标、键盘与触屏共用激活入口。仅精确鼠标预览，按下可撤回，焦点必须可见。'],
+  ['Scroll', '滚动与定位', '保留原生片段、历史与滚动权。仅让首屏完整可见的非关键图形入场，正文默认可读。'],
+  ['Semantic Icon Motion', '语义图标', 'Lucide 图标只解释状态。装饰图形不单独播报，文字同步说明结果和下一步。'],
+  ['Spatial', '空间与布局', '先提交布局、焦点和语义，再完成视觉变化。退出副本不接收点击，也不进入 Tab 顺序。'],
+  ['State', '状态与结果', '当前尝试决定结果。状态用文字确认，低频读数只移动变化的数位，辅助技术直接读取终值。'],
+  ['Information', '信息交互', '鼠标或焦点预览，触屏点按固定，再按解除。保留文字、关系和完整数据表。'],
+];
+const chapters = [...topics.map(([name, title]) => [name.split(' ')[0], title]), ['loaders','四种加载器'], ['motion','动效与生命周期']];
+---
+<Doc description="按任务找动作。每项都有可操作的入口，速查页列出用法、验收步骤和常见误用。" {chapters}>
+  <div class="actions" slot="actions">
+    <a class="act primary" href="/examples/guide/">搜索 25 项交互</a>
+    <a class="act" href="#loaders">试用加载器</a>
+  </div>
+  {topics.map(([family, title, lead], i) => <section>
+    <h2 tabindex="-1" id={chapters[i][0]}>{title}</h2>
+    {i === 0 && <Pointer />}
+    {i === 2 && <details class="fold">
+      <summary><Icon name="chevron-right" />试着展开，观察箭头方向</summary>
+      <p>按空格收起后再按 Tab。折叠的内容退出焦点顺序，减弱动效时箭头立即切换方向。</p>
+      <a href="/examples/guide/#IR-11">查看图标用法</a>
+    </details>}
+    <p>{lead}</p>
+    {entries.filter(m => m[4] === family).map(([,id,cn,en]) => {
+      const [url, instruction, token] = actions[id];
+      return <div class="ir" data-ir={id}>
+        <h3 id={id} tabindex="-1"><a href={'/examples/guide/#'+id}>{id} · {cn}</a> <small lang="en">{en}</small></h3>
+        <p>{instruction}</p>
+        <div class="actions"><code>{token}</code><a href={url}>操作示例</a><a href={'/examples/guide/#'+id}>规范与反例</a></div>
+      </div>
+    })}
+    {i === 0 && <p>多级菜单根据实际弹出方向和鼠标轨迹计算临时安全区。转向其他目标、关闭或卸载后释放。仅收起次要动作，打开、撤销、错误和安全提示保持可见。</p>}
+  </section>)}
+  <section>
+    <h2 id="loaders" tabindex="-1">四种加载器</h2>
+    <Loaders />
+    <h3>同一操作的六态</h3>
+    <p>Idle 等待输入。首次提交进入 Pending，未知进度不填百分比。成功为 Success，明确失败为 Error，只有确认取消才是 Cancelled。失败或取消后点重试进入 Retrying，保留操作身份并新建尝试，受理后回到 Pending。</p>
+    <p>取消请求与完成竞争时，以当前尝试的真实结果为准。回执超时先查询，仍无结果则退出等待并保留查询入口。替换和重试后忽略过期回包，终态只播报一次。</p>
+    <p>试着清空一组输入，再用 <code>1 2</code> 与 <code>3 4</code> 重试。两组均值应为 1.50 和 3.50 毫秒，6 种等量分组中有 2 种达到原差值。</p>
+    <Code title="异步报告 · 在同版 async 目录接入" code={`import { createAction } from './action.mjs';
+import { runReport } from './source.mjs';
+import { bindReport } from './view.mjs';
+
+const action = createAction(runReport);
+const release = bindReport(document.querySelector('main'), action);
+window.addEventListener('pagehide', release, { once: true });`} />
+    <p>使用 <code>tools/control-contract/reference/interaction-lab/async/</code> 的页面和样式。上段用于替换单次挂载入口。返回缓存页时按原 <code>entry.mjs</code> 重新绑定。</p>
+  </section>
+  <section>
+    <h2 id="motion" tabindex="-1">动效与生命周期</h2>
+    <p>状态过渡用 <code>--dur</code>，抽屉用 <code>--dur-drawer</code>，循环用 <code>--dur-loop</code>。统一采用 <code>--ease</code>，匀速循环用 linear。<a href="/foundations/#tokens">查动效参数</a>。</p>
+    <p>按退出、移动、进入、连线的顺序编排。保留项从旧位置过渡，反向操作从当前画面接续。拖动松手需要惯性时才考虑阻尼，必须保留等价单击和键盘入口。</p>
+    <p>暂停只管视觉循环。切后台、离屏、隐藏时停转，终态和卸载释放订阅、计时及动画。系统减弱动效时直接显示结果，保留可访问名称、焦点和操作。</p>
+    <p>回归采样先锁定主题、视口与事件时刻。定位动画帧可检查几何关系，实时性能要另测。让 Agent 交付触发、中断和结束的证据。</p>
+  </section>
+</Doc>

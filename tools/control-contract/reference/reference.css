@@ -42,6 +42,7 @@ body { margin: 0; background: var(--void); color: var(--ink); font: 16px/1.5 sys
 .ref-scope-toggle[aria-checked=true]::before { content: ''; width: 10px; height: 10px; background: currentColor; }
 .ref-inline { display: flex; align-items: center; gap: 8px; }
 .ref :where(:focus-visible) { outline: 2px solid var(--amber); outline-offset: 3px; }
+.ref .kumo-tabs-list [role=tab]:focus-visible { outline-offset: -2px; }
 .ref :where(svg) { flex-shrink: 0; }
 .ref-glyph { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ref-select-shell { position: relative; display: inline-flex; min-inline-size: 0; max-inline-size: 100%; }
@@ -54,4 +55,5 @@ body { margin: 0; background: var(--void); color: var(--ink); font: 16px/1.5 sys
 @media (pointer: coarse) {
   .ref :where(.ref-button, .ref-field, [data-control]) { min-block-size: 44px; }
   .ref :where(.ref-icon, .ref-scope-toggle) { min-inline-size: 44px; }
+  .ref [role=tab] { min-block-size: var(--h-btn); min-inline-size: var(--h-btn); }
 }

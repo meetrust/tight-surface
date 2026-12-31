@@ -27,4 +27,4 @@
 
 P05 再将[交互](../../design-system/interaction.md)、[动效](../../design-system/motion.md)、[异步操作](../../design-system/async-action.md)、[图标](../../design-system/components/Icon/README.md)和[十项独立示例](../../design-system/agent-ui-patterns.md)接入 Skill，验证实际使用、SDS、README 与 AE-01。保留 TS-UP-03 的引用式图片和断链反例、LL-A01 的规则漂移。图标按现有静态映射接入。示例回放不能证明真实模型用量、多方协作或服务端授权。
 
-P06 负责支持版本、分发、官网及发布阻断。TS-UP-05 核上游 CI，GT-01 另核 Pages 工作流。分别记录三引擎、实体 Safari 与系统 WebView 的能力，模拟触控和程序化无障碍检查不得替代实机与真人辅助技术。Control 仍为 PARTIAL，圆角目标的 CTL-HIT-02 缺证继续保留。P07 负责上述产品修复和复验。
+P06 负责支持版本、分发、官网及发布阻断。TS-UP-05 核上游 CI，GT-01 另核 Pages 工作流。分别记录三引擎、实体 Safari 与系统 WebView 的能力，模拟触控和程序化无障碍检查不得替代实机与真人辅助技术。Control 仍为 PARTIAL，CTL-HIT-02 的圆角支持限于[实测形状与范围](control-measurement.md)。P07 负责上述产品修复和复验。

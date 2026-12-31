@@ -1,0 +1,77 @@
+---
+import Doc from '../components/Doc.astro';
+import Code from '../components/Code.astro';
+
+const chapters = [
+  ['discover', '选择与调用'], ['generate', '生成首个页面'], ['repair', '检查与修复'],
+  ['trial', '本地候选包'], ['upgrade', '升级与恢复'],
+];
+const sample = `<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周报</title>
+<link rel="stylesheet" href="design-system/tokens.css">
+<style>
+body { margin: var(--sp-5); color: var(--ink); background: var(--void); }
+main { display: grid; gap: var(--sp-2); }
+section { padding: var(--sp-5); background: var(--panel); }
+</style>
+<main>
+  <section data-ts-surface="panel">本周进展</section>
+  <section data-ts-surface="panel">下周安排</section>
+</main>
+</html>`;
+---
+<Doc description="按手头的文件选入口。用两块周报面板，走完生成、检查、修复和复验。预发布候选先在 Codex 中用本地实包验证。" {chapters}>
+  <section>
+    <h2 tabindex="-1" id="discover">选择与调用</h2>
+    <dl class="facts">
+      <div><dt>完整同版仓库</dt><dd>按下方命令列出五类契约，调用 Skill 后<a href="#generate">生成周报</a>。</dd></div>
+      <div><dt>本地候选包</dt><dd>限隔离项目。<a href="#trial">按路径显式调用</a>，只运行随包提供的 Surface 检查。</dd></div>
+      <div><dt>公开预览</dt><dd>从 <a href="/adoption/#versions">v3.0.0-preview</a> 取得源码后先核对版本与入口。</dd></div>
+    </dl>
+    <p>使用含 <code>skill/SKILL.md</code> 与 <code>tools/contracts.mjs</code> 的同版仓库。仓内命令从根目录运行，示例使用 Node.js 24.4.1。Surface 还需要按 <code>tools/surface/requirements.txt</code> 准备 Python 环境和匹配的 Chromium。</p>
+    <Code title="仓库根目录 · 查版本和入口" code="node tools/contracts.mjs list" />
+    <p>成功时会列出 Surface、Content、Control、Interaction 和 README。再按<a href="/contracts/#protocol">契约说明</a>选择检查，列出入口不代表通过。复制失败或未启用脚本时，选中代码，按 ⌘ C 或 Ctrl + C 手动复制。</p>
+    <p>在支持项目指令的 Agent 里查看可用列表。能找到时选择 <code>tight-surface-ui</code>，否则直接指定文件。下方指令适用于本地可写的练习仓，先确认 <code>weekly.html</code> 空缺。</p>
+    <Code title="发给编程助手" code={`先读 skill/SKILL.md 和 skill/contracts.json。
+用原生 HTML 与仓内 Token 新建 weekly.html。
+在 main 内放“本周进展”和“下周安排”两个独立面板。
+用严格 Surface 检查两种主题。报告规则、实距、修复和复验结果。`} />
+  </section>
+  <section>
+    <h2 tabindex="-1" id="generate">生成首个页面</h2>
+    <p>也可以亲手试一次。把这段代码保存为仓库根目录下的 <code>weekly.html</code>。这里特意使用组内间距，让检查指出问题。</p>
+    <Code title="weekly.html · 待修复" code={sample} />
+  </section>
+  <section>
+    <h2 tabindex="-1" id="repair">检查与修复</h2>
+    <p>在仓库根目录执行。每次使用未占用的输出目录，保留前一次结果。首条预期退出 1。</p>
+    <Code title="检查一级面板" code="node tools/contracts.mjs run Surface weekly check-before weekly.html --strict-surface --surface-root main --surface-required section --theme night,day" />
+    <p>检查 <code>check-before/stdout</code> 的 <code>surface-gap</code>。实距 8 px，一级面板上下至少需要 24 px。仅把父容器的 <code>gap</code> 改为 <code>var(--sp-5)</code>。</p>
+    <Code title="复验并核对两份清单" code={`node tools/contracts.mjs run Surface weekly check-after weekly.html --strict-surface --surface-root main --surface-required section --theme night,day
+node tools/contracts.mjs verify check-before/run.json check-after/run.json`} />
+    <p>第二次预期退出 0。两份记录都能核对，质量判定分别为 FAIL 与 PASS。再去掉严格开关检查其余问题，人工确认警告。<a href="/contracts/#Surface">对照原生诊断与实测条件</a>。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="trial">本地候选包</h2>
+    <p><code>@meetrust/tight-surface@3.0.0-rc.1</code> 提供原生摘要页指南、StatTile 结构片段与 Surface 页面检查。Content、Control、Interaction（含 Motion）和 README 检查在仓内运行。安装器要求 Node.js 22.12 及以上。<a href="/adoption/#support">查看实测环境</a>。</p>
+    <p>从完整同版仓库根目录开始。按仓内 <code>docs/maintaining.md</code> 准备隔离的 Python 环境、匹配的 Chromium Headless Shell，以及根目录、参考示例和站点各自锁定的 Node 依赖。</p>
+    <Code title="检查、构建并生成本地候选包" code="sh tools/check-and-pack.sh" />
+    <p>脚本依次运行根检查、Skill 检查、站点与示例构建，全部成功才打包。失败时修复首个错误再重跑。只从本次 <code>RC output</code> 目录取 <code>meetrust-tight-surface-3.0.0-rc.1.tgz</code>。</p>
+    <p>切换到可写的隔离项目根目录，把 <code>TGZ</code> 设为该文件的绝对路径，用带 npx 的 npm 离线安装。</p>
+    <Code title="本地离线安装或升级" code={'npx --offline --yes --package="$TGZ" tight-surface'} />
+    <p>确认输出中的安装目录和版本。新开 Codex 会话，查看可用技能，再从项目根显式选用。无提示自动选择仍待验证。</p>
+    <Code title="项目内显式调用" code={`读取 .agents/skills/tight-surface-ui/SKILL.md 和同目录 contracts.json。
+报告版本，按本版 StatTile 示例制作一张摘要页。
+页面保存在项目根目录。用本版 Surface 检查，修复后复测。`} />
+    <p>按安装目录内的锁准备 Python 与 Chromium。将 <code>PAGE</code> 设为实际页面绝对路径后，从项目根运行。</p>
+    <Code title="仅检查本地页面" code={'python3 -B .agents/skills/tight-surface-ui/tools/page_check.py "$PAGE" --strict-surface --surface-root main --theme night,day'} />
+  </section>
+  <section>
+    <h2 tabindex="-1" id="upgrade">升级与恢复</h2>
+    <p>已安装 <code>tight-surface-ui-local@0.0.0-local.1</code> 时，回到原项目根，记录旧版本、页面与笔记。将 <code>TGZ</code> 指向本次候选包，重用<a href="#trial">离线安装命令</a>。安装器只替换未修改的技能目录。重读入口和索引，核对版本、页面与笔记，按原参数复测。</p>
+    <p>已有外来目录或本地修改时，安装器拒绝替换。保留原目录，在干净项目试用。首次试验出现过退出 126，请核对本地包路径和上面的明确可执行名。不要用预览分支替代试验包。<a href="/adoption/#versions">确认版本边界</a>。</p>
+  </section>
+</Doc>

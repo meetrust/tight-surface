@@ -1,4 +1,5 @@
 """Check a GitHub README offline. Usage: python3 -IB tools/readme_check.py README.md"""
+import json
 import re
 import sys
 from functools import lru_cache
@@ -10,6 +11,17 @@ try:
     from markdown_it import MarkdownIt
 except ImportError:
     sys.exit("ERROR install the pinned Markdown parser from tools/surface/requirements.txt with this Python")
+
+ROOT = Path(__file__).resolve().parents[1]
+MARK = "site/public/favicon.svg"
+DEMO = "docs/readme-contract/assets/surface-gap.gif"
+SOURCE = "https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723"
+BADGES = {
+    SOURCE: "package.json",
+    "docs/readme-contract/assets/code-mit.svg": "LICENSE",
+    "docs/readme-contract/assets/docs-cc-by-4.0.svg": "LICENSE-DOCS.md",
+}
+HOME_IMAGES = (MARK, *BADGES, DEMO)
 
 MD = MarkdownIt("commonmark", {"html": True}).enable("table")
 CJK = '\u4e00-\u9fff\u3400-\u4dbf'
@@ -28,20 +40,27 @@ class Tags(HTMLParser):
     def handle_starttag(self, tag, attrs):
         self.items.append((self.getpos()[0], tag, {k: v or "" for k, v in attrs}))
 
+    def handle_endtag(self, tag):
+        if tag in ("a", "div"):
+            self.items.append((self.getpos()[0], "/" + tag, {}))
 
-def elements(tokens):
+
+def elements(tokens, *, ends=False):
     for block in tokens:
         line = block.map[0] + 1 if block.map else 1
         for item in block.children or [block]:
             if item.type == "link_open":
                 yield line, "a", item.attrs
+            elif ends and item.type == "link_close":
+                yield line, "/a", {}
             elif item.type == "image":
                 yield line, "img", {**item.attrs, "alt": item.content}
             elif item.type in ("html_inline", "html_block"):
                 tags = Tags()
                 tags.feed(item.content)
                 for offset, tag, attrs in tags.items:
-                    yield line + offset - 1, tag, attrs
+                    if ends or not tag.startswith("/"):
+                        yield line + offset - 1, tag, attrs
             elif item.type in ("softbreak", "hardbreak"):
                 line += 1
 
@@ -127,15 +146,35 @@ def check(doc):
     first_section = sections[0][0] if sections else len(lines) + 1
     navigation = 0
     badges = []
-    for line, tag, attrs in elements(tokens):
+    package = ROOT / "package.json"
+    home = (doc == ROOT / "README.md" and package.is_file()
+            and json.loads(package.read_bytes()).get("name") == "tight-surface")
+    if home:
+        table = next((t.map for t in tokens if t.type == "table_open"), None)
+        note = next((t for t in tokens if t.type == "inline" and table and t.map[0] >= table[1]), None)
+        images = []
+        if not any(h == "h1" and title == "Tight Surface" for _, h, title in heads):
+            errors.append("use the text H1 Tight Surface")
+    in_title = False
+    link = None
+    for line, tag, attrs in elements(tokens, ends=home):
+        if tag == "/div":
+            in_title = False
+            continue
+        if tag == "/a":
+            link = None
+            continue
         if tag not in TAGS:
             errors.append(f"line {line}: disallowed tag <{tag}>; use native Markdown")
         elif extra := attrs.keys() - TAGS[tag]:
             errors.append(f"line {line}: remove disallowed <{tag}> attributes {sorted(extra)}")
-        if tag == "div" and (line >= first_section or attrs.get("align") != "center"):
-            errors.append(f"line {line}: use a centered div only for the title")
+        if tag == "div":
+            in_title = line < first_section and attrs.get("align") == "center"
+            if not in_title:
+                errors.append(f"line {line}: use a centered div only for the title")
         if tag == "a" and "href" in attrs:
             href = attrs["href"].strip()
+            link = href
             if line < first_section and href.partition("#")[0] in ("", doc.name, "./" + doc.name) and "#" in href:
                 navigation += 1
                 if navigation == 6:
@@ -146,6 +185,21 @@ def check(doc):
             url = attrs.get("src", "")
             if not attrs.get("alt", "").strip():
                 errors.append(f"line {line}: add descriptive badge alt text: {url}")
+            if home:
+                images.append(url)
+                if url in HOME_IMAGES:
+                    if url != SOURCE and not (ROOT / url).is_file():
+                        errors.append(f"line {line}: missing image: {url}")
+                    if url == DEMO:
+                        if not (note and note.content.startswith("<sub>") and note.map[1] < line < first_section and not in_title):
+                            errors.append(f"line {line}: place the demo after the task table and note, before Overview")
+                    elif not in_title or not table or line > table[0]:
+                        errors.append(f"line {line}: put the mark and badges in the title")
+                    if url in BADGES:
+                        badges.append(line)
+                        if link != BADGES[url]:
+                            errors.append(f"line {line}: badge must link to {BADGES[url]}: {url}")
+                    continue
             if url.startswith("https://img.shields.io/"):
                 query = parse_qs(urlsplit(url).query)
                 if query.get("style") != ["flat-square"] or query.get("labelColor") != ["111723"]:
@@ -155,6 +209,8 @@ def check(doc):
                 continue
             if not re.search(r"/badge/[^/]+-%20-[a-fA-F0-9]{6}\?", url):
                 badges.append(line)
+    if home and tuple(images) != HOME_IMAGES:
+        errors.append("expected one mark, source/code/docs badges and one demo in order")
     if len(badges) > 3 or len(set(badges)) > 1 or any(n >= first_section for n in badges):
         errors.append(f"lines {badges}: keep at most three functional badges on one title line")
 
@@ -196,7 +252,7 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     try:
         errors, warnings = check(Path(sys.argv[1]).resolve())
-    except (OSError, UnicodeError) as exc:
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         sys.exit(f"ERROR {exc}")
     for error in errors:
         print("ERROR", error)

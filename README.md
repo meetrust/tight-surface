@@ -1,38 +1,40 @@
 <div align="center">
 
+![日隙 · Tight Surface](site/public/favicon.svg)<br>
 <sub><b>DESIGN SYSTEM</b></sub>
 
 # Tight Surface
 
-**界面设计语言 · Interface design language**
+**开源设计语言 · Open-source design language**
 
-让读者看清数据，找到下一步操作。<br>
-*See the data and what to do next.*
+用 Agent 生成界面，按契约检查与修复。<br>
+*Build UI with your agent. Check it against design rules and fix what fails.*
 
-[![源码版本 v2.8.0](https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723)](package.json)
-<br><sub>根包版本 · Root package version</sub>
+[![源码版本 v2.8.0](https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723)](package.json) [![代码 MIT](docs/readme-contract/assets/code-mit.svg)](LICENSE) [![文档 CC BY 4.0](docs/readme-contract/assets/docs-cc-by-4.0.svg)](LICENSE-DOCS.md)
+<br><sub>私有根包 v2.8.0 · v3.0.0 研发中<br>Private root package v2.8.0 · v3.0.0 in development</sub>
 
-[概览 Overview](#概览--overview) · [内容 Contents](#页面内容--contents) · [运行 Run](#本地运行--run-locally)
+[试用 Try](#本地运行--run-locally) · [检查 Check](skill/SKILL.md#选检查与反例) · [许可 License](#许可证--license)
 
 </div>
 
 | 任务 Task | 从这里开始 Start here |
 |---|---|
-| 让 Agent<br>审阅界面<br><sub>Review a UI with an agent</sub> | 指定[仓内 Skill](skill/SKILL.md)<br>和目标文件<br><sub>Select the local skill and the file to review</sub> |
-| 设计页面<br><sub>Design a page</sub> | 用[间距与布局](design-system/README.md#间距与布局)组织信息<br><sub>Group related information with spacing</sub> |
-| 编写首页<br><sub>Write a README</sub> | [阅读规范](design-system/github-readme.md)：双语与链接<br><sub>Check both languages and links</sub> |
+| 生成周报<br><sub>Build a report</sub> | [复制试用指令<br><sub>Copy the agent prompt</sub>](#本地运行--run-locally) |
+| 检查间距<br><sub>Check spacing</sub> | [复现并修复间距问题<br><sub>Find and fix the short gap</sub>](#检查与修复--check-and-fix) |
+| 查阅规范<br><sub>Read the rules</sub> | [间距与布局<br><sub>Spacing and layout</sub>](design-system/README.md#间距与布局) |
 
-<sub>v3.0.0 研发预览。当前需显式选择仓内 Skill。<br>v3.0.0 development preview. Select the local skill explicitly.</sub>
+<sub>前两项共用一份周报，第三项解释如何选间距。<br>Use one report for both steps, then look up the rules.</sub>
+
+![周报面板间距 24 → 8 → 24 px · Weekly report panel gap](docs/readme-contract/assets/surface-gap.gif)
+
+两块一级独立面板上下至少间隔 24 CSS px。从 `sp-5` 切到 `sp-2` 后，浏览器量到 8 px，少了 16 px。选回 `sp-5` 恢复到 24 px。
+
+The two top-level panels need at least 24 CSS px of vertical space. Switch from `sp-5` to `sp-2` and the browser measures 8 px, 16 px short. Selecting `sp-5` restores the gap to 24 px.
 
 ## 概览 · Overview
 
-Tight Surface 是一套开源设计语言，适用于开发工具、数据页面和 Agent 应用。你和编程助手可以沿用项目的技术栈，按同一套规则构建和审阅界面。
-
-用间距将相关的标签、数值和操作分组。琥珀色标出当前项，冰蓝色标出链接。默认主题是暗夜（Night）。在根元素上设置 `data-theme="day"` 切换到白昼（Day），布局和尺寸保持不变。
-
-Tight Surface is an open-source design language for developer tools, data pages and agent apps. You and your coding agent can build and review interfaces in your existing stack using the same rules.
-
-Use spacing to group labels, values and actions. Amber marks the current item and ice blue marks links. Night is the default theme. Set `data-theme="day"` on the root element to switch to Day without changing layout or sizing.
+Tight Surface 让你和编程助手沿用项目的技术栈，用同一套规则构建和审阅界面。琥珀色标出当前项，冰蓝色标出链接。默认使用暗夜（Night）主题。在根元素上设置 `data-theme="day"` 切换到白昼（Day），布局保持不变。<br>
+Tight Surface gives you and your coding agent shared rules for building and reviewing UI in your existing stack. Amber marks the current item and ice blue marks links. Night is the default theme. Set `data-theme="day"` on the root element to switch to Day without changing the layout.
 
 | **2** | **28** | **29** |
 |---|---|---|
@@ -51,60 +53,80 @@ Use spacing to group labels, values and actions. Amber marks the current item an
 
 ## 本地运行 · Run locally
 
-根包 `tight-surface@2.8.0` 标为 `private: true`。v3.0.0 尚未发布，`npx` 安装和升级仍在规划中。已在 Codex 中手动选用仓内 Skill 审阅页面、按钮和首页。尚未验证全局注册或自动发现。
+使用包含[站点](site/README.md)和[五类契约 CLI](tools/contracts.mjs) 的同版源码。根包 `tight-surface@2.8.0` 标为 `private: true`，v3.0.0 稳定版尚未发布。
 
-The root package `tight-surface@2.8.0` is marked `private: true`. v3.0.0 is unreleased. Installation via `npx` and upgrades are planned. In Codex, we selected the local skill explicitly to review a page, a button and a README. Global registration and automatic discovery remain unverified.
+Use the same revision of the [site](site/README.md) and the [CLI for all five contracts](tools/contracts.mjs). The root package `tight-surface@2.8.0` is marked `private: true`. The stable v3.0.0 release is pending.
 
-**试用指南 · Try the skill**
+在可写的练习副本中，确认根目录没有 `weekly.html`。让 Agent 读取[项目说明](AGENTS.md)和[仓内 Skill](skill/SKILL.md)，任选一种语言试用。
 
-确保编程助手能读取本仓库的[项目说明](AGENTS.md)和 Skill。选中[异步报告页面](tools/control-contract/reference/interaction-lab/async/index.html)，发送下面的指令。审阅自己的项目时，换成实际文件和按钮名称。
+Use a writable practice copy with no `weekly.html` at its root. Give your agent access to the [project instructions](AGENTS.md) and [repository skill](skill/SKILL.md). Send either prompt.
 
-Give your coding agent access to this repository, including the [project instructions](AGENTS.md) and skill. Select the [async report page](tools/control-contract/reference/interaction-lab/async/index.html) and send this prompt. For your own project, substitute your file and button labels.
+> 读 `AGENTS.md` 和 `skill/SKILL.md`，选用 `tight-surface-ui`。用 `site/src/pages/start.astro` 的周报反例新建 `weekly.html`，引用设计变量。将“本周进展”和“下周安排”作为独立面板竖排在 `main` 中。先用 `sp-2`，按该页的严格 Surface 命令检查两种主题。只改父容器的 `gap`，复验并报告规则、实距和退出码。
 
-> 先读 `AGENTS.md`，使用 `skill/SKILL.md` 中的 `tight-surface-ui`。审阅所选页面的“生成报告”和“取消”按钮。检查主操作、按钮间距和键盘焦点。给出文件、行号和修正建议，注明哪些行为尚未实测。
+> Read `AGENTS.md` and `skill/SKILL.md`. Use `tight-surface-ui` to create `weekly.html` from the sample in `site/src/pages/start.astro` with the project tokens. Stack two independent panels in `main`, labelled 本周进展 and 下周安排. Start with `sp-2` and run the strict Surface check from that page in both themes. Fix only the parent’s `gap`. Recheck and report the rule, distances and both exit codes.
 
-> Read `AGENTS.md` and use `tight-surface-ui` from `skill/SKILL.md`. Review the `生成报告` (Generate report) and `取消` (Cancel) buttons on the selected page. Check the primary action, spacing and keyboard focus. Cite files and lines, suggest fixes and flag any untested behaviour.
+### 检查与修复 · Check and fix
 
-[示例样式](tools/control-contract/reference/interaction-lab/async/report.css)用父容器的 `gap: var(--sp-2)` 给按钮留出 8 px。若按钮的外边距让间距过大，移除多余的外边距，再量实际间距，用 Tab 检查焦点环。
+按[站点说明](site/README.md)启动本地站点。「试试空间标尺」显示浏览器实距。手动复现时，从「快速上手」的「生成首个页面」（`/start/#generate`）复制[周报反例](site/src/pages/start.astro)，保存为根目录的 `weekly.html`。
 
-For example, the [sample styles](tools/control-contract/reference/interaction-lab/async/report.css) set `gap: var(--sp-2)` on the parent to space buttons 8 px apart. If button margins add extra space, remove the redundant margins, measure the gap again and press Tab to check the focus ring.
+Follow the [local site guide](site/README.md) to try the browser ruler. To run the check yourself, open Get Started → Generate your first page (`/start/#generate`) and save the [weekly report example](site/src/pages/start.astro) as `weekly.html` at the repository root.
 
-**运行检查 · Run checks**
+在仓库根目录使用 Node.js 24.4.1、[锁定的 Python 依赖](tools/surface/requirements.txt)和匹配的 Chromium。先确认 `check-before` 和 `check-after` 目录都不存在。
 
-在仓库根目录，用已配好[锁定依赖](tools/surface/requirements.txt)的 Python 环境检查首页和 Skill。第一条命令检查 README 格式和仓内链接，第二条核对入口、规则和版本。按报错修正后，重跑对应命令。要保留末尾换行，请打开 README.md 的 Raw 视图，从代码首行的行首选到结束围栏的行首。
-
-From the repository root, use a Python environment with the [pinned dependencies](tools/surface/requirements.txt). The first command checks README formatting and local links. The second checks skill entry points, rules and versions. Fix reported errors and rerun the affected command. To keep the final newline, open README.md in Raw view and select from the start of the first code line to the start of the closing fence.
+Run from the root with Node.js 24.4.1, the [pinned Python dependencies](tools/surface/requirements.txt) and matching Chromium. Make sure `check-before` and `check-after` do not yet exist.
 
 ```sh
-python3 -IB \
-  tools/readme_check.py \
-  README.md
-python3 -IB \
-  tools/skill_check.py
+node tools/contracts.mjs run Surface \
+  weekly check-before weekly.html \
+  --strict-surface --surface-root main \
+  --surface-required section --theme night,day
 ```
 
-在现有页面中，先加载设计变量，再加载[组件样式](design-system/components/bundle.css)。按[契约索引](skill/contracts.json)选择检查，用[验收清单](design-system/qa.md)核对实际页面。
+首条命令预期退出 1。在 `check-before/stdout` 中查找 `surface-gap`。组内控件可用 8 px。这里是两个一级独立面板，只把 `main` 的 `gap: var(--sp-2)` 改成 `gap: var(--sp-5)`，然后复验。<br>
+Expect exit 1. Find `surface-gap` in `check-before/stdout`. An 8 px gap works for grouped controls. These panels are independent, so change only the gap on `main` from `var(--sp-2)` to `var(--sp-5)` and recheck.
 
-On an existing page, load the CSS variables before the [component styles](design-system/components/bundle.css). Choose checks from the [contract index](skill/contracts.json) and apply the [QA checklist](design-system/qa.md) to the live page.
+```sh
+node tools/contracts.mjs run Surface \
+  weekly check-after weekly.html \
+  --strict-surface --surface-root main \
+  --surface-required section --theme night,day
+node tools/contracts.mjs verify \
+  check-before/run.json \
+  check-after/run.json
+```
 
-预览片段只展示外观。按[运行说明](tools/control-contract/reference/interaction-lab/README.md#异步操作与四种-loader)构建交互示例。控件检查只覆盖部分行为，示例结果仅适用于实测环境和输入方式。
+| 操作<br><sub>Step</sub> | 预期<br><sub>Exit code</sub> | 记录<br><sub>Record</sub> | 实测<br><sub>Observed</sub> |
+|---|---|---|---|
+| 检查<br><sub>Check</sub> | 1 | `check-before` | 8 px · FAIL |
+| 复验<br><sub>Recheck</sub> | 0 | `check-after` | 24 px · PASS |
+| 核对<br><sub>Verify</sub> | 0 | 两份清单<br><sub>Both runs</sub> | 相符<br><sub>Match</sub> |
 
-Previews show appearance only. Follow the [lab instructions](tools/control-contract/reference/interaction-lab/README.md#异步操作与四种-loader) to build the interactive example. Control checks cover a subset of behaviours. Example results apply only to the environments and inputs tested.
+每次检查的输出目录都包含 `run.json`。`verify` 只核对记录，首份清单仍为 FAIL。精确复制时，打开 README.md 的 Raw 视图，从代码首行行首选到结束围栏行首，保留末尾换行。<br>
+Each check writes `run.json` in its output directory. `verify` checks the records. The first result remains FAIL. For an exact copy, open README.md in Raw view and select from the start of the first code line to the start of the closing fence to include the final newline.
+
+在 Codex 中已显式选用仓内 Skill 审阅页面、按钮和首页。无提示自动发现与原生注册调用未验证。用 `node tools/contracts.mjs list` 查[契约入口](skill/contracts.json)，按[指南](skill/SKILL.md#选检查与反例)运行所选检查。Control 仅部分覆盖。支持范围见[实测组合](docs/control-contract/cross-platform.md#已测环境与支持范围)，暂不承诺支持 WebKit 26.0 rev2248。
+
+Explicit selection in Codex has been tested for page, button and README reviews. Unprompted discovery and native registration remain unverified. Use `node tools/contracts.mjs list` to find [contract entry points](skill/contracts.json), then follow the [guide](skill/SKILL.md#选检查与反例) to run a check. Control coverage is partial. Support for WebKit 26.0 rev2248 is unconfirmed. See the [tested combinations](docs/control-contract/cross-platform.md#已测环境与支持范围).
+
+[本地打包](docs/maintaining.md#检查并生成本地试验包)生成 `@meetrust/tight-surface@3.0.0-rc.1`，首验宿主为 Codex。包内提供原生摘要页指南、StatTile 结构示例和 Surface 页面检查。其他四类检查在仓内运行。公开安装与升级待验证。
+
+[Build the RC locally](docs/maintaining.md#检查并生成本地试验包) for Codex. The `@meetrust/tight-surface@3.0.0-rc.1` package includes a native summary page guide, StatTile markup and Surface page checks. Run the other four checks in the repository. Public installation and upgrades remain unverified.
 
 ## 项目结构 · Structure
 
 ```md
 - design-system/ 规范 · Specs
 - skill/ 指南 · Guide
+- site/ 官网 · Site
 - tools/ 检查 · Checks
 - docs/ 契约 · Contracts
 ```
 
 ## 数据说明 · Data notes
 
-2026-12-29 按[主题定义](design-system/tokens.json)和[组件目录](design-system/components/)核对，共 2 个主题、28 份组件说明和 29 个预览片段。按子目录分别计数 `README.md` 和 `preview.html`。`Cover` 只有预览。
+2026-12-30 按[主题定义](design-system/tokens.json)和[组件目录](design-system/components/)核对，共 2 个主题、28 份组件说明和 29 个预览片段。按子目录分别计数 `README.md` 和 `preview.html`。`Cover` 只有预览。
 
-Checked on 2026-12-29 against the theme definitions and component directory. There are 2 themes, 28 component guides and 29 previews. Each subdirectory contributes its `README.md` and `preview.html` separately. `Cover` has only a preview.
+Checked on 2026-12-30 against the [theme definitions](design-system/tokens.json) and [component directory](design-system/components/). There are 2 themes, 28 component guides and 29 previews. Each subdirectory contributes its `README.md` and `preview.html` separately. `Cover` has only a preview.
 
 ## 同系列 · Companion projects
 

@@ -1,4 +1,5 @@
 {
+  "cli": "tools/contracts.mjs",
   "target": "3.0.0",
   "versions": {
     "package.json": {

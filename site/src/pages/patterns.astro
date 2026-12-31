@@ -1,0 +1,54 @@
+---
+import Doc from '../components/Doc.astro';
+import source from '../../../design-system/agent-ui-patterns.md?raw';
+
+const names = ['任务生命周期','工具活动','执行时间线','人工授权','制品预览','证据检查','多角色状态','上下文与用量','错误恢复','审查与接收'];
+const contracts = ['Interaction','Control','Content','Control','Content','Content','Interaction','Content','Interaction','Control'];
+const examples = [
+  ['file-title','看任务状态','启动一次检查，先拒绝，再启动。观察尝试号和状态怎样改变。'],
+  ['tool','展开工具活动','先展开零次调用，再启动、允许并执行。比较授权前后的调用数。'],
+  ['history','查看时间线','初始列表为空。先试改动版，再换回原版重试，按序查看事件。'],
+  ['scope','核对授权范围','启动后可拒绝。允许本次后先撤回，确认工具还没有执行。'],
+  ['open-preview','预览报告','展开正文，收起后查看焦点。预览可选，随时可直接启动检查。'],
+  ['expected','对照摘要','先检查原版，再换成改动版重新授权执行。字节相同也要比较 SHA-256。'],
+  ['open-replay','查看角色状态','先核对原版。展开 R1 合成回放，前进两段，对照整理员和复核员的状态。'],
+  ['open-replay','查看用量','先核对原版。逐段查看 R1 合成回放，对照上下文、累计用量和未提供的上限。'],
+  ['switch','尝试恢复','换为改动版，启动、允许并执行。失败后换回原版，重新授权再试。'],
+  ['owner','查看接收条件','先核对原版，逐段看完 R1 合成回放。质量与独立审查都通过后才能作示例决定。'],
+];
+const patterns = source.split(/<a name="ae05-\d+"><\/a>/).slice(1).map((part,i) => {
+  const [,number,title] = part.match(/## (\d+) · (.+)/)!;
+  const fields = [...part.matchAll(/\*\*([^*]+)\*\* · (.+)/g)].map(([,label,line]) => [
+    label, line.split('[源码]')[0].replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replaceAll('`','').replaceAll('"',''),
+  ]);
+  const ir = [...new Set(part.match(/IR-\d+/g))];
+  return {id: 'ae05-'+number, title, name: names[i], contract: contracts[i], example: examples[i], fields, ir};
+});
+const chapters = [['task','操作说明'], ...patterns.map(({id,name}) => [id,name])];
+---
+<Doc description="用同一份本地报告，练习授权、查看工具调用、从失败恢复和审查结果。每个入口都会打开一次新任务。" {chapters}>
+  <section>
+    <h2 id="task" tabindex="-1">检查并接收报告</h2>
+    <p>预览可选。保留 v1，依次选择“启动检查”“允许本次”“执行检查”。浏览器只读本地样本，计算字节数和 SHA-256。换成改动版后再核一次，比较同长文件。</p>
+    <p>原版匹配后展开“审查活动”，每次按“下一片段”推进一段。R1 的三个片段是合成记录。角色、摘录、用量、质量核对和独立审查都来自样本，没有后台 Agent 或实际工程裁决。</p>
+    <div class="actions">
+      <a class="act primary" href="/examples/patterns/">检查本地报告</a>
+      <a href="/examples/patterns/?adapter=react">使用 React 入口</a>
+    </div>
+    <p>需要本机回环和支持 Web Crypto 的浏览器。授权仅限当前版本和尝试。换版清空本次证据及决定，时间线保留旧事件，离页清空记录。</p>
+    <p>十项任务模式（AE-05）与交互规则（IR）分别核对。各节取自 <code>design-system/agent-ui-patterns.md</code>。共用 <a href="/contracts/#Surface">Surface</a> 检查间距与焦点，按节核对输入、归属和内容。</p>
+  </section>
+  {patterns.map(({id,title,name,fields,contract,ir,example}) => <section data-pattern={id}>
+    <h2 tabindex="-1" id={id}>{name} <small lang="en">{title}</small></h2>
+    <p>{example[2]}</p>
+    <div class="actions">
+      <a class="act" href={'/examples/patterns/#'+example[0]}>{example[1]}</a>
+      {ir.map(key => <a href={'/interaction/#'+key}>{key}</a>)}
+      <a href={'/contracts/#'+contract}>{contract} 契约</a>
+    </div>
+    <details class="fold">
+      <summary>{name}的适用边界、正反例与复用</summary>
+      {fields.map(([label,body]) => <p><strong>{label}</strong> · {body}</p>)}
+    </details>
+  </section>)}
+</Doc>

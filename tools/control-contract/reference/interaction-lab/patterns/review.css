@@ -94,8 +94,9 @@ li { margin-block-start: var(--sp-2); text-wrap: balance; }
   [data-ts-surface="panel"] { padding: var(--sp-4); }
 }
 @media (pointer: coarse) {
-  .act, .tool, summary, a { min-height: 44px; }
-  summary { line-height: 44px; }
+  /* 给 44px 命中区留出上下余量，避免边缘落在取整后的盒外。 */
+  .act, .tool, summary, a { min-height: var(--h-btn); }
+  summary { line-height: var(--h-btn); }
 }
 @media (forced-colors: active) {
   .act[aria-pressed="true"], .tool[aria-expanded="true"] { border-color: Highlight; border-style: double; }

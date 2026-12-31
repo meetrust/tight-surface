@@ -1,18 +1,77 @@
 <!-- @dsCard group="Layout" height=500 -->
-<div style="padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<style>
+  #toc-drawer { inset: 0 auto 0 0; margin: 0; padding: 0; border: 0; height: 100%; max-height: 100%; color: var(--ink); background: var(--void); box-shadow: var(--shadow-drawer); }
+  #toc-drawer::backdrop { background: color-mix(in srgb, var(--void) 80%, transparent); }
+  html:has(#toc-drawer[open]) { overflow: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    #toc-drawer[open] { animation: toc-in var(--dur-drawer) var(--ease); }
+    @keyframes toc-in { from { transform: translateX(-100%); } }
+  }
+</style>
+<div data-toc-demo style="padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
   <!-- @license lucide-static v1.71.0 - ISC -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
   </svg>
+  <button class="menu-btn" type="button" aria-controls="toc-drawer" aria-expanded="false" hidden><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>目录</button>
+  <dialog id="toc-drawer" aria-label="章节目录"></dialog>
   <aside class="toc" aria-label="目录">
+    <button class="act" type="button" hidden>关闭目录</button>
     <div><div class="brand-mark" style="font-family:var(--font-display);font-weight:700;letter-spacing:.16em;font-size:11px;color:var(--amber)">LLM · ZERO TO ONE</div><div style="font-weight:900">大模型可视化学习指南</div></div>
     <nav aria-label="页面目录"><ol>
-      <li><a href="#" onclick="return false"><span class="n">01</span>技能雷达与图谱</a></li>
-      <li><a class="active" href="#" onclick="return false"><span class="n">02</span>核心模块拆解</a>
-        <ol class="sub"><li><a class="active" href="#" onclick="return false" style="--c: var(--l1)">micrograd</a></li><li><a href="#" onclick="return false" style="--c: var(--l2)">nn-zero-to-hero</a></li></ol></li>
-      <li><a href="#" onclick="return false"><span class="n">07</span>来源</a></li>
+      <li><a href="#skills"><span class="n">01</span>技能雷达与图谱</a></li>
+      <li><a href="#modules"><span class="n">02</span>核心模块拆解</a>
+        <ol class="sub"><li><a href="#micrograd" style="--c: var(--l1)">micrograd</a></li><li><a href="#hero" style="--c: var(--l2)">nn-zero-to-hero</a></li></ol></li>
+      <li><a href="#sources"><span class="n">03</span>来源</a></li>
     </ol></nav>
-    <p class="toc-meta">&#30446;&#24405;&#24067;&#23616;&#31034;&#20363;&#12290;&#8220;&#30446;&#24405;&#8221;&#25353;&#38062;&#19981;&#25511;&#21046;&#25277;&#23625;&#12290;<br>2026-11-02 核对，耗时与难度为估计</p>
+    <p class="toc-meta">目录示例 · 2026-11-02 核对<br>耗时与难度为估计</p>
   </aside>
-  <button class="menu-btn" type="button" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>目录</button>
+  <div>
+    <h2 tabindex="-1" id="skills">01 技能雷达与图谱</h2>
+    <p>从标量求导到神经网络。</p>
+    <h2 tabindex="-1" id="modules">02 核心模块拆解</h2>
+    <p tabindex="-1" id="micrograd">micrograd · 跟踪反向传播</p>
+    <p tabindex="-1" id="hero">nn-zero-to-hero · 训练模型</p>
+    <h2 tabindex="-1" id="sources">03 来源</h2>
+    <p>示例选自上述两个教学项目。</p>
+  </div>
 </div>
+<script>
+(() => {
+  const root = document.querySelector("[data-toc-demo]");
+  const menu = root.querySelector(".menu-btn"), drawer = root.querySelector("dialog");
+  const toc = root.querySelector(".toc"), close = toc.querySelector("button");
+  const narrow = matchMedia("(max-width: 1024px)");
+  function layout() {
+    const active = document.activeElement;
+    drawer.close();
+    menu.hidden = close.hidden = !narrow.matches;
+    if (narrow.matches) drawer.append(toc);
+    else drawer.after(toc);
+    if (toc.contains(active) || active === menu) (narrow.matches ? menu : toc.querySelector("a.active")).focus();
+  }
+  function current() {
+    const links = [...toc.querySelectorAll("a")];
+    const here = links.find(a => a.hash === location.hash) || links[0];
+    for (const a of links) {
+      a.classList.toggle("active", a === here || a.nextElementSibling?.contains(here) === true);
+      if (a === here) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    }
+  }
+  menu.onclick = () => {
+    menu.focus({ preventScroll: true });
+    drawer.showModal();
+    menu.setAttribute("aria-expanded", "true");
+  };
+  drawer.onclose = () => menu.setAttribute("aria-expanded", String(drawer.open));
+  drawer.onclick = e => {
+    if (e.target === close || e.target === drawer || e.target.closest("a")) drawer.close();
+  };
+  addEventListener("hashchange", current);
+  addEventListener("pagehide", () => drawer.close());
+  narrow.addEventListener("change", layout);
+  current();
+  layout();
+})();
+</script>

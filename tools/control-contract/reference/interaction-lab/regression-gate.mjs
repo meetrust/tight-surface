@@ -55,6 +55,22 @@ const snapshot = value => typeof value === 'string' && /^- [a-z]/.test(value);
 const populated = value => value && typeof value === 'object' && Object.keys(value).length > 0;
 const field = (raw, path) => path.split('.').reduce((value, part) => value?.[part], raw);
 
+// Replay sampleReading from the first frame. A clean tail can conceal an earlier regression.
+function stableSources(frames, step, height) {
+  if (!Array.isArray(frames) || !step || frames.length < 12) return false;
+  let previous;
+  for (const frame of frames) {
+    if (!Number.isFinite(frame.time) || frame.time < previous?.time) return false;
+    const reached = frame.hash === '#sources' && same(frame.current, ['#sources']) &&
+      frame.hit && frame.top >= frame.bar + 5 && frame.bottom <= height && Math.abs(frame.max - frame.y) <= 1;
+    const count = reached ? (previous?.y === frame.y && previous.max === frame.max ? previous.stable + 1 : 1) : 0;
+    if (frame.stable !== count || (previous?.stable >= 6 && count <= 1)) return false;
+    previous = frame;
+  }
+  return previous.stable === 12 && previous.y === step.y && previous.max === step.max &&
+    previous.hash === step.hash && same(previous.current, step.current);
+}
+
 function checkpointErrors(raw, plan) {
   const issues = [];
   if (raw.completion !== plan.completion) issues.push('completion');
@@ -75,11 +91,7 @@ function checkpointErrors(raw, plan) {
       if (!same(traversal.slice(-2), ['', '#sources'])) issues.push('Back/Forward');
     } else if (path.startsWith('sectionSamples.')) {
       const step = raw.steps?.[path.split('.')[1]];
-      if (!Array.isArray(value) || value.length < 12 || !value.slice(-12).every((frame, i) =>
-        frame.stable === i + 1 && frame.y === step?.y && frame.max === step.max &&
-        Math.abs(frame.max - frame.y) <= 1 && frame.hash === '#sources' && frame.hash === step.hash &&
-        same(frame.current, ['#sources']) && same(frame.current, step.current) &&
-        frame.hit && frame.top >= frame.bar + 5 && frame.bottom <= raw.viewport.height)) issues.push('unstable ' + path);
+      if (!stableSources(value, step, raw.viewport.height)) issues.push('unstable ' + path);
     }
   }
   const ax = raw.axChecks;

@@ -18,6 +18,12 @@
   // 滚动边缘渐隐：按滚动位置在外层写 data-more="start end"；左侧渐隐从固定首列的右边缘开始
   for (const wrap of document.querySelectorAll("[data-scroll-fade-demo] .scroll-fade")) {
     const box = wrap.firstElementChild;
+    box.onkeydown = e => {
+      if (e.target !== box || e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
+          box.scrollWidth <= box.clientWidth || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      e.preventDefault();
+      box.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * box.clientWidth / 4, behavior: "instant" });
+    };
     const update = () => {
       const max = box.scrollWidth - box.clientWidth, more = [];
       if (box.scrollLeft > 1) more.push("start");

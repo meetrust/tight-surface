@@ -1,0 +1,85 @@
+---
+import Doc from '../components/Doc.astro';
+import Code from '../components/Code.astro';
+import TokenSamples from '../components/TokenSamples.astro';
+import tokens from '../../../design-system/tokens.json';
+
+const chapters = [['spacing','空间与间距'],['tokens','设计变量'],['type','字阶与色彩'],['sds','空间规范'],['density','密度与焦点']];
+const groups = [
+  ['间距', tokens.spacing], ['主题色', tokens.color], ['字号', tokens.fontSize],
+  ['尺寸', tokens.size], ['版式', tokens.layout], ['圆角', tokens.radius],
+  ['阴影', tokens.shadow], ['动效', tokens.transition],
+] as const;
+const sds = [
+  ['Spacing Scale','用九级基础尺度建立节奏，保留组件内的精细例外。'],
+  ['Semantic Spacing','先选角色，再从现有变量取值。'],
+  ['Grid & Modulor','按内容决定栏宽，在容器不足时重排。'],
+  ['Adaptive Density','用密度控制阅读节奏，保留命中区。'],
+  ['Spatial Hierarchy','把标签、说明、操作和错误放在同一组。'],
+  ['Optical Alignment','对齐字形基线、图标墨迹、圆角、数字与单位。'],
+  ['Layout Primitives','组件管内边距，父级 Grid 或 Flex 管排列与间距。'],
+  ['Accessible & Adaptive Layout','缩放或换行后维持阅读顺序、滚动锚点和键盘可达性。'],
+];
+---
+<Doc description="按内容关系选间距。切换日间主题只改变颜色，布局和控件尺寸保持不变。" {chapters}>
+  <section>
+    <h2 id="spacing" tabindex="-1">空间与间距</h2>
+    <TokenSamples />
+    <p>一级独立表面上下至少相隔 24 px。同组重复表面与嵌套表面，两轴至少留 8 px。组件自己管内边距，排列交给父容器。</p>
+    <Code title="页面一级表面 · CSS" code={`.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+}`} />
+    <p>先引入 <code>design-system/tokens.css</code>，再把这段样式应用到共同父容器。子项无需另加外边距。<a href="/#compare">动手调间距</a>。</p>
+    <p>声明 <code>data-ts-gap</code> 只约束直接布局子项。给定目标 T 和下限 F，判据为 <code>[max(T - 1, F - 0.1), T + 1]</code> CSS px。还要量包装层内的真实表面。仅同轴接缝与合规边框允许 <code>data-surface-attached</code> 附着例外。</p>
+  </section>
+  <section>
+    <h2 id="tokens" tabindex="-1">设计变量</h2>
+    <p>从 <code>design-system/tokens.json</code> 版本 {tokens.version} 读取。展开分组，按名称查变量。色样取自页面正在使用的 CSS，两个值依次是 Night 与 Day。</p>
+    <div class="catalog">
+      {groups.map(([label,group], i) => <details open={i === 0}>
+        <summary>{label} · {group.tokens.length}</summary>
+        <dl class="facts">{group.tokens.map(({name,value,usage}) => <div>
+          <dt><code>--{name}</code>
+            {i === 0 && <span class="ruler" style={{width: 'var(--'+name+')'}} aria-hidden="true" />}
+            {i === 1 && <span class="swatch" style={{background:'var(--'+name+')'}} aria-hidden="true" />}
+          </dt>
+          <dd><code>{typeof value === 'object' ? value.night + ' / ' + value.day : value}</code><br/>{usage}</dd>
+        </div>)}</dl>
+      </details>)}
+    </div>
+  </section>
+  <section>
+    <h2 id="type" tabindex="-1">字阶与色彩</h2>
+    <p>正文从 16 px 起，标签 14 px，最小可读字 12 px。标题使用两级流式字号。中文与英文、数字之间留空，数字使用等宽字形，单位紧随读数。</p>
+    <dl class="facts">{Object.entries(tokens.type.families).map(([role, family]) =>
+      <div><dt><code>--font-{role}</code></dt><dd style={{fontFamily: 'var(--font-'+role+')'}}>界面样本 · Surface 24 px<br/>{family.replaceAll('"','')}</dd></div>)}</dl>
+    <p>本站优先使用可用的本地字体。Night 默认使用深色层级，Day 设置 <code>data-theme="day"</code>。当前项用琥珀色，链接用冰蓝色。<code>l0</code> 至 <code>l7</code> 只编码数据。状态还需文字或语义标记。</p>
+  </section>
+  <section>
+    <h2 id="sds" tabindex="-1">空间规范</h2>
+    <dl class="facts">{sds.map(([name, text], i) => <div><dt>SDS-0{i+1} · {name}</dt><dd>{text}</dd></div>)}</dl>
+    <h3>候选映射 · CANDIDATE</h3>
+    <p>以 4 px 为基础，8 px 为主节奏。既有组件内部小于 12 px 的微调仅限 2、3、6、10 px。下列名称尚未冻结为变量，特定卡片和图表主体仍留 24 px。</p>
+    <Code title="语义建议 · CSS px" code={`icon.label.gap           6
+label.description.gap    4
+related.gap              8
+control.inline.padding  12
+card.padding            16
+section.group.gap       24
+chapter.gap             64`} />
+  </section>
+  <section>
+    <h2 id="density" tabindex="-1">密度与焦点</h2>
+    <div class="actions">
+      <a class="act sm" href="/components/#button">紧凑 · 26 px</a>
+      <a class="act" href="/components/#button">常规 · 36 px</a>
+      <span>按 Tab 比较焦点环和命中范围。</span>
+    </div>
+    <p>Compact 用于表格和工作台，Comfortable 用于一般应用，Spacious 用于阅读和引导。窄屏让同一设置的说明、状态和操作一起换行，文字左右保留至少 16 px。</p>
+    <p>焦点环 2 px，外偏 3 px。可聚焦表面和列表行净距严格大于 5 px。<code>data-ts-role="control-list"</code> 保留 6 px 行距，逐项按 Tab 检查裁切、遮挡和可操作范围。</p>
+    <p>正文实际底色对比至少 4.5∶1，24 px 及以上文字至少 3∶1。用 320 px 视口和放大文字复核重排。对宽代码保留可聚焦的横向滚动区。</p>
+    <p>触屏有直接入口，键盘可退出。系统减弱动效时直接显示结果。<a href="/interaction/#motion">查看动效与生命周期</a>。</p>
+  </section>
+</Doc>

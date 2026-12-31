@@ -43,6 +43,8 @@ const reference = [
   ['transparent-extension', [hit('PASS'), size('PASS', { level: 'enhanced', visual: '#visual' }), pointer('PASS', extended('mouse'))]],
   ['aa-exact', [size('PASS')]],
   ['aa-under', [size('NOT_TESTED')]],
+  ['pill', [size('PASS', { level: 'enhanced' })]],
+  ['clipped-corners', [size('FAIL', { level: 'enhanced' })]],
   ['nonrectangular', [hit('PASS', { shape: 'ellipse' }), size('UNSUPPORTED')]],
   ['spacing-edge', [size('PASS', { spacingScope: '#pair' })]],
   ['spacing-conflict', [size('FAIL', { spacingScope: '#pair' })]],

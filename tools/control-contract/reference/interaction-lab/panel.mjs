@@ -1,5 +1,3 @@
-import './panel.css';
-
 export function bindPanel(embedded) {
   const wrapper = document.getElementById('reading-scroll');
   const scroller = embedded ? wrapper : document.scrollingElement;

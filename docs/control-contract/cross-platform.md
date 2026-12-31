@@ -1,5 +1,33 @@
 # 输入能力与跨端支持范围
 
+## 已测环境与支持范围
+
+[仓内检查与本地试验打包](../maintaining.md#检查并生成本地试验包)和站点实测使用 macOS 27.3.1 arm64、Node.js 24.4.1、npm 11.21.3、Python 3.13.3。支持范围仅限下列系统、驱动、引擎、适配器与功能的实测组合。版本记录不代表最低版本或后续版本承诺。
+
+| 入口 | 已验证的操作 | 限制 |
+| --- | --- | --- |
+| 仓内 CLI | 协议 1 可发现五类契约并按各自参数执行。根检查包括 README 静态断链检测，Skill 另查引用和版本 | 各类正式计划独立。Control 参考计划 234 项通过，能力仍为 PARTIAL |
+| Skill 本地试验 | 本地打包目标为 `@meetrust/tight-surface@3.0.0-rc.1`。早期 `tight-surface-ui-local` 在 Codex 中做过显式读取、生成、检查、修复及同规则升级 | 只含原生摘要页指南与 Surface 子集。无提示发现未观测，原生注册、公开安装和升级未测 |
+| 官网 | Astro 7.5.5、React 19.3.1，八组文档和八页示例。Night / Day，宽窄布局、键盘与焦点、指针、模拟点触、Reduced Motion | 本机回环。双倍模拟缩放和强制色按 Chromium 记录限定 |
+| 交互示例 | 同版 Vite 8.4.0 构建。三引擎分测 Native DOM 与 React 的异步六态、取消、重试、过期响应及减弱动效 | 25 项 IR 仅限实测场景。十项 Agent UI 模式共用本地交互示例。浏览器按用户操作实际计算样本摘要。R1 的三个片段为合成回放。 |
+
+### 按驱动和引擎查证
+
+| Playwright 驱动 | 引擎与修订 | 直接覆盖 | Native DOM 历史项 | React 历史项 |
+| --- | --- | --- | ---: | ---: |
+| Python 1.65.1 | Chromium 158.0.8127.18 rev1254 | 根检查使用无头 Shell，含 Surface、组件、页面和 CLI | — | — |
+| Node 1.65.1 | Chromium 159.0.8154.6 rev1255 | 站点布局 302 组，含首页 32 组。有界面首页及文档实测后台切换 | 62 | 62 |
+| Node 1.65.1 | Firefox 159.0 rev1572 | 同样 302 组。附加沙箱下建页崩溃，常规回环路径有结果 | 62 | 62 |
+| Node 1.65.1 | WebKit 27.2 rev2388 | 同样 302 组。Playwright WebKit 不代表真实 Safari | 64 | 64 |
+
+历史 376 项只沿用原挂载和显式主题参数，含 panel 在 `scroll.html`、drawer 在 `panel.html`。默认主题时序、新首页和其他入口不在该矩阵内。另有 48 次分类往返，覆盖键盘、指针和模拟点触，原链接恢复焦点，纵向偏差为 0 CSS px。首页 320 / 390 单列，1280 / 1440 四列。
+
+- **可访问性**。Chromium axe 初始 64 组、打开 5 组、筛选 6 组未报违规。初始有 20 组属性引用、12 组对比度未判，可能重合。首页有补查，其余未判保留。axe、AX 和自动化键盘输入不能证明真人读屏、语音控制或实体设备体验。
+- **性能与释放**。首页 1440 / 390 双主题单次首载 90–103 ms，量尺点击到下一帧约 9–16.2 ms。Chromium 首页观测窗位移和最大约 0.0003175，Firefox、WebKit 位移未知。数据仅限本地样本。四种 Loader 查过暂停、离屏、恢复与终态，24 个 Worker 有关闭记录。真实切后台只取有界面 Chromium，Firefox、WebKit 未取得有效事件。
+- **保留例外**。WebKit 26.0 rev2248 的 360 px 进程故障仍为独立 P1，暂不承诺该版本。27.2 的样本不代表旧版或真实 Safari。三页并发扫描曾出现资源连接重置，请核实际响应。Chromium 连续下载第 11 项在纯链接页也曾超时，需核对下载事件与字节。Control 的 CTL-HIT-02 已支持等半径圆角矩形，异步、动效、模式组三组原有 72、72、60 项在原 Chromium 条件下补测。百分比半径、椭圆和异形角仍未覆盖。
+
+## Control 输入与设备
+
 | 场景 | 本阶段证据 | 仍需验证 |
 | --- | --- | --- |
 | 桌面 Web | 在 macOS arm64 上运行锁定 Chromium 与 Playwright WebKit。记录 CSS viewport、DPR、实际匹配的指针和 hover、可信 mouse 与 keyboard。 | 实体鼠标、触控板配置、浏览器设置与实体 Safari 补测。 |
@@ -17,7 +45,7 @@
 
 ## Tauri 后续 PoC
 
-桌面方向使用 Tauri 系统 WebView。PoC 由后续总控审批决定。建议沿用 Control 的同一 Reference 与声明，分别在 macOS WKWebView、Windows WebView2 和 Linux WebKitGTK 运行，记录发布包、操作系统与 WebView 具体版本、窗口 CSS px 与设备像素、DPI 和缩放、键盘导航偏好、Forced Colors、辅助技术和实际输入模态。验证窗口缩放、控制器和原生 Select 弹层、焦点绘制、AX 暴露，把 OS 菜单与 Web DOM 的证据分别存放。实体辅助技术、触控笔和系统菜单需单独录制和复核。 [Tauri WebView Versions](https://v2.tauri.app/reference/webview-versions/) · [Tauri Architecture](https://v2.tauri.app/concept/architecture/)
+新建跨平台桌面产品默认采用 TypeScript、Electron 和 React。下述 Tauri 系统 WebView 仅为备选验证方案，须由项目所有者另行指定和批准。建议沿用 Control 的同一 Reference 与声明，分别在 macOS WKWebView、Windows WebView2 和 Linux WebKitGTK 运行，记录发布包、操作系统与 WebView 具体版本、窗口 CSS px 与设备像素、DPI 和缩放、键盘导航偏好、Forced Colors、辅助技术和实际输入模态。验证窗口缩放、控制器和原生 Select 弹层、焦点绘制、AX 暴露，把 OS 菜单与 Web DOM 的证据分别存放。实体辅助技术、触控笔和系统菜单需单独录制和复核。 [Tauri WebView Versions](https://v2.tauri.app/reference/webview-versions/) · [Tauri Architecture](https://v2.tauri.app/concept/architecture/)
 
 PoC 将同一窗口移至不同比例的物理屏幕，比较几何、命中栈与事件坐标，并用真实设备核对键盘全访问设置、屏幕阅读器和系统高对比度。兼容性矩阵为每条结果保留宿主、WebView 版本、资产身份、输入方式与未验证范围。
 

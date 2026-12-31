@@ -1,0 +1,79 @@
+---
+import Doc from '../components/Doc.astro';
+import Code from '../components/Code.astro';
+import { contracts, versions } from '../../../skill/contracts.json';
+const chapters = [
+  ['protocol','判读结果'],['Surface','Surface · 表面'],['Content','Content · 内容'],
+  ['Control','Control · 控件'],['Interaction','Interaction · 动效'],['README','README · 首页'],['report','质量报告'],
+];
+const surface = versions['tools/surface/manifest.json'];
+---
+<Doc description="先确认检查对象、规则与范围，再从原生诊断回到失败位置。下面是本地执行方法和实测摘录。本站不在浏览器中运行检测器。" {chapters}>
+  <section>
+    <h2 tabindex="-1" id="protocol">判读协议 1</h2>
+    <p>从完整仓库根执行，先按各工具的锁准备依赖和浏览器。每个示例使用一个新的结果目录，重复操作要换名。运行清单见各自的 <code>run.json</code>。</p>
+    <Code title="列出入口与来源" code="node tools/contracts.mjs list" />
+    <p>核对 <code>repository</code> 的提交、树和工作区状态，用 <code>spec.sources</code> 与 <code>inputs</code> 识别版本和输入。按 <code>result</code> 找原始输出，结合 <code>native</code> 的实参、耗时和退出码定位问题。</p>
+    <p>只有 <code>execution=COMPLETED</code> 且 <code>qualityGate=PASS</code> 才通过。统一入口通过退出 0，拒绝退出 1，执行错误或缺证退出 2。纯诊断保留原非零码，原为 0 的非门禁调用退出 3。</p>
+    <p><code>verify</code> 复算文件字节、摘要与原生判定映射。证据相符、质量通过、独立验收、所有者采纳四项分别记录。缺测项不能推算为通过。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="Surface">Surface · 表面</h2>
+    <p><code>{contracts.Surface.entry}</code> · 引擎 {surface.engineVersion} · 规则集 {surface.ruleSetVersion}。检查相邻表面的实距、交叠与焦点净距。普通扫描列出发现，严格模式逐视口判定。</p>
+    <p>在<a href="/#compare">首页切换实距</a>，或保存<a href="/start/#generate">周报示例</a>自行检查。下面是两份离线检查样本在 320 × 844 CSS px 下的相同区域。切换日间主题可查看对应实拍。</p>
+    <div class="diff">
+      {[8,24].map(gap => <figure data-ts-surface="figure">
+        <figcaption class={gap === 8 ? 'bad' : 'good'}>{gap} px · {gap === 8 ? '拒绝' : '通过'}</figcaption>
+        {['night','day'].map(mode => <img width="320" height="212" loading="lazy" class={mode}
+          src={'/gap-'+gap+'-'+mode+'.png'} alt={'周报的两个独立面板上下相隔 '+gap+' px'} />)}
+      </figure>)}
+    </div>
+    <Code title="严格检查 · 与上手页同一示例" code="node tools/contracts.mjs run Surface weekly check-before weekly.html --strict-surface --surface-root main --surface-required section --theme night,day" />
+    <p>读取 <code>stdout</code> 中的 <code>findings</code>。第二个 section“下周安排”命中 <code>surface-gap</code>。</p>
+    <blockquote>与上方的 本周进展 只隔 8px，页面一级的不同表面至少 24px</blockquote>
+    <p>在共同父级把 <code>gap</code> 从 <code>var(--sp-2)</code> 换成 <code>var(--sp-5)</code>。一级表面遵循分组尺度。若命中 <code>surface-focus</code>，另量焦点净距是否严格大于 5 px。</p>
+    <Code title="保留首败并复验" code={`node tools/contracts.mjs run Surface weekly check-after weekly.html --strict-surface --surface-root main --surface-required section --theme night,day
+node tools/contracts.mjs verify check-before/run.json check-after/run.json`} />
+    <a href="#report">查看两份清单的实测结果</a>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="Content">Content · 内容</h2>
+    <p><code>{contracts.Content.entry}</code> · {versions['tools/content/rules.json'].contract_version}。从 <code>docs/content-contract/specification.md</code> 准备版本 1 的声明。把 <code>PROFILE</code> 设为该 JSON 文件的绝对路径。</p>
+    <Code title="检查声明中的页面与状态" code={'node tools/contracts.mjs run Content content-review check-content --profile "$PROFILE"'} />
+    <p>声明仓库、提交和树。每个目标带路由、状态、适配器、浏览器、视口、文件或网址和必需检查。只对声明的对象作判断。<code>CC-DATA-01</code> 需可复算的数据来源。</p>
+    <p>页面没有横向溢出仍可能丢掉表格末列。结合 <code>CC-GEO-03</code> 和 <code>CC-REACH-01</code>，改为有名称、可聚焦且能滚至末端的局部容器。</p>
+    <p>原例的 <code>#code</code> 两项均通过。只筛选几何规则时，<code>stdout#/results/0</code> 的必需到达性检查为 <code>NOT_TESTED</code>。去除筛选并完整运行，逐项核对 <code>gate.required_completed</code>。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="Control">Control · 控件</h2>
+    <p><code>{contracts.Control.entry}</code> · {versions['tools/control-contract/rules.json'].contractVersion}。先按 <code>tools/control-contract/reference/README.md</code> 构建适配器。默认仅执行批准的参考计划，能力为 PARTIAL。</p>
+    <Code title="运行参考计划" code="node tools/contracts.mjs run Control control-review check-control --output check-control/control.json" />
+    <p>参考计划原验 234 项通过。传入空 profile 时，<code>control.json#/results/0</code> 的 <code>#apply</code> 缺少必需的 <code>CTL-SEM-01</code>，记为 <code>NOT_TESTED</code> 并拒绝。恢复必需范围再运行。</p>
+    <p>看到选中装饰移动，不能据此推断按钮命中。用 <code>CTL-GEO-01</code> 量真实按钮边框盒，按 <code>CTL-HIT-02</code> 核对采样点，按 <code>CTL-FOC-01</code> 检查焦点。<a href="/components/#button">试常规与紧凑按钮</a>。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="Interaction">Interaction · 交互与动效</h2>
+    <p>从 <code>{contracts.Interaction.entry}</code> 启动回归。需锁定的三引擎和已构建的<a href="/examples/async/">异步报告</a>。在本地 4186 端口启动本站后运行。</p>
+    <Code title="异步报告 · Night · 1440 × 900" code="node tools/contracts.mjs run Interaction async-report check-async http://127.0.0.1:4186/examples/async/index.html" />
+    <p>Chromium、WebKit、Firefox 各跑 Native DOM 和 React。看 <code>logs</code> 下按引擎和适配器命名的 JSON。要求六份都达到 PASS。曾因建页中断使 Firefox 未达，判定为 <code>NOT_EVALUATED</code>。恢复运行条件后按原矩阵复验。</p>
+    <p><code>IR-03</code> 要求键盘焦点可见。<code>IR-21</code> 要求按真实异步结果停转，取消请求仍可能由成功抢先完成。只让当前尝试更新终态，再核失败、取消与重试。其余 IR 另验。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="README">README · 仓库首页</h2>
+    <p><code>{contracts.README.entry}</code> 检查本地根 README。按 <code>{contracts.README.guide}</code> 准备中英文、统计口径、标题和引用。</p>
+    <Code title="根目录检查与复算" code={`node tools/contracts.mjs run README readme-review check-readme README.md
+node tools/contracts.mjs verify check-readme/run.json`} />
+    <p>已验反例第 3 行的 <code>./missing.md</code> 触发 <code>missing relative target</code>。从文档所在目录修正相对目标，复验通过。单独警告不阻断。外链、译意和 GitHub 实际显示另核。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="report">质量报告 · 协议 1 摘录</h2>
+    <p>本地周报夹具使用同版 Token，两主题各测 1440、390、320 px。以下两次执行均为 COMPLETED。复算只回答记录是否相符。</p>
+    <dl class="facts">
+      <div><dt class="bad">SITE01-gap8 · FAIL</dt><dd>六次扫描均拒绝，六条 surface-gap。原生退出 1，verified 为 true。</dd></div>
+      <div><dt class="good">SITE01-gap24 · PASS</dt><dd>六次扫描均通过，零条违规。原生退出 0，verified 为 true。</dd></div>
+      <div><dt>范围与未测</dt><dd>本例只判断 main 内两个独立面板。未由此核验其他规则、实机、读屏或发布拦截。</dd></div>
+    </dl>
+    <p>Content、Control 和 README 的正反例取自同版工具的原验记录，不能外推本站全部页面。独立复核与采用决定另行记录。</p>
+    <a href="/adoption/#artifacts">查看六类研发制品的兼容范围</a>
+  </section>
+</Doc>

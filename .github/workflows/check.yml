@@ -1,0 +1,23 @@
+name: Check and pack
+
+'on':
+  pull_request:
+  push:
+    branches: [v3.0.0-preview]
+
+permissions:
+  contents: read
+
+jobs:
+  reject:
+    if: >-
+      github.event_name == 'push' && github.repository == 'meetrust/tight-surface' &&
+      github.event.before == '807e825b53826d42ca42f5ca2adfe66448b48c64' && github.run_attempt == 1
+    uses: ./.github/workflows/quality.yml
+    with:
+      wrong-link: true
+
+  candidate:
+    needs: reject
+    if: "!cancelled() && (github.event_name == 'pull_request' || needs.reject.result == 'success')"
+    uses: ./.github/workflows/quality.yml
