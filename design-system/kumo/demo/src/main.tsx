@@ -22,15 +22,36 @@ const rows = [
   { id: "M03", name: "长上下文", owner: "研究组", tok: "2,015", st: "bad" },
 ];
 
+function ExampleTabs({ name, variant, items }: {
+  name: string;
+  variant: "underline" | "segmented";
+  items: [string, string, string][];
+}) {
+  const [value, setValue] = React.useState(items[0][0]);
+  return <>
+    <Tabs variant={variant} value={value} onValueChange={setValue} labels={TABS_LABELS}
+      tabs={items.map(([id, label], index) => ({
+        value: id, label,
+        render: <button id={`tab-${id}`} aria-controls={`panel-${id}`}
+          ref={index === 0 ? node => node?.closest("[role=tablist]")?.setAttribute("aria-label", name) : undefined} />,
+      }))} />
+    {items.map(([id, , text]) => <div key={id} role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`}
+      hidden={value !== id} tabIndex={0} style={{ marginTop: 12 }}>{text}</div>)}
+  </>;
+}
+
 function App() {
   const [theme, setTheme] = React.useState<TsTheme>(startTheme);
+  function changeTheme(next: TsTheme) {
+    applyTheme(next);
+    setTheme(next);
+  }
   const [f1, setF1] = React.useState(true);
   const [f2, setF2] = React.useState(false);
   const [chk, setChk] = React.useState(true);
   const [chk2, setChk2] = React.useState(false);
   const [sw, setSw] = React.useState(true);
   const [sw2, setSw2] = React.useState(false);
-  const [radio, setRadio] = React.useState("night");
   const [sel, setSel] = React.useState("a");
 
   return (
@@ -43,7 +64,7 @@ function App() {
           <button
             className="fbtn"
             aria-pressed={theme === "day"}
-            onClick={() => { const t = theme === "day" ? "night" : "day"; applyTheme(t); setTheme(t); }}
+            onClick={() => changeTheme(theme === "day" ? "night" : "day")}
           >
             白昼主题
           </button>
@@ -106,7 +127,7 @@ function App() {
                 <Switch label="自动重试" checked={sw2} onCheckedChange={setSw2} />
               </div>
               <div style={{ marginTop: 16 }}>
-                <Radio.Group legend="界面主题" value={radio} onValueChange={(v) => setRadio(v as string)}>
+                <Radio.Group legend="界面主题" value={theme} onValueChange={(v) => changeTheme(v as TsTheme)}>
                   <Radio.Item label="暗夜" value="night" />
                   <Radio.Item label="白昼" value="day" />
                 </Radio.Group>
@@ -114,9 +135,17 @@ function App() {
             </div>
           </div>
           <div className="cardp" style={{ marginTop: 24 }}>
-            <Tabs variant="underline" selectedValue="t1" labels={TABS_LABELS} tabs={[{ value: "t1", label: "概览" }, { value: "t2", label: "调用记录" }, { value: "t3", label: "设置" }]} />
+            <ExampleTabs name="项目视图" variant="underline" items={[
+              ["t1", "概览", "当前项目包含 3 个模块。"],
+              ["t2", "调用记录", "检索增强 · 1,240 tokens"],
+              ["t3", "设置", "可在页首切换白昼主题。"],
+            ]} />
             <div style={{ marginTop: 16 }}>
-              <Tabs variant="segmented" selectedValue="d" labels={TABS_LABELS} tabs={[{ value: "d", label: "日" }, { value: "w", label: "周" }, { value: "m", label: "月" }]} />
+              <ExampleTabs name="统计周期" variant="segmented" items={[
+                ["d", "日", "按小时汇总当日调用。"],
+                ["w", "周", "按天汇总本周调用。"],
+                ["m", "月", "按周汇总本月调用。"],
+              ]} />
             </div>
           </div>
         </section>

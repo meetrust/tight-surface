@@ -22,6 +22,24 @@ description: 按 Tight Surface 规范开发或审阅页面、数据可视化和�
 - **组间**。父级 Grid 或 Flex 管排列与 `gap`，组件管内边距。页面一级独立表面纵向用 `gap: var(--sp-5)`。给每块独立面板加唯一标识和 `data-ts-surface="panel"`，便于分别量取。重复组、嵌套表面两轴至少 `sp-2`。不要再叠加子项外边距，或为了紧凑把两块独立面板压成按钮间距。章节可用 `sp-8`。
 - **适配**。专业表格可紧凑，阅读区留出层级。窄屏让同一组的标签、值、操作与反馈一起重排。实测宽窄、长中英文、缩放、键盘与触控，分别记录实距、遮挡和操作结果。`data-ts-gap` 只管直接布局子项，还要量包装层内的真实表面。可聚焦表面和控件列表行净距严格大于 5 CSS px，另按 Tab 核查实际焦点环。
 
+## 长文与窄屏
+
+首屏样式中让根元素和正文普通换行。移除整页继承的 `text-wrap: pretty`，只在实测过的短段落内使用。长文页在 360 px 复核明暗首屏和后续操作。
+
+```css
+html, body { text-wrap: wrap; }
+```
+
+例如周报里，明细列用 `minmax(0, 1fr)`，允许明细容器收缩，在备注内折行连续编号。起止日期分别放进带 `datetime` 的 `<time>`，中间保留分隔符和空格，让日期之间可以换行。
+
+```css
+.details { min-inline-size: 0; }
+.note { overflow-wrap: anywhere; }
+.range time { white-space: nowrap; }
+```
+
+在 320 px 分别填入短备注和带长英文编号的完整中文说明。核对 `document.documentElement.scrollWidth === innerWidth`，逐行查看完整编号和两个日期。保留所有信息，不能靠裁切或隐藏页面溢出通过。
+
 ## Surface 检查
 
 按 [QA](../design-system/qa.md) 运行 `python3 -B tools/page_check.py "$PAGE" --strict-surface --surface-root main --theme night,day`。`PAGE` 是已就绪的本机页面 URL 或 HTML 路径。使用[锁定 Python 依赖](../tools/surface/requirements.txt)和匹配的 Chromium。逐视口看 `surface-gap`、`surface-focus` 与未分类项。严格检查成功退出 0，阻断退出 1。去掉 `--strict-surface` 再核其他 FAIL，人工查看 WARN。

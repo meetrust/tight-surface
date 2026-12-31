@@ -37,11 +37,19 @@ function Radio() {
 }
 
 function Tabs() {
-  return <KumoTabs variant="segmented" labels={{ scrollStart: 'Scroll tabs left', scrollEnd: 'Scroll tabs right' }}
-    tabs={[
-      { value: 'runs', label: <span data-control-content="tab-runs">Runs</span>, render: <button {...controlProps('tab-runs')} /> },
-      { value: 'jobs', label: 'Jobs' },
-    ]} />;
+  const [value, setValue] = useState('runs');
+  return <div className="ref-stack">
+    <KumoTabs variant="segmented" value={value} onValueChange={setValue}
+      labels={{ scrollStart: 'Scroll tabs left', scrollEnd: 'Scroll tabs right' }}
+      tabs={[
+        { value: 'runs', label: <span data-control-content="tab-runs">Runs</span>,
+          render: <button {...controlProps('tab-runs')} aria-controls="panel-runs"
+            ref={node => node?.closest('[role=tablist]')?.setAttribute('aria-label', 'Run sections')} /> },
+        { value: 'jobs', label: 'Jobs', render: <button id="tab-jobs" aria-controls="panel-jobs" /> },
+      ]} />
+    <div role="tabpanel" id="panel-runs" aria-labelledby="tab-runs" hidden={value !== 'runs'} tabIndex={0}>Recent runs</div>
+    <div role="tabpanel" id="panel-jobs" aria-labelledby="tab-jobs" hidden={value !== 'jobs'} tabIndex={0}>Recent jobs</div>
+  </div>;
 }
 
 function Select() {

@@ -12,9 +12,9 @@ permissions:
 
 env:
   RC: meetrust-tight-surface-3.0.0-rc.1.tgz
-  RC_SHA256: d1765e99e291bd42cdfe55a8f50daa59ea2cbba7827117b5bc0f9e4197c45cba
+  RC_SHA256: 4e6c32cbe8f44c8e5bdf0694928d3fb8f736b690491582f87bd9da9136863dac
   STABLE: meetrust-tight-surface-3.0.0.tgz
-  STABLE_SHA256: 02878fd9a843467981dcd0fc23908476811c482e10810174b2005ade0ff8320d
+  STABLE_SHA256: 606bcdf22f29febb988e4e646fc3f5ee953443f106b807181f71a5b8f2e4deca
 
 jobs:
   check:
@@ -106,7 +106,7 @@ jobs:
     if: >-
       needs.check.outputs.quality == 'success' && github.event_name == 'push' &&
       github.repository == 'meetrust/tight-surface' && github.ref == 'refs/heads/v3.0.0-preview' &&
-      github.event.before == '512c4447e12a91027617c36f2a4f78df9afdad4d'
+      github.event.before == '325763118e96ea3bf3e00bacaee46556dd9d48ab'
     runs-on: ubuntu-latest
     # This job authorizes only the verified artifact. Registry access stays off the runners.
     steps:

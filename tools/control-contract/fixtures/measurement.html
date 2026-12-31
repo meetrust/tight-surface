@@ -86,6 +86,8 @@
     const select = (kind = '', text = '亚洲 · 东京') => '<span class="select-case ' + kind + '"><select id="operation" aria-label="Region"><option value="asia">' + text + '</option><option value="eu">Europe · 马德里</option></select>' + (kind === 'ua' ? '' : arrow) + '</span>';
     const labelledSelect = select('intercepted').replace(arrow, '<label for="operation" id="arrow" class="arrow">' + chevron + '</label>');
     const focus = (clearance, cover = '', extra = '') => '<div class="focus-row ' + extra + '" style="--clearance:' + clearance + 'px">' + button('Inspect', 'tabindex="0"') + '<div id="neighbor" class="neighbor"></div>' + (cover ? '<div class="' + cover + '"></div>' : '') + '</div>';
+    const pair = (gapClass, style = '') => `<div id="pair" class="neighbors ${gapClass}">
+      <button id="operation" class="small" type="button">A</button><button class="small" type="button" style="${style}">B</button></div>`;
     const cases = {
       nominal: button('Save'),
       'shell-height': '<span id="shell" class="shell">' + button('Shell distinct') + '</span>',
@@ -101,8 +103,11 @@
       'pill': '<button id="operation" class="extended" style="border-radius:999px;width:96px" type="button">A</button>',
       'clipped-corners': '<button id="operation" class="extended" style="border-radius:8px" type="button">A</button>',
       'nonrectangular': '<button id="operation" class="aa round" type="button">A</button>',
-      'spacing-edge': '<div id="pair" class="neighbors"><button id="operation" class="small" type="button">A</button><button class="small" type="button">B</button></div>',
-      'spacing-conflict': '<div id="pair" class="neighbors crowded"><button id="operation" class="small" type="button">A</button><button class="small" type="button">B</button></div>',
+      'spacing-edge': pair(''),
+      'spacing-conflict': pair('crowded'),
+      'spacing-hidden': pair('crowded', 'visibility:hidden'),
+      'spacing-inert-pointer': pair('crowded', 'pointer-events:none'),
+      'spacing-transparent': pair('crowded', 'opacity:0'),
       inactive: button('Archived', 'disabled'),
       'offscreen-hit': '<div class="outside">' + button('Offscreen') + '</div>',
       'select-good': select(),

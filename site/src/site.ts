@@ -127,7 +127,7 @@ document.addEventListener('click', e => {
   if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const target = document.getElementById(decodeURIComponent(link.getAttribute('href')!.slice(1)));
   if (!target) return;
-  target.focus({ preventScroll: true });
+  // Let fragment navigation set focus once so Tab continues from the heading.
   destination = reduce.matches ? null : target;
 });
 function interrupt() {

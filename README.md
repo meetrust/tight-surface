@@ -108,9 +108,13 @@ Each check writes `run.json` in its output directory. `verify` checks the record
 
 Explicit selection in Codex has been tested for page, button and README reviews. Use `node tools/contracts.mjs list` to find [contract entry points](skill/contracts.json), then follow the [guide](skill/SKILL.md#选检查与反例) to run a check. Control coverage is partial. Support for WebKit 26.0 rev2248 is unconfirmed. See the [tested combinations](docs/control-contract/cross-platform.md#已测环境与支持范围).
 
-[本地打包](docs/maintaining.md#检查并生成本地试验包)生成 `@meetrust/tight-surface@3.0.0-rc.1`，首验宿主为 Codex。包内提供原生摘要页指南、StatTile 结构示例和 Surface 页面检查。其他四类检查在仓内运行。Codex CLI 0.180.0 在本地安装后，曾从中文周报需求自主选用该技能。公开安装前，请先核对 npm 上的版本、`rc` 标签及包完整性。
+试用请固定版本 `npx --yes @meetrust/tight-surface@3.0.0-rc.1`。截至 2026-12-31，npm 的 `latest` 也指向这个 RC，省略版本会装到预发布包。Codex CLI 0.180.0 曾为中文周报自主选用该技能。包内提供原生摘要页指南、StatTile 结构示例和 Surface 页面检查，其他四类检查在仓内运行。
 
-[Build the RC locally](docs/maintaining.md#检查并生成本地试验包) for Codex. The `@meetrust/tight-surface@3.0.0-rc.1` package includes a native summary page guide, StatTile markup and Surface page checks. Run the other four checks in the repository. With the local package installed, Codex CLI 0.180.0 selected the skill for a Chinese weekly report without being prompted to use it. Before installing from npm, check the version, `rc` tag and package integrity.
+To try the prerelease, run `npx --yes @meetrust/tight-surface@3.0.0-rc.1`. As of 2026-12-31, npm’s `latest` also selects this RC. Codex CLI 0.180.0 selected the skill for a Chinese weekly report without an explicit request. The package includes a native summary page guide, StatTile markup and Surface page checks. Run the other four checks in the repository.
+
+3.0.0 发布后，在项目根运行 `npx --yes @meetrust/tight-surface@3.0.0` 安装或从未修改的 RC 升级。重开 Codex 任务，核对 `.agents/skills/tight-surface-ui/contracts.json` 中的版本。发布前可[本地打包验证](docs/maintaining.md#检查并生成本地试验包)。公开 RC 不含本次修订。
+
+Once 3.0.0 is published, run `npx --yes @meetrust/tight-surface@3.0.0` from the project root to install it or upgrade an unmodified RC. Start a new Codex task and check the version in `.agents/skills/tight-surface-ui/contracts.json`. Until then, [build locally](docs/maintaining.md#检查并生成本地试验包) to test the changes missing from the public RC.
 
 ## 项目结构 · Structure
 

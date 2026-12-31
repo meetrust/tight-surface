@@ -1,10 +1,12 @@
-"""Verify a release tarball from the preview run. Only the RC has write authorization."""
+"""Verify preview artifacts. Stable publication requires independent acceptance and one-time owner approval."""
 import argparse
 import hashlib
 import io
 import json
 from pathlib import Path
 import subprocess
+import sys
+import tarfile
 import tempfile
 import zipfile
 
@@ -38,7 +40,7 @@ def checked_artifact(run_id, local, version):
     tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
     commit = json.loads(github("git/commits/" + head))
     require(head == tip["object"]["sha"] and commit["tree"]["sha"] == tree
-            and [p["sha"] for p in commit["parents"]] == ["512c4447e12a91027617c36f2a4f78df9afdad4d"],
+            and [p["sha"] for p in commit["parents"]] == ["325763118e96ea3bf3e00bacaee46556dd9d48ab"],
             "Expected the verified preview child with the local tree")
     jobs = json.loads(github(f"{path}/attempts/{attempt}/jobs"))["jobs"]
     require({j["name"]: j["conclusion"] for j in jobs} == {
@@ -61,35 +63,30 @@ def checked_artifact(run_id, local, version):
     require(package == local.read_bytes(), "Local and checked packages differ")
     print("Verified", head, tree, run_id, attempt, artifact["id"], NAME, version,
           hashlib.sha256(package).hexdigest(), flush=True)
-    return package
+    return package, artifact["id"]
 
 
 def check_registry():
+    require(subprocess.check_output(["npm", "--version"], text=True).strip() == "11.21.3",
+            "Use the npm version checked for directory metadata")
     require(subprocess.check_output(["npm", "config", "get", "@meetrust:registry"], text=True).strip()
             in ("undefined", REGISTRY), "Unexpected @meetrust registry")
 
     def npm(*args):
         return json.loads(subprocess.check_output(["npm", *args, "--registry", REGISTRY, "--json"]))
 
-    def access(*args):
-        return subprocess.check_output(["npm", "access", "list", *args, "--registry", REGISTRY, "--no-json"],
-                                       text=True).strip()
-
     user = subprocess.check_output(["npm", "whoami", "--registry", REGISTRY], text=True).strip()
-    require(user == "meetrust" or npm("org", "ls", "meetrust", user).get(user) == "owner",
-            "The authenticated user must control @meetrust")
-    view = subprocess.run(["npm", "view", NAME, "versions", "dist-tags", "--registry", REGISTRY, "--json"],
-                          stdout=subprocess.PIPE)
-    state = json.loads(view.stdout)
-    if view.returncode:
-        require(state["error"]["code"] == "E404" and not access("packages", "meetrust", NAME),
-                "Cannot establish package availability")
-    else:
-        require(npm("access", "get", "status", NAME)[NAME] == "public"
-                and access("collaborators", NAME, user) == f"{user}: read-write",
-                "Existing package must be public and writable")
-        require(RC not in state["versions"] and "rc" not in state["dist-tags"], "Version or tag in use")
-    print(user, NAME, RC, REGISTRY, "public", "rc", state.get("dist-tags", {}), flush=True)
+    require(user == "meetrust", "Expected the @meetrust owner")
+    require(npm("access", "get", "status", NAME)[NAME] == "public"
+            and npm("access", "list", "collaborators", NAME, user).get(user) == "read-write",
+            "Existing package must be public and writable")
+    state = npm("view", NAME, "versions", "dist-tags", "--prefer-online")
+    require(STABLE not in state["versions"], "Stable version already in use")
+    require(RC in state["versions"] and state["dist-tags"] == {"rc": RC, "latest": RC},
+            "Expected the existing rc and latest to point to the public RC")
+    require(npm("view", f"{NAME}@{RC}", "dist.integrity", "--prefer-online") ==
+            "sha512-ELZ+YaJZW8jDJvXfkT8JD17yTuIfCG6hZzRIQbtOfczrC+G7h8M0+YskX/FrBIXT3cElNAgvkxbKyl8R1VLKuA==",
+            "Public RC integrity changed")
     mode = subprocess.check_output(["npm", "profile", "get", "two-factor auth", "--no-json",
                                     "--registry", REGISTRY], text=True).strip()
     require(mode in ("auth-and-writes", "auth-only"), "Enable npm two-factor authentication before publishing")
@@ -104,17 +101,27 @@ if __name__ == "__main__":
     args = parser.parse_args()
     subprocess.run(["git", "diff", "--exit-code", "--quiet", "HEAD"], check=True)
     version = STABLE if args.stable else RC
-    package = checked_artifact(args.run, args.local, version)
-    require(version == RC, "Stable package verified. Separate release authorization required.")
+    package, artifact_id = checked_artifact(args.run, args.local, version)
+    require(version == STABLE, "The RC is a comparison build only. Its version is already published.")
     filename = PACKAGES[version]
     marker = Path(subprocess.check_output(["git", "rev-parse", "--git-path", filename + ".attempt"], text=True).strip())
     require(not marker.exists(), "A publication was already attempted. Check the registry.")
     check_registry()
-    if args.publish_once:
-        with tempfile.TemporaryDirectory() as directory:
-            (Path(directory) / filename).write_bytes(package)
-            with marker.open("x") as record:
-                print(args.run, hashlib.sha256(package).hexdigest(), file=record)
-            subprocess.run(["npm", "publish", filename, "--ignore-scripts", "--registry", REGISTRY,
-                            "--access", "public", "--tag", "rc", "--fetch-retries=0", "--logs-max=0"],
-                           cwd=directory, check=True)
+    with tempfile.TemporaryDirectory() as directory:
+        # A TGZ argument leaks the local _resolved path into registry metadata.
+        with tarfile.open(fileobj=io.BytesIO(package), mode="r:gz") as archive:
+            archive.extractall(directory, filter="data")
+        subprocess.run(["npm", "pack", "./package", "--offline", "--ignore-scripts", "--silent"],
+                       cwd=directory, check=True)
+        require((Path(directory) / filename).read_bytes() == package, "Repacked bytes differ from approved artifact")
+        target = f"{NAME}@{STABLE} latest {args.run} {artifact_id} {hashlib.sha256(package).hexdigest()}"
+        print("Preflight passed:", REGISTRY, "public", target, "retaining rc", RC, flush=True)
+        require(args.publish_once and sys.stdin.isatty(),
+                "Stopped before publication. Independent acceptance and separate owner authorization required.")
+        approval = input("Owner only, after independent acceptance. Enter the authorized release statement: ")
+        require(approval == "APPROVE " + target, "Release authorization missing or mismatched")
+        with marker.open("x") as record:
+            print(approval, file=record)
+        subprocess.run(["npm", "publish", "./package", "--ignore-scripts", "--registry", REGISTRY,
+                        "--access", "public", "--tag", "latest", "--fetch-retries=0", "--logs-max=0"],
+                       cwd=directory, check=True)

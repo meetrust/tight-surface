@@ -48,8 +48,8 @@ document.getElementById('app').innerHTML = `
         <button id="tab-runs" class="ref-button" type="button" role="tab" aria-selected="true" aria-controls="panel-runs" data-control="tab-runs"><span data-control-content="tab-runs">Runs</span></button>
         <button id="tab-jobs" class="ref-button" type="button" role="tab" aria-selected="false" aria-controls="panel-jobs" tabindex="-1">Jobs</button>
       </div>
-      <div role="tabpanel" id="panel-runs" aria-labelledby="tab-runs">Recent runs</div>
-      <div role="tabpanel" id="panel-jobs" aria-labelledby="tab-jobs" hidden>Recent jobs</div>
+      <div role="tabpanel" id="panel-runs" tabindex="0" aria-labelledby="tab-runs">Recent runs</div>
+      <div role="tabpanel" id="panel-jobs" tabindex="0" aria-labelledby="tab-jobs" hidden>Recent jobs</div>
     </div>
     <div class="ref-stack"><label id="read-only-label" for="read-only">Run owner</label><input id="read-only" class="ref-field" data-control="read-only" value="Audit team" readonly></div>
   </div>

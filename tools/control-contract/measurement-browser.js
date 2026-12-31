@@ -380,13 +380,21 @@ function hitSize(root, options) {
     .map(element => ({ element, bounds: box(element) }))
     .filter(({ bounds: b }) => b.width > 0 && b.height > 0 &&
       cx >= b.left - 24 && cx <= b.right + 24 && cy >= b.top - 24 && cy <= b.bottom + 24)
-    .map(({ element, bounds: b }) => ({
-      element: identity(element), bounds: b, insideInventory: scope.contains(element),
-      rectangle: simpleRectangle(element) && !visibilityElement(element).unsupported.length,
-      axisDistance: Math.hypot(Math.max(b.left - cx, 0, cx - b.right), Math.max(b.top - cy, 0, cy - b.bottom)),
-      centerDistance: Math.hypot(cx - (b.left + b.right) / 2, cy - (b.top + b.bottom) / 2),
-      undersized: b.width < 24 || b.height < 24,
-    }));
+    .flatMap(({ element, bounds: b }) => {
+      const style = getComputedStyle(element);
+      const samples = hitGrid(element, b);
+      // A child can restore pointer events. Opacity alone never removes a hit target.
+      if ((style.visibility !== 'visible' || style.pointerEvents === 'none') &&
+          samples?.every(sample => sample.status === 'different')) return [];
+      return [{
+        element: identity(element), bounds: b, insideInventory: scope.contains(element),
+        rectangle: simpleRectangle(element) && !visibilityElement(element).unsupported.length &&
+          samples?.every(sample => sample.status === 'owned') === true,
+        axisDistance: Math.hypot(Math.max(b.left - cx, 0, cx - b.right), Math.max(b.top - cy, 0, cy - b.bottom)),
+        centerDistance: Math.hypot(cx - (b.left + b.right) / 2, cy - (b.top + b.bottom) / 2),
+        undersized: b.width < 24 || b.height < 24,
+      }];
+    });
   const possibleConflicts = observed.neighbors.filter(candidate => candidate.axisDistance < 12 ||
     (candidate.undersized || !candidate.rectangle) && candidate.centerDistance < 24);
   if (possibleConflicts.some(candidate => candidate.rectangle && candidate.insideInventory)) {

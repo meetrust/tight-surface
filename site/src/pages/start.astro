@@ -4,7 +4,7 @@ import Code from '../components/Code.astro';
 
 const chapters = [
   ['discover', '选择与调用'], ['generate', '生成首个页面'], ['repair', '检查与修复'],
-  ['trial', '本地候选包'], ['upgrade', '升级与恢复'],
+  ['trial', '项目级安装'], ['upgrade', '升级与恢复'],
 ];
 const sample = `<!doctype html>
 <html lang="zh-CN" data-theme="night">
@@ -23,12 +23,12 @@ section { padding: var(--sp-5); background: var(--panel); }
 </main>
 </html>`;
 ---
-<Doc description="按手头的文件选入口。用两块周报面板，走完生成、检查、修复和复验。预发布候选先在 Codex 中用本地实包验证。" {chapters}>
+<Doc description="按手头的文件选入口。用两块周报面板，走完生成、检查、修复和复验。区分公开预发布版和本地稳定候选。" {chapters}>
   <section>
     <h2 tabindex="-1" id="discover">选择与调用</h2>
     <dl class="facts">
       <div><dt>完整同版仓库</dt><dd>按下方命令列出五类契约，调用 Skill 后<a href="#generate">生成周报</a>。</dd></div>
-      <div><dt>本地候选包</dt><dd>限隔离项目。<a href="#trial">安装后在新任务试用</a>，只运行随包提供的 Surface 检查。</dd></div>
+      <div><dt>项目级安装</dt><dd><a href="#trial">选定版本后在新任务试用</a>，只运行随包提供的 Surface 检查。</dd></div>
       <div><dt>公开预览</dt><dd>从 <a href="/adoption/#versions">v3.0.0-preview</a> 取得源码后先核对版本与入口。</dd></div>
     </dl>
     <p>使用含 <code>skill/SKILL.md</code> 与 <code>tools/contracts.mjs</code> 的同版仓库。仓内命令从根目录运行，示例使用 Node.js 24.4.1。Surface 还需要按 <code>tools/surface/requirements.txt</code> 准备 Python 环境和匹配的 Chromium。</p>
@@ -55,15 +55,15 @@ node tools/contracts.mjs verify check-before/run.json check-after/run.json`} />
     <p>第二次预期退出 0。两份记录都能核对，质量判定分别为 FAIL 与 PASS。再去掉严格开关检查其余问题，人工确认警告。<a href="/contracts/#Surface">对照原生诊断与实测条件</a>。</p>
   </section>
   <section>
-    <h2 tabindex="-1" id="trial">本地候选包</h2>
-    <p><code>@meetrust/tight-surface@3.0.0-rc.1</code> 提供原生摘要页指南、StatTile 结构片段与 Surface 页面检查。Content、Control、Interaction（含 Motion）和 README 检查在仓内运行。安装器要求 Node.js 22.12 及以上。<a href="/adoption/#support">查看实测环境</a>。</p>
-    <p>从完整同版仓库根目录开始。按仓内 <code>docs/maintaining.md</code> 准备隔离的 Python 环境、匹配的 Chromium Headless Shell，以及根目录、参考示例和站点各自锁定的 Node 依赖。</p>
-    <Code title="检查、构建并生成本地候选包" code="sh tools/check-and-pack.sh" />
-    <p>脚本依次运行根检查、Skill 检查、站点与示例构建，全部成功才打包。失败时修复首个错误再重跑。只从本次 <code>RC output</code> 目录取 <code>meetrust-tight-surface-3.0.0-rc.1.tgz</code>。</p>
-    <p>切换到可写的隔离项目根目录，把 <code>TGZ</code> 设为该文件的绝对路径，用带 npx 的 npm 离线安装。</p>
+    <h2 tabindex="-1" id="trial">项目级安装</h2>
+    <p>使用 Node.js 22.12 及以上版本。包内提供原生摘要页指南、StatTile 结构片段与 Surface 页面检查。Content、Control、Interaction（含 Motion）和 README 检查在仓内运行。<a href="/adoption/#support">查看实测环境</a>。</p>
+    <p>试用公开 RC 时，在项目根运行 <code>npx --yes @meetrust/tight-surface@3.0.0-rc.1</code>。2026-12-31 核对时，npm 的 <code>latest</code> 和 <code>rc</code> 都指向预发布包，省略版本也会安装 RC。公开原包不含本次长文与窄屏修订。</p>
+    <p>3.0.0 发布后，可在项目根运行 <code>npx --yes @meetrust/tight-surface@3.0.0</code> 安装或升级。确认 <code>latest</code> 指向稳定版后，也可运行 <code>npx --yes @meetrust/tight-surface</code>。</p>
+    <p>发布前要验证修订，请按仓内 <code>docs/maintaining.md</code> 准备锁定依赖，再从完整同版仓库根目录运行。</p>
+    <Code title="检查、构建并生成本地候选包" code="sh tools/check-and-pack.sh --with-stable" />
+    <p>全部检查和构建成功后，只从本次 <code>RC output</code> 目录取 <code>meetrust-tight-surface-3.0.0.tgz</code>。将 <code>TGZ</code> 设为该文件的绝对路径，切换到可写的隔离项目根目录。</p>
     <Code title="本地离线安装或升级" code={'npx --offline --yes --package="$TGZ" tight-surface'} />
-    <p>确认安装目录和版本。在项目根新开 Codex 任务，试着说“用原生 HTML 和 CSS 做一页团队周报，上下两块面板分别放本周交付和下周安排”。查看实际读取的规则和检查结果。需要指定技能时，另开任务显式选用。</p>
-    <p>从 npm 安装前，先核实官方源存在该版本、<code>rc</code> 标签指向它且完整性与受检包一致。满足条件后可用 <code>npx --yes @meetrust/tight-surface@3.0.0-rc.1</code>。没有核实的版本请使用本地候选包。</p>
+    <p>核对 <code>.agents/skills/tight-surface-ui/contracts.json</code> 中的版本。在项目根新开 Codex 任务，试着说“用原生 HTML 和 CSS 做一页团队周报，上下两块面板分别放本周交付和下周安排”。查看实际读取的规则和检查结果。需要指定技能时，另开任务显式选用。</p>
     <Code title="项目内显式调用" code={`$tight-surface-ui 请核对项目内的 contracts.json。
 报告版本，按本版 StatTile 示例制作一张摘要页。
 页面保存在项目根目录。用本版 Surface 检查，修复后复测。`} />
@@ -72,7 +72,7 @@ node tools/contracts.mjs verify check-before/run.json check-after/run.json`} />
   </section>
   <section>
     <h2 tabindex="-1" id="upgrade">升级与恢复</h2>
-    <p>已安装 <code>tight-surface-ui-local@0.0.0-local.1</code> 时，回到原项目根，记录旧版本、页面与笔记。将 <code>TGZ</code> 指向本次候选包，重用<a href="#trial">离线安装命令</a>。安装器只替换未修改的技能目录。重读入口和索引，核对版本、页面与笔记，按原参数复测。</p>
+    <p>从 RC 升级时，先记录原项目的版本、页面与笔记。发布后在原项目根运行<a href="#trial">指定 3.0.0 的命令</a>。本地验证则在隔离项目中用受检包离线升级。安装器只替换未修改的技能目录。重读入口和索引，核对版本、页面与笔记，按原参数复测。</p>
     <p>已有外来目录或本地修改时，安装器拒绝替换。保留原目录，在干净项目试用。首次试验出现过退出 126，请核对本地包路径和上面的明确可执行名。不要用预览分支替代试验包。<a href="/adoption/#versions">确认版本边界</a>。</p>
   </section>
 </Doc>
