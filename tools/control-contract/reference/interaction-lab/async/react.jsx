@@ -1,4 +1,5 @@
 import { useLayoutEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { bindReport } from './view.mjs';
 
@@ -9,6 +10,7 @@ function ReportBinding({ root, action }) {
 
 export function mountReport(root, action) {
   const app = createRoot(document.getElementById('report-react'));
-  app.render(<ReportBinding root={root} action={action} />);
+  // Restore the binding during pageshow, before a cached page accepts input.
+  flushSync(() => app.render(<ReportBinding root={root} action={action} />));
   return () => app.unmount();
 }

@@ -1,8 +1,10 @@
 <!-- @dsCard group="Content" height=260 -->
-<div style="padding:24px;display:grid;gap:16px" data-copy-demo>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<div style="padding:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px" data-copy-demo>
   <div class="term" style="--c: var(--l1)">
     <div class="term-bar"><span class="lbl">python · backward()</span><button class="copy" type="button" aria-live="polite">复制</button></div>
-    <pre tabindex="0" role="region" aria-label="代码 python · backward()（可横向滚动）"><span class="k">def</span> <span class="f">backward</span>(self):
+    <pre style="overflow-x:auto" tabindex="0" role="region" aria-label="代码 python · backward()（可横向滚动）"><span class="k">def</span> <span class="f">backward</span>(self):
     topo = build_topo(self)      <span class="c"># 先拓扑排序</span>
     self.grad = <span class="hl">1.0</span>
     <span class="k">for</span> v <span class="k">in</span> reversed(topo): v._backward()</pre>

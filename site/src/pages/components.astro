@@ -83,6 +83,7 @@ const tip = '<div id="tip" popover>一级面板上下至少留 24 px。</div>';
   <section>
     <h2 tabindex="-1" id="catalog">组件索引</h2>
     <p>下列名称对应同版 <code>design-system/components/</code> 下的目录。各项用法见对应 README，静态片段只说明外观。Cover 另有封面预览，未单列行为契约。</p>
+    <p><a href="/tight-surface-components.zip">一次下载全部 {Object.keys(specs).length} 份规范（ZIP）</a>，内含许可。浏览器可能限制连续下载多份文件，请在下载列表中确认结果。</p>
     {groups.map(([name,items]) => <>
       <h3>{name}</h3>
       <dl class="facts">{items.map(([id,text]) => <div data-component={id}>

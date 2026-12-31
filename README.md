@@ -104,13 +104,13 @@ node tools/contracts.mjs verify \
 每次检查的输出目录都包含 `run.json`。`verify` 只核对记录，首份清单仍为 FAIL。精确复制时，打开 README.md 的 Raw 视图，从代码首行行首选到结束围栏行首，保留末尾换行。<br>
 Each check writes `run.json` in its output directory. `verify` checks the records. The first result remains FAIL. For an exact copy, open README.md in Raw view and select from the start of the first code line to the start of the closing fence to include the final newline.
 
-在 Codex 中已显式选用仓内 Skill 审阅页面、按钮和首页。无提示自动发现与原生注册调用未验证。用 `node tools/contracts.mjs list` 查[契约入口](skill/contracts.json)，按[指南](skill/SKILL.md#选检查与反例)运行所选检查。Control 仅部分覆盖。支持范围见[实测组合](docs/control-contract/cross-platform.md#已测环境与支持范围)，暂不承诺支持 WebKit 26.0 rev2248。
+在 Codex 中已显式选用仓内 Skill 审阅页面、按钮和首页。用 `node tools/contracts.mjs list` 查[契约入口](skill/contracts.json)，按[指南](skill/SKILL.md#选检查与反例)运行所选检查。Control 仅部分覆盖。支持范围见[实测组合](docs/control-contract/cross-platform.md#已测环境与支持范围)，暂不承诺支持 WebKit 26.0 rev2248。
 
-Explicit selection in Codex has been tested for page, button and README reviews. Unprompted discovery and native registration remain unverified. Use `node tools/contracts.mjs list` to find [contract entry points](skill/contracts.json), then follow the [guide](skill/SKILL.md#选检查与反例) to run a check. Control coverage is partial. Support for WebKit 26.0 rev2248 is unconfirmed. See the [tested combinations](docs/control-contract/cross-platform.md#已测环境与支持范围).
+Explicit selection in Codex has been tested for page, button and README reviews. Use `node tools/contracts.mjs list` to find [contract entry points](skill/contracts.json), then follow the [guide](skill/SKILL.md#选检查与反例) to run a check. Control coverage is partial. Support for WebKit 26.0 rev2248 is unconfirmed. See the [tested combinations](docs/control-contract/cross-platform.md#已测环境与支持范围).
 
-[本地打包](docs/maintaining.md#检查并生成本地试验包)生成 `@meetrust/tight-surface@3.0.0-rc.1`，首验宿主为 Codex。包内提供原生摘要页指南、StatTile 结构示例和 Surface 页面检查。其他四类检查在仓内运行。公开安装与升级待验证。
+[本地打包](docs/maintaining.md#检查并生成本地试验包)生成 `@meetrust/tight-surface@3.0.0-rc.1`，首验宿主为 Codex。包内提供原生摘要页指南、StatTile 结构示例和 Surface 页面检查。其他四类检查在仓内运行。Codex CLI 0.180.0 在本地安装后，曾从中文周报需求自主选用该技能。公开安装前，请先核对 npm 上的版本、`rc` 标签及包完整性。
 
-[Build the RC locally](docs/maintaining.md#检查并生成本地试验包) for Codex. The `@meetrust/tight-surface@3.0.0-rc.1` package includes a native summary page guide, StatTile markup and Surface page checks. Run the other four checks in the repository. Public installation and upgrades remain unverified.
+[Build the RC locally](docs/maintaining.md#检查并生成本地试验包) for Codex. The `@meetrust/tight-surface@3.0.0-rc.1` package includes a native summary page guide, StatTile markup and Surface page checks. Run the other four checks in the repository. With the local package installed, Codex CLI 0.180.0 selected the skill for a Chinese weekly report without being prompted to use it. Before installing from npm, check the version, `rc` tag and package integrity.
 
 ## 项目结构 · Structure
 

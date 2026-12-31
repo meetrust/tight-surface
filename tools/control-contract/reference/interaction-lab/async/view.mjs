@@ -1,5 +1,15 @@
 import { bindPress } from './press.mjs';
 
+export function setLoaderSuspended(host, suspended) {
+  host.toggleAttribute('data-suspended', suspended);
+  if (!document.hidden) return;
+  // Commit a pending CSS pause now. The next frame may arrive only on return.
+  const loop = host.querySelector('[data-loop]');
+  for (const animation of loop?.getAnimations({ subtree: true }) ?? []) {
+    if (animation.pending && animation.playState === 'paused') animation.currentTime = animation.currentTime;
+  }
+}
+
 export function bindReport(root, action) {
   const controller = new AbortController();
   const { signal } = controller;
@@ -29,7 +39,7 @@ export function bindReport(root, action) {
   function syncMotion() {
     if (signal.aborted) return;
     const painted = indicator.checkVisibility?.({ visibilityProperty: true, opacityProperty: true });
-    indicator.toggleAttribute('data-suspended', !inViewport || document.hidden || painted === false);
+    setLoaderSuspended(indicator, !inViewport || document.hidden || painted === false);
     const paused = html.dataset.motion === 'paused';
     const label = pause.querySelector('span');
     const text = paused ? '继续动画' : '暂停动画';

@@ -91,6 +91,8 @@ const loops = styles.match(/\.glyph \{ display: block;[\s\S]+?(?=@media)/)![0];
 )}
 </>}
 <script>
+  import { setLoaderSuspended } from '@lab/async/view.mjs';
+
   const panel = document.querySelector<HTMLElement>('#previews')!;
   const html = document.documentElement;
   const pause = panel.querySelector<HTMLButtonElement>('[data-motion-pause]')!;
@@ -124,8 +126,9 @@ const loops = styles.match(/\.glyph \{ display: block;[\s\S]+?(?=@media)/)![0];
     const glyph = graphic();
     const painted = glyph?.checkVisibility?.({ visibilityProperty: true, opacityProperty: true });
     const suspended = !visible || document.hidden || painted === false;
-    (trial ? panel : selected)?.toggleAttribute('data-suspended', suspended);
     glyph?.toggleAttribute('data-loop', !reduce.matches);
+    const host = trial ? panel : selected;
+    if (host) setLoaderSuspended(host, suspended);
     if (reduce.matches && pause === document.activeElement) selected?.focus({ preventScroll: true });
     pause.hidden = reduce.matches;
     pause.disabled = !selected;

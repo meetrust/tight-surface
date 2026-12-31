@@ -28,7 +28,7 @@ section { padding: var(--sp-5); background: var(--panel); }
     <h2 tabindex="-1" id="discover">选择与调用</h2>
     <dl class="facts">
       <div><dt>完整同版仓库</dt><dd>按下方命令列出五类契约，调用 Skill 后<a href="#generate">生成周报</a>。</dd></div>
-      <div><dt>本地候选包</dt><dd>限隔离项目。<a href="#trial">按路径显式调用</a>，只运行随包提供的 Surface 检查。</dd></div>
+      <div><dt>本地候选包</dt><dd>限隔离项目。<a href="#trial">安装后在新任务试用</a>，只运行随包提供的 Surface 检查。</dd></div>
       <div><dt>公开预览</dt><dd>从 <a href="/adoption/#versions">v3.0.0-preview</a> 取得源码后先核对版本与入口。</dd></div>
     </dl>
     <p>使用含 <code>skill/SKILL.md</code> 与 <code>tools/contracts.mjs</code> 的同版仓库。仓内命令从根目录运行，示例使用 Node.js 24.4.1。Surface 还需要按 <code>tools/surface/requirements.txt</code> 准备 Python 环境和匹配的 Chromium。</p>
@@ -62,8 +62,9 @@ node tools/contracts.mjs verify check-before/run.json check-after/run.json`} />
     <p>脚本依次运行根检查、Skill 检查、站点与示例构建，全部成功才打包。失败时修复首个错误再重跑。只从本次 <code>RC output</code> 目录取 <code>meetrust-tight-surface-3.0.0-rc.1.tgz</code>。</p>
     <p>切换到可写的隔离项目根目录，把 <code>TGZ</code> 设为该文件的绝对路径，用带 npx 的 npm 离线安装。</p>
     <Code title="本地离线安装或升级" code={'npx --offline --yes --package="$TGZ" tight-surface'} />
-    <p>确认输出中的安装目录和版本。新开 Codex 会话，查看可用技能，再从项目根显式选用。无提示自动选择仍待验证。</p>
-    <Code title="项目内显式调用" code={`读取 .agents/skills/tight-surface-ui/SKILL.md 和同目录 contracts.json。
+    <p>确认安装目录和版本。在项目根新开 Codex 任务，试着说“用原生 HTML 和 CSS 做一页团队周报，上下两块面板分别放本周交付和下周安排”。查看实际读取的规则和检查结果。需要指定技能时，另开任务显式选用。</p>
+    <p>从 npm 安装前，先核实官方源存在该版本、<code>rc</code> 标签指向它且完整性与受检包一致。满足条件后可用 <code>npx --yes @meetrust/tight-surface@3.0.0-rc.1</code>。没有核实的版本请使用本地候选包。</p>
+    <Code title="项目内显式调用" code={`$tight-surface-ui 请核对项目内的 contracts.json。
 报告版本，按本版 StatTile 示例制作一张摘要页。
 页面保存在项目根目录。用本版 Surface 检查，修复后复测。`} />
     <p>按安装目录内的锁准备 Python 与 Chromium。将 <code>PAGE</code> 设为实际页面绝对路径后，从项目根运行。</p>

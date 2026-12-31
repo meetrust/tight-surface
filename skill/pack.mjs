@@ -52,12 +52,13 @@ try {
   writeFileSync(join(skill, "contracts.json"), JSON.stringify({ version, versions, contracts: { Surface } }, null, 2) + "\n");
   writeFileSync(join(skill, "SKILL.md"), `---
 name: tight-surface-ui
-description: 按 Tight Surface 规范生成或审阅原生 HTML/CSS 摘要页，检查并修复相邻表面的间距。
+description: 用原生 HTML 和 CSS 创建或审阅摘要页、数据概览和中文周报。按 Tight Surface 布局，检查并修复相邻面板的间距。
 ---
 
 # Tight Surface UI · ${version}
 
 ${rc ? "Codex 预发布候选" : "本地试验版"}。从项目根运行 \`npx --offline --yes --package="$TGZ" ${bin}\` 安装或升级，TGZ 指向本地包的绝对路径。请保留安装目录原样，页面放在项目中。
+${rc ? "使用公开源前先核对版本、rc 标签和完整性。确认可用后，固定版本命令为 `npx --yes @meetrust/tight-surface@3.0.0-rc.1`。" : ""}
 只随包提供原生摘要页指南、StatTile 结构片段与 Surface 页面检查。Content、Control、Interaction（含 Motion）和 README 检查需在完整同版源码仓运行。
 按[本版索引](contracts.json)使用原生页面规范和 Surface 检查。下文链接与检查命令相对此目录，PAGE 用绝对路径。记录实际版本、视口、诊断和复验结果。
 

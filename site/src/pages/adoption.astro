@@ -19,7 +19,7 @@ const examples = [
       <div><dt>仓内接口 · CONTRACT01</dt><dd>使用<a href="/contracts/#protocol">五类契约 CLI 与协议 1</a>。各类检查按适用条件单独运行。</dd></div>
       <div><dt>本地试验 · DIST01</dt><dd><code>tight-surface-ui-local</code> 从 <code>0.0.0-local.1</code> 至 <code>0.0.0-local.2</code> 完成同规则升级。仅在一个隔离项目内由 Codex 显式读取。试验范围限于原生摘要页和 Surface 子集。</dd></div>
       <div><dt>公开预览</dt><dd><a href={source} target="_blank" rel="noopener">v3.0.0-preview 源码</a> 按提交区分。早期 A10 快照不含本站和五类契约 CLI，使用前确认两个入口都在。</dd></div>
-      <div><dt>Skill 预发布候选</dt><dd><code>@meetrust/tight-surface@3.0.0-rc.1</code> 首先在 Codex 验证。只在本地使用已检查的包，公开安装与升级待验证。稳定版尚未发布。</dd></div>
+      <div><dt>Skill 预发布候选</dt><dd><code>@meetrust/tight-surface@3.0.0-rc.1</code> 在 Codex CLI 0.180.0 的本地试用中，周报任务自主选用了技能。<a href="/start/#trial">核实版本和安装来源</a>后再试用。稳定版尚未发布。</dd></div>
     </dl>
   </section>
   <section>
@@ -40,8 +40,8 @@ const examples = [
   <section>
     <h2 tabindex="-1" id="support">支持边界</h2>
     <p>实测系统为 macOS 27.3.1 arm64，使用 Node.js 24.4.1、npm 11.21.3 和 Python 3.13.3。根检查用 Python Playwright 1.65.1 驱动 Chromium 158.0.8127.18 rev1254 无头 Shell。</p>
-    <p>官网与示例用 Node Playwright 1.65.1 分测 Chromium 159.0.8154.6 rev1255、Firefox 159.0 rev1572 和 WebKit 27.2 rev2388。Native DOM 与 React 各限已测的功能、主题和输入。真实后台切换只在有界面 Chromium 中测得。具体组合见仓内 <code>docs/control-contract/cross-platform.md</code>。</p>
-    <p>暂不承诺 WebKit 26.0 rev2248，360 px 进程故障仍为独立 P1。27.2 的结果不适用于旧版或真实 Safari。模拟触控和自动化检查不能证明真机、WebView、读屏或语音控制可用。</p>
+    <p>官网与示例用 Node Playwright 1.65.1 分测 Chromium 159.0.8154.6 rev1255、Firefox 159.0 rev1572 和 WebKit 27.2 rev2388。Native DOM 与 React 各限已测的功能、主题和输入。真实切后台已在有界面 Chromium、WebKit 和 Mozilla Firefox 159.0 实测。Firefox 采用官方发行版的原生标签切换，rev1572 未观测到隐藏。具体组合见仓内 <code>docs/control-contract/cross-platform.md</code>。</p>
+    <p>暂不承诺 WebKit 26.0 rev2248，已在 360 px 存档页复现崩溃，取消整页继承 <code>text-wrap: pretty</code> 后同版复测通过。旧版 P1 仍待独立复核。27.2 的结果不适用于旧版或真实 Safari。模拟触控和自动化检查不能证明真机、WebView、读屏或语音控制可用。</p>
     <p>Control 仍为 PARTIAL。TS-UP-05 仍阻断正式发布。预发布检查不能代证稳定版的发布拦截。新版 README 合并到 <code>main</code> 后再核对匿名默认入口。采用前确认审批与实际环境。</p>
   </section>
   <section>

@@ -12,7 +12,7 @@ permissions:
 
 env:
   RC: meetrust-tight-surface-3.0.0-rc.1.tgz
-  RC_SHA256: d47e2b49aa62fbc45ac6d4a020103ca3607543c9ef5c1ae9814f5601ab31ea9d
+  RC_SHA256: d1765e99e291bd42cdfe55a8f50daa59ea2cbba7827117b5bc0f9e4197c45cba
 
 jobs:
   check:
@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '24.4.1'
@@ -32,6 +33,8 @@ jobs:
       - name: Prepare dependencies
         run: |
           git log -1 --format='%H %T %P'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
           npm install --prefix "$RUNNER_TEMP/cli" --ignore-scripts --no-audit --no-fund npm@11.21.3
           export PATH="$RUNNER_TEMP/cli/node_modules/.bin:$PATH"
           echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
@@ -52,12 +55,14 @@ jobs:
           assert source.count(old) == 1 and Path("LICENSE-DOCS.md").is_file()
           p.write_bytes(source.replace(old, b"code-mit.svg)](LICENSE-DOCS.md)"))
           PY
-          git diff -- README.md
+          test "$(git diff --name-only HEAD)" = README.md
+          git diff HEAD -- README.md
       - name: Check and pack
         id: quality
         shell: bash
         continue-on-error: ${{ inputs.wrong-link }}
         run: |
+          git diff --cached --exit-code
           shasum -a 256 README.md
           sh tools/check-and-pack.sh 2>&1 | tee "$RUNNER_TEMP/check.log"
       - name: Verify the expected refusal
@@ -71,6 +76,9 @@ jobs:
           out=$(sed -n '1s/^RC output //p' "$log")
           test -d "$out"
           test -z "$(ls -A "$out")"
+          git restore -- README.md
+          git diff --exit-code HEAD
+          shasum -a 256 README.md
           echo "Quality outcome: failure. No package created."
       - name: Bind the clean build to this run
         if: steps.quality.outcome == 'success'
@@ -81,9 +89,9 @@ jobs:
           shasum -a 256 "$out/$RC"
           echo "path=$out/$RC" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push' && steps.quality.outcome == 'success'
+        if: github.event_name == 'push' && !inputs.wrong-link && steps.quality.outcome == 'success'
         with:
-          name: rc-${{ github.sha }}
+          name: rc-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ steps.pack.outputs.path }}
           if-no-files-found: error
 
@@ -92,35 +100,17 @@ jobs:
     if: >-
       needs.check.outputs.quality == 'success' && github.event_name == 'push' &&
       github.repository == 'meetrust/tight-surface' && github.ref == 'refs/heads/v3.0.0-preview' &&
-      github.event.before == '807e825b53826d42ca42f5ca2adfe66448b48c64' && github.run_attempt == 1
+      github.event.before == 'ae27f0be181eaa6432dcc1185239cc823af1ed07'
     runs-on: ubuntu-latest
-    env:
-      npm_config_registry: https://registry.npmjs.org/
-      npm_config_fetch_retries: '0'
+    # This job authorizes only the verified artifact. Registry access stays off the runners.
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: rc-${{ github.sha }}
+          name: rc-${{ github.sha }}-${{ github.run_attempt }}
       - name: Verify the exact locally tested tarball
-        run: echo "$RC_SHA256  $RC" | shasum -a 256 -c -
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24.4.1'
-      - name: Verify npm identity, scope, version and tags
-        shell: bash
         run: |
-          user=$(npm whoami)
-          if [ "$user" != meetrust ]; then
-            npm org ls meetrust "$user" --json | jq -e --arg user "$user" '.[$user] == "owner"'
-          fi
-          pkg=@meetrust/tight-surface
-          if npm view "$pkg" versions dist-tags --json > state.json; then
-            cat state.json
-            jq -e '(.versions | index("3.0.0-rc.1") == null) and (."dist-tags".rc == null)' state.json
-            npm access list collaborators "$pkg" "$user" --json | jq -e --arg user "$user" '.[$user] == "read-write"'
-          else
-            jq -e '.error.code == "E404"' state.json
-            npm access list packages "$user" "$pkg" --json | jq -e --arg pkg "$pkg" 'has($pkg) | not'
-          fi
-      - name: Publish the checked RC once
-        run: npm publish "$RC" --ignore-scripts --registry=https://registry.npmjs.org/ --access public --tag rc --fetch-retries=0
+          echo "$RC_SHA256  $RC" | shasum -a 256 -c -
+          tar -xOzf "$RC" package/package.json | jq -e '
+            .name == "@meetrust/tight-surface" and .version == "3.0.0-rc.1" and .private == false and
+            .publishConfig == {registry:"https://registry.npmjs.org/", access:"public", tag:"rc"}'
+          echo "Eligible RC $GITHUB_SHA, run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT"

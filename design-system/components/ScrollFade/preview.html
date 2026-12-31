@@ -1,7 +1,9 @@
 <!-- @dsCard group="Motion" height=300 subtitle="滚动边缘渐隐：还有内容的一侧显示渐隐，滚到头消失" -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <div style="padding:24px;max-width:560px" data-scroll-fade-demo>
   <div class="scroll-fade">
-    <div class="tbl sticky-first" tabindex="0" role="region" aria-label="各模型本月用量（可横向滚动）">
+    <div class="tbl sticky-first" style="overflow-x:auto" tabindex="0" role="region" aria-label="各模型本月用量（可横向滚动）">
       <table style="min-width:720px">
         <thead><tr><th>模型</th><th>调用</th><th>输入 Token</th><th>输出 Token</th><th>缓存命中</th><th>平均延迟</th><th>费用</th></tr></thead>
         <tbody>
