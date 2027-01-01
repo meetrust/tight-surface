@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll &amp; Focus · Interaction Lab</title>
+  <script type="module" crossorigin src="./assets/preload-helper-DotG3r6B.js"></script>
+  <script type="module" crossorigin src="./assets/scroll-entry-BS0CD4xN.js"></script>
+  <link rel="stylesheet" href="./assets/preload-helper-CWBs9wai.css">
+  <link rel="stylesheet" crossorigin href="./assets/scroll-entry-CPRkdxnT.css">
+<link rel="icon" href="/tight-surface/favicon.svg" type="image/svg+xml"><link rel="license" href="/tight-surface/notices.txt">
+        <link rel="stylesheet" href="/tight-surface/example.css"><script type="module" src="/tight-surface/example.js"></script></head>
+<body>
+  <!-- @license lucide-static v1.71.0 - ISC -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+  </svg>
+  <div id="reading-scroll">
+    <header class="reading-bar">
+      <div class="reading-tools">
+        <a lang="zh-CN" id="lab-home" href="/tight-surface/interaction/#IR-06">返回文档</a>
+        <button id="open-contents" class="ref-button" type="button" aria-haspopup="dialog" aria-controls="reading-contents" aria-expanded="false" hidden>Contents</button>
+        <div id="reading-contents" class="ref reading-panel" popover="manual" role="dialog" aria-labelledby="contents-title">
+          <h2 id="contents-title">Contents</h2>
+          <a id="panel-jump" href="#benchmarks">Go to benchmarks</a>
+          <button id="close-contents" class="ref-button" type="button" data-close>Close contents</button>
+          <button id="retire-contents" class="ref-button" type="button" data-retire>Hide the contents shortcut</button>
+        </div>
+        <button id="open-notes" class="ref-button" type="button" aria-haspopup="dialog" aria-controls="reading-notes" aria-expanded="false" hidden>Notes</button>
+        <div id="reading-notes" class="ref reading-panel" popover="manual" role="dialog" aria-labelledby="reading-notes-title">
+          <h2 id="reading-notes-title">Reading notes</h2>
+          <p>Use the benchmark heading and table to review the input records.</p>
+          <button id="close-reading-notes" class="ref-button" type="button" data-close>Close notes</button>
+        </div>
+        <div class="top-slot">
+          <a id="back-to-top" class="totop" href="#scroll-top" aria-label="Back to top" hidden>
+            <svg width="18" height="18" class="ref-glyph" aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="reading-nav" aria-label="Sections">
+        <ol tabindex="-1">
+          <li><a id="jump-overview" href="#overview" aria-current="location">Overview</a></li>
+          <li><a id="jump-benchmarks" href="#benchmarks">Benchmarks</a></li>
+          <li><a id="jump-sources" href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+    </header>
+    <main class="ref reading">
+      <h1 id="scroll-top" tabindex="-1">Scroll and focus</h1>
+      <section class="reading-section" aria-labelledby="overview">
+        <h2 id="overview" tabindex="-1">Overview</h2>
+        <a id="overview-jump" href="#benchmarks">Read the benchmarks</a>
+        <p>These benchmark records describe a local reading session. Each engine has a separate run and an archived input record.</p>
+        <div class="reading-guide" data-reading-guide aria-hidden="true">
+          <div class="reading-guide-graphic"><span></span><span></span><span></span></div>
+        </div>
+        <h3>Choose a section</h3>
+        <p>Tab through the header links. On a narrow screen, the next link slides into view.</p>
+        <h3>Check the underline</h3>
+        <p>Choose Benchmarks, then scroll back. The underline moves with you. The address keeps your last choice.</p>
+        <h3>Follow the focus ring</h3>
+        <p>Choose Sources with the keyboard. Press Tab once to reach the link below the heading.</p>
+        <h3>Compare two visits</h3>
+        <p>Use Back and Forward. Compare the first visible line and the focused control on both visits.</p>
+      </section>
+      <section class="reading-section" aria-labelledby="benchmarks">
+        <h2 id="benchmarks" tabindex="-1">Benchmarks</h2>
+        <a id="benchmark-jump" href="#sources">Read the sources</a>
+        <p>Scroll the run table to review its environment and notes.</p>
+        <div class="scroll-fade">
+          <div id="run-table" tabindex="0" role="region" aria-label="Benchmark runs (scroll horizontally)">
+            <table>
+              <thead><tr><th scope="col">Run</th><th scope="col">Engine</th><th scope="col">Environment</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A</th><td>Chromium</td><td>Desktop</td><td>Pointer and keyboard</td></tr>
+                <tr><th scope="row">B</th><td>WebKit</td><td>Narrow viewport</td><td>Touch simulation</td></tr>
+              </tbody>
+            </table>
+            <label>Run filter <input id="run-filter" type="text" value="Local runs"></label>
+          </div>
+        </div>
+        <h3>Run A · Keyboard and pointer</h3>
+        <p>Focus the table and use the arrow keys to reach Notes. The article should stay in place as the columns move.</p>
+        <p>Press Tab to enter the filter. The same arrows now move the caret through the text. The table may shift to keep the caret visible.</p>
+        <h3>Run B · Touch</h3>
+        <p>Swipe across the table to read the last column. A fading edge marks more content. At the final column, the right edge clears.</p>
+        <p>Compare the visible columns with Run A at the same width. Keep the viewport with each screenshot so you can repeat the comparison.</p>
+      </section>
+      <section class="reading-section" aria-labelledby="sources">
+        <h2 id="sources" tabindex="-1">Sources and notes</h2>
+        <p>The archived browser result includes input, viewport, focus and scroll geometry.</p>
+        <a id="sources-jump" href="#overview">Return to the overview</a>
+      </section>
+    </main>
+  </div>
+  <div id="reading-react" hidden></div>
+</body>
+</html>

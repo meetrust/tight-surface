@@ -1,0 +1,1 @@
+import{t as e}from"./client-tyIO0RvI.js";export default e();

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus and Context · Interaction Lab</title>
+  <script type="module" crossorigin src="./assets/context-CmRVj7X8.js"></script>
+  <link rel="stylesheet" href="./assets/preload-helper-CWBs9wai.css">
+  <link rel="stylesheet" crossorigin href="./assets/context-BpN3mSpa.css">
+<link rel="icon" href="/tight-surface/favicon.svg" type="image/svg+xml"><link rel="license" href="/tight-surface/notices.txt">
+        <link rel="stylesheet" href="/tight-surface/example.css"><script type="module" src="/tight-surface/example.js"></script></head>
+<body>
+  <!-- @license lucide-static v1.71.0 - ISC -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  </svg>
+  <main class="ref context-page">
+    <header>
+      <a lang="zh-CN" id="lab-home" href="/tight-surface/interaction/#IR-24">返回文档</a>
+      <h1>Focus and context</h1>
+    </header>
+    <figure class="context-graph" data-ts-surface="panel" aria-labelledby="context-heading">
+      <figcaption><h2 id="context-heading" tabindex="-1">Review workflow</h2></figcaption>
+      <div class="context-content">
+        <div class="context-map" role="group" aria-label="Review workflow graph">
+          <a id="map-draft" class="context-node" href="#stage-draft" data-destination data-explore="draft" data-graph-item="draft">
+            <span class="context-node-shape" aria-hidden="true"></span><span class="context-node-text">Draft</span>
+          </a>
+          <div class="context-edge" data-graph-item="request">
+            <svg viewBox="0 0 200 44" aria-hidden="true" focusable="false">
+              <path class="context-line" d="M100 0V42m-5-5 5 5 5-5" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span class="context-edge-label">Request review</span>
+          </div>
+          <a id="map-review" class="context-node" href="#stage-review" data-destination data-explore="review" data-graph-item="review">
+            <span class="context-node-shape" aria-hidden="true"></span><span class="context-node-text">Review</span>
+          </a>
+          <div class="context-edge" data-graph-item="approve">
+            <svg viewBox="0 0 200 44" aria-hidden="true" focusable="false">
+              <path class="context-line" d="M100 0V42m-5-5 5 5 5-5" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span class="context-edge-label">Approve draft</span>
+          </div>
+          <a id="map-publish" class="context-node" href="#stage-publish" data-destination data-explore="publish" data-graph-item="publish">
+            <span class="context-node-shape" aria-hidden="true"></span><span class="context-node-text">Publish</span>
+          </a>
+        </div>
+        <div class="context-key">
+          <h3>Relationships</h3>
+          <ol>
+            <li>
+              <p><a id="key-draft" class="context-node-text" href="#stage-draft" data-destination>Draft</a> to <a id="key-review" href="#stage-review" data-destination>Review</a> · <span class="context-edge-label">Request review</span></p>
+              <button id="pin-request" class="ref-button" type="button" data-explore="request" aria-pressed="false" hidden><svg class="context-pin-mark ref-glyph" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Pin request review</button>
+            </li>
+            <li>
+              <p><a id="key-second-review" href="#stage-review" data-destination>Review</a> to <a id="key-publish" href="#stage-publish" data-destination>Publish</a> · Approve draft</p>
+              <button id="pin-approve" class="ref-button" type="button" data-explore="approve" aria-pressed="false" hidden><svg class="context-pin-mark ref-glyph" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> Pin approve draft</button>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </figure>
+    <section class="context-details" data-ts-surface="panel" aria-labelledby="details-heading">
+      <h2 id="details-heading">Workflow details</h2>
+      <div>
+        <h3 id="stage-draft" tabindex="-1">Draft</h3>
+        <p>Prepare the draft, then request review.</p>
+      </div>
+      <div>
+        <h3 id="stage-review" tabindex="-1">Review</h3>
+        <p>Check the draft and approve it for publication.</p>
+      </div>
+      <div>
+        <h3 id="stage-publish" tabindex="-1">Publish</h3>
+        <p>Share the approved draft.</p>
+      </div>
+      <a id="return-to-graph" href="#context-heading">Return to the workflow</a>
+    </section>
+  </main>
+  <div id="context-react" hidden></div>
+</body>
+</html>

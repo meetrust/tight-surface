@@ -1,0 +1,1 @@
+import{t as e}from"./react-BsTmKYot.js";import{t}from"./client-tyIO0RvI.js";import{t as n}from"./jsx-runtime-BtSxYeIi.js";var r=e(),i=t(),a=n();function o({embedded:e,bind:t}){return(0,r.useLayoutEffect)(()=>t(e),[e,t]),null}function s(e,t){(0,i.createRoot)(document.getElementById(`reading-react`)).render((0,a.jsx)(o,{embedded:e,bind:t}))}export{s as mountReading};

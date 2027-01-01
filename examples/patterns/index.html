@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>检查并接收报告 · Tight Surface</title>
+  <link rel="license" href="../LICENSE.txt">
+  <link rel="license" href="../assets/LICENSE-lucide-BbXKMvZz.txt">
+  <script type="module" crossorigin src="../assets/index-Cb7vVYvw.js"></script>
+  <link rel="stylesheet" href="../assets/preload-helper-CWBs9wai.css">
+  <link rel="stylesheet" crossorigin href="../assets/index-gjDYaG5J.css">
+<link rel="icon" href="/tight-surface/favicon.svg" type="image/svg+xml"><link rel="license" href="/tight-surface/notices.txt">
+        <link rel="stylesheet" href="/tight-surface/example.css"><script type="module" src="/tight-surface/example.js"></script></head>
+<body>
+  <main class="ref review">
+    <header class="line">
+      <div>
+        <a lang="zh-CN" id="lab-home" href="/tight-surface/patterns/#task">返回界面模式</a>
+        <h1>检查并接收报告</h1>
+      </div>
+      <button id="day" type="button" class="act" aria-pressed="false" hidden>日间主题</button>
+    </header>
+    <p id="offline">请在本机回环预览中启用脚本。检查只读本地样本，离开页面后记录清空。</p>
+    <div id="workspace" data-ts-gap="sp-5" hidden>
+      <section data-ts-surface="panel" aria-labelledby="file-title">
+        <div class="line task">
+          <h2 id="file-title"><span class="task-no">01</span> 报告检查</h2>
+          <span class="st">
+            <!-- @license lucide-static v1.71.0 - ISC -->
+            <svg class="status-ring ref-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="10"/>
+              <path class="ring-ok" d="m9 12 2 2 4-4"/>
+              <path class="ring-no" d="m15 9-6 6M9 9l6 6"/>
+            </svg>
+            <span id="state"></span>
+          </span>
+        </div>
+        <div class="line">
+          <div>
+            <strong>latency.md · <span id="version"></span></strong>
+            <p class="note">Markdown · UTF-8 · 只读</p>
+          </div>
+          <button type="button" class="act" id="switch"></button>
+        </div>
+        <details id="preview">
+          <summary id="open-preview">预览报告</summary>
+          <pre id="body" data-ts-surface="code"></pre>
+          <button type="button" class="act" id="back">收起并返回</button>
+        </details>
+        <div class="approve" role="group" aria-labelledby="scope" aria-describedby="version impact">
+          <h3 id="scope"></h3>
+          <p id="impact">仅此版本、此次尝试有效。在本机核对字节数和 SHA-256，不修改或发送报告。执行前可撤回。</p>
+          <div class="actions">
+            <button type="button" class="act" id="start">启动检查</button>
+            <button type="button" class="act" id="allow">允许本次</button>
+            <button type="button" class="act" id="deny">拒绝检查</button>
+            <button type="button" class="act" id="withdraw">撤回授权</button>
+            <button type="button" class="act" id="run">执行检查</button>
+            <button type="button" class="act" id="abandon">放弃接收</button>
+          </div>
+          <p id="notice" role="status" aria-atomic="true"></p>
+        </div>
+        <div class="evidence">
+          <div class="line">
+            <h3>身份凭据</h3>
+            <button type="button" class="tool" aria-controls="activity" aria-expanded="false" id="tool">工具活动 · <span id="calls">0</span> 次</button>
+          </div>
+          <p id="activity" class="tool-detail" hidden></p>
+          <dl>
+            <dt>预期 · 原版清单</dt>
+            <dd><code id="expected"></code></dd>
+            <dt id="observed"></dt>
+            <dd><code id="actual"></code></dd>
+          </dl>
+          <p class="note">匹配仅说明文件身份一致。正文质量和接收决定另列。</p>
+          <div class="actions">
+            <a href="#open-preview">回到报告预览</a>
+            <a href="#open-replay">前往审查活动</a>
+          </div>
+        </div>
+      </section>
+      <section data-ts-surface="panel" aria-labelledby="review-title">
+        <div class="line">
+          <h2 id="review-title"><span class="task-no">02</span> 审查与接收</h2>
+        </div>
+        <div>
+          <strong id="subject"></strong>
+          <p class="note">质量与独立审查来自示例回放 R1，仅对应原版。</p>
+        </div>
+        <dl class="verdict">
+          <div><dt>检查执行</dt><dd id="execution"></dd></div>
+          <div><dt>质量核对</dt><dd id="quality"></dd></div>
+          <div><dt>独立审查</dt><dd id="independent"></dd></div>
+          <div><dt>所有者决定</dt><dd id="decision"></dd></div>
+        </dl>
+        <details id="replay">
+          <summary id="open-replay">审查活动 · 示例回放 R1</summary>
+          <div class="stack">
+            <p id="step"></p>
+            <div class="actions">
+              <button type="button" class="act" id="next">下一片段</button>
+              <button type="button" class="act" id="stop">停止回放</button>
+            </div>
+            <div>
+              <h3>角色与工具 · 示例回放 R1</h3>
+              <p id="writer"></p>
+              <p id="reviewer"></p>
+              <p>归档员 · 状态未提供</p>
+              <ol id="output"></ol>
+            </div>
+            <div>
+              <h3>用量 · 示例回放 R1</h3>
+              <p class="note">整理员本次记录，以 Token 计</p>
+              <p id="usage"></p>
+            </div>
+          </div>
+        </details>
+        <div class="approve" role="group" aria-labelledby="owner" aria-describedby="subject effect">
+          <h3 id="owner">接收这份报告吗？</h3>
+          <p id="effect">身份匹配后展开审查活动，逐段查看。两项均通过才可决定。决定仅在本页示例中生效。</p>
+          <div class="actions">
+            <button type="button" class="act primary" id="accept">示例接受</button>
+            <button type="button" class="act" id="return">示例退回</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <details id="timeline" data-ts-surface="panel" hidden>
+      <summary id="history">执行时间线 · <span id="count">0</span> 条</summary>
+      <p class="note">本页操作按记录序排列，UTC 时间显示到分钟。同一分钟内看序号。回放的样本时刻单列，换版保留旧记录。</p>
+      <ol id="events"></ol>
+    </details>
+    <footer>本地示例 · <span id="adapter"></span> · 数据核对 2026-12-26。无真实服务，离开页面后清空。</footer>
+  </main>
+  <div id="review-react"></div>
+</body>
+</html>

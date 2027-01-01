@@ -1,0 +1,1 @@
+import{t as e}from"./react-BsTmKYot.js";export default e();

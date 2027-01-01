@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading Panel · Interaction Lab</title>
+  <script type="module" crossorigin src="./assets/preload-helper-DotG3r6B.js"></script>
+  <script type="module" crossorigin src="./assets/scroll-entry-BS0CD4xN.js"></script>
+  <link rel="stylesheet" href="./assets/preload-helper-CWBs9wai.css">
+  <link rel="stylesheet" crossorigin href="./assets/scroll-entry-CPRkdxnT.css">
+  <link rel="stylesheet" crossorigin href="./assets/panel-rvJXsfsJ.css">
+<link rel="icon" href="/tight-surface/favicon.svg" type="image/svg+xml"><link rel="license" href="/tight-surface/notices.txt">
+        <link rel="stylesheet" href="/tight-surface/example.css"><script type="module" src="/tight-surface/example.js"></script></head>
+<body class="panel-reference">
+  <div id="reading-scroll">
+    <header class="reading-bar">
+      <div class="reading-tools">
+        <a lang="zh-CN" id="lab-home" href="/tight-surface/interaction/#IR-17">返回文档</a>
+        <button id="panel-trigger" class="ref-button" type="button" aria-haspopup="dialog" aria-controls="reader-panel" aria-expanded="false" hidden>Notes</button>
+        <a id="panel-successor" href="#reader-guide">Reader guide</a>
+      </div>
+    </header>
+    <main class="ref reading">
+      <h1 id="reader-top" tabindex="-1">Reading panel</h1>
+      <section aria-labelledby="reader-guide">
+        <h2 id="reader-guide" tabindex="-1">Reader guide</h2>
+        <p>Open Notes to keep a draft alongside this guide. A wide viewport places the panel beside the article. A narrow viewport opens it in a drawer while you work on the note.</p>
+        <p>You can close the panel with Escape or Close notes. The draft stays available when you reopen the panel or change the viewport.</p>
+        <button id="panel-guide-trigger" class="ref-button" type="button" aria-haspopup="dialog" aria-controls="reader-panel" aria-expanded="false" hidden>Open reading notes</button>
+      </section>
+      <section aria-labelledby="reader-input">
+        <h2 id="reader-input">Keyboard and pointer</h2>
+        <p>In the fixed panel, Tab reaches the article and its controls. In the drawer, Tab and Shift+Tab move between the note, the evidence link and the panel actions.</p>
+        <p>The shortcut can be hidden from inside the panel. The Reader guide link provides a way back to the article and its Notes button.</p>
+        <p><a id="reader-review" href="#reader-evidence">Review the evidence</a> to follow the same destination from outside the panel.</p>
+      </section>
+      <section aria-labelledby="reader-scrolling">
+        <h2 id="reader-scrolling">Scroll position</h2>
+        <p>Scroll the article with the wide panel open. The panel stays beside the article while the reading position changes. In the narrow drawer, scrolling is reserved for the drawer until it closes.</p>
+        <p>The lab can run with document scrolling or in a self-contained reading viewport. Opening and closing the drawer carries the current position through to the next reading action.</p>
+      </section>
+      <section aria-labelledby="reader-evidence">
+        <h2 id="reader-evidence" tabindex="-1">Input evidence</h2>
+        <p>Each run records the viewport, focused element and dispatched input. Compare the scroll positions before entering the drawer and after returning to the article.</p>
+        <p>With reduced motion enabled, opening and closing still changes the same controls and focus. To inspect motion, compare the entry and exit in the recording for your browser.</p>
+        <p><a id="reader-return" href="#reader-top">Return to the title</a></p>
+      </section>
+    </main>
+  </div>
+  <dialog id="reader-panel" class="ref reading-panel reader-panel" aria-labelledby="reader-panel-title" data-ts-gap="sp-2">
+    <h2 id="reader-panel-title">Reading notes</h2>
+    <button id="panel-close" class="ref-button" type="button" autofocus>Close notes</button>
+    <label>Draft note
+      <textarea id="panel-draft" class="ref-field" rows="2"></textarea>
+    </label>
+    <a id="panel-jump-evidence" href="#reader-evidence">Go to input evidence</a>
+    <button id="panel-retire" class="ref-button" type="button">Hide this shortcut</button>
+  </dialog>
+  <div id="reading-react" hidden></div>
+</body>
+</html>
