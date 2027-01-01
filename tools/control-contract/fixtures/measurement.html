@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control measurement fixtures</title>
+  <link rel="stylesheet" href="/design-system/tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    html[data-theme="day"] { color-scheme: light; }
+    html[data-theme="night"] { color-scheme: dark; }
+    body { margin: 0; font: 14px/1.3 system-ui, sans-serif; background: var(--void); color: var(--ink); }
+    main { padding: 28px 24px; }
+    button, select {
+      border: 1px solid var(--rule-2); border-radius: 0; background: var(--panel-2);
+      color: var(--ink); font: inherit; margin: 0;
+    }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
+    .target { width: 112px; height: 36px; }
+    .shell { display: inline-flex; height: 36px; align-items: center; }
+    .shell .target { height: 32px; }
+    .claim, .focus-row { position: relative; display: inline-flex; vertical-align: top; }
+    .intercept { position: absolute; inset: 0 auto 0 0; width: 18px; z-index: 1; background: var(--rule); }
+    .portal-cover { position: fixed; z-index: 20; top: 28px; left: 116px; width: 20px; height: 36px; }
+    .ancestor-clip { overflow: hidden; width: 92px; }
+    .symbol-action { width: 44px; height: 44px; padding: 0; display: inline-grid; place-items: center; }
+    .extended { background: transparent; padding: 0; border: 0; width: 44px; height: 44px; display: inline-grid; place-items: center; }
+    .extended span { display: inline-grid; place-items: center; width: 24px; height: 24px; background: var(--panel-2); }
+    .family-controls { display: grid; align-items: start; justify-items: start; gap: 7px; }
+    .family-controls :is(input,textarea,button):not([type=checkbox],[type=radio]) {
+      height: 36px; border: 1px solid var(--rule-2); padding: 0 8px; border-radius: 0;
+      font: inherit; background: var(--panel-2); color: var(--ink);
+    }
+    .family-controls textarea { height: 56px; padding: 4px 8px; }
+    .family-controls .toggle { appearance: none; width: 24px; height: 24px;
+      border: 1px solid var(--rule-2); background: var(--panel-2); margin: 0; }
+    .family-controls .toggle:checked { background: var(--amber); }
+    .family-controls [role=switch].toggle { width: 44px; border-radius: 12px; }
+    .family-controls [type=radio].toggle { border-radius: 50%; }
+    .family-controls .compact { height: 26px !important; }
+    .neighbors { display: flex; gap: 4px; }
+    .neighbors.crowded { gap: 3px; }
+    .small { width: 20px; height: 20px; padding: 0; }
+    .aa { width: 24px; height: 24px; padding: 0; }
+    .near-aa { width: 23.875px; height: 24px; padding: 0; }
+    .round { border-radius: 50%; }
+    .outside { position: fixed; left: -48px; }
+    .label-button { display: inline-flex; gap: 8px; align-items: center; position: relative; white-space: nowrap; padding: 0 8px; height: 36px; }
+    .label-button svg { color: currentColor; flex: none; }
+    .label-button.broken { width: 94px; overflow: hidden; }
+    .label-button.broken svg { position: absolute; right: 6px; top: 10px; }
+    .select-case { position: relative; display: inline-flex; max-width: 100%; }
+    .select-case select { appearance: none; width: 250px; max-width: 100%; height: 36px; padding-inline: 8px 40px; text-align: start; }
+    .select-case.ua select { appearance: auto; }
+    .select-case.bad select { padding-inline-end: 4px; }
+    .arrow { position: absolute; inset-inline-end: 8px; top: 10px; width: 14px; height: 14px; pointer-events: none; }
+    .select-case.intercepted .arrow { pointer-events: auto; z-index: 1; }
+    label.arrow > svg { display: block; pointer-events: none; }
+    .focus-row { gap: var(--clearance, 6px); }
+    .neighbor { width: 42px; height: 36px; background: var(--panel-2); }
+    .focus-none :focus-visible { outline: none; box-shadow: none; }
+    .component-cover { position: absolute; z-index: 1; inset: 0 auto 0 0; width: 112px; background: var(--panel-2); pointer-events: none; }
+    .focus-cover { position: absolute; z-index: 1; left: 0; top: -6px; width: 112px; height: 3px;
+      background: var(--panel-2); pointer-events: none; }
+    .fold { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 8px; max-width: 550px; }
+    .fold button { width: 100%; }
+    .fold .hinge { grid-column: 2; background: var(--rule); }
+    .fold .second { grid-column: 3; }
+    @media (max-width: 420px) {
+      .fold { grid-template-columns: minmax(0, 1fr); }
+      .fold .hinge { display: none; }
+      .fold .second { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main id="fixture"></main>
+  <script type="module">
+    const query = new URLSearchParams(location.search);
+    document.documentElement.dataset.theme = query.get('theme') === 'night' ? 'night' : 'day';
+    const button = (text, attributes = '') => '<button id="operation" class="target" type="button" ' + attributes + '>' + text + '</button>';
+    const chevron = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 5 4 4 4-4"/></svg>';
+    const arrow = chevron.replace('<svg', '<svg id="arrow" class="arrow"');
+    const labelGlyph = '<svg id="glyph" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg>';
+    const select = (kind = '', text = '亚洲 · 东京') => '<span class="select-case ' + kind + '"><select id="operation" aria-label="Region"><option value="asia">' + text + '</option><option value="eu">Europe · 马德里</option></select>' + (kind === 'ua' ? '' : arrow) + '</span>';
+    const labelledSelect = select('intercepted').replace(arrow, '<label for="operation" id="arrow" class="arrow">' + chevron + '</label>');
+    const focus = (clearance, cover = '', extra = '') => '<div class="focus-row ' + extra + '" style="--clearance:' + clearance + 'px">' + button('Inspect', 'tabindex="0"') + '<div id="neighbor" class="neighbor"></div>' + (cover ? '<div class="' + cover + '"></div>' : '') + '</div>';
+    const pair = (gapClass, style = '') => `<div id="pair" class="neighbors ${gapClass}">
+      <button id="operation" class="small" type="button">A</button><button class="small" type="button" style="${style}">B</button></div>`;
+    const cases = {
+      nominal: button('Save'),
+      'shell-height': '<span id="shell" class="shell">' + button('Shell distinct') + '</span>',
+      localized: '<button id="operation" class="label-button" type="button">' + labelGlyph + '<span id="label">导出记录 Export</span></button>',
+      'label-overlap': '<button id="operation" class="label-button broken" type="button"><span id="label">run_20261207_geospatial_summary</span>' + labelGlyph + '</button>',
+      'edge-overlay': '<div class="claim">' + button('Coverage') + '<button class="intercept" aria-label="Intercepting action" type="button"></button></div>',
+      'fixed-portal-cover': button('Body portal'),
+      'ancestor-clip': '<div class="ancestor-clip">' + button('Ancestor clip') + '</div>',
+      'svg-hit': '<button id="operation" class="symbol-action" type="button" aria-label="Pin" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" fill="currentColor"/></svg></button>',
+      'transparent-extension': '<button id="operation" class="extended" aria-label="Star" type="button" aria-pressed="false"><span id="visual" aria-hidden="true">★</span></button>',
+      'aa-exact': '<button id="operation" class="aa" type="button">A</button>',
+      'aa-under': '<button id="operation" class="near-aa" type="button">A</button>',
+      'pill': '<button id="operation" class="extended" style="border-radius:999px;width:96px" type="button">A</button>',
+      'clipped-corners': '<button id="operation" class="extended" style="border-radius:8px" type="button">A</button>',
+      'nonrectangular': '<button id="operation" class="aa round" type="button">A</button>',
+      'spacing-edge': pair(''),
+      'spacing-conflict': pair('crowded'),
+      'spacing-hidden': pair('crowded', 'visibility:hidden'),
+      'spacing-inert-pointer': pair('crowded', 'pointer-events:none'),
+      'spacing-transparent': pair('crowded', 'opacity:0'),
+      inactive: button('Archived', 'disabled'),
+      'offscreen-hit': '<div class="outside">' + button('Offscreen') + '</div>',
+      'select-good': select(),
+      'select-cover': select('intercepted'),
+      'select-label-forwarded': labelledSelect,
+      'select-label-canceled': labelledSelect,
+      'select-text-overlap': select('bad', 'run_20261207_geospatial_东京_A1'),
+      'select-ua': select('ua'),
+      'focus-good': focus(6),
+      'focus-touching': focus(5),
+      'focus-absent': focus(6, '', 'focus-none'),
+      'focus-masked': focus(6, 'focus-cover'),
+      'focus-component-masked': focus(6, 'component-cover'),
+      'control-families': `<div class="family-controls">
+        <input id="field" aria-label="Run identifier" value="run_20261207_geospatial_summary">
+        <textarea id="notes" aria-label="Notes">Review later</textarea>
+        <button id="combobox" role="combobox" aria-controls="choices" aria-expanded="false">Category</button>
+        <div id="choices" role="listbox" hidden><div role="option">Audit</div></div>
+        <input id="check" type="checkbox" class="toggle" aria-label="Include archived" checked>
+        <input id="radio" type="radio" class="toggle" aria-label="Quick mode">
+        <input id="switch" type="checkbox" role="switch" class="toggle" aria-label="Live updates">
+        <div role="tablist" aria-label="Run section"><button id="tab" role="tab" aria-selected="true">Runs</button></div>
+        <div role="group" aria-label="View mode"><button id="segment" class="compact" aria-pressed="true">Grid</button></div>
+        <div role="search"><input id="search" type="search" aria-label="Filter"> <button id="clear" type="button">Clear</button></div>
+      </div>`,
+      'fold-layout': '<div class="fold">' + button('Slice A') + '<div class="hinge"></div><button id="peer" class="target second" type="button">Slice B</button></div>',
+      'inline-disjoint': '<div style="display:flex;gap:8px">' + button('First') +
+        '<button id="peer" class="target" style="margin-top:36px">Second</button></div>',
+      'inline-rtl': '<div dir="rtl" style="display:flex;gap:8px">' + button('First') +
+        '<button id="peer" class="target">Second</button></div>',
+    };
+    const mode = query.get('case') ?? 'nominal';
+    const fixture = document.getElementById('fixture');
+    if (!Object.hasOwn(cases, mode)) throw new Error('Undefined measurement fixture');
+    fixture.innerHTML = cases[mode];
+    if (mode === 'select-label-canceled') {
+      fixture.querySelector('#arrow').addEventListener('click', event => event.preventDefault());
+    }
+    if (mode === 'fixed-portal-cover') {
+      const covering = document.createElement('button');
+      covering.type = 'button';
+      covering.className = 'portal-cover';
+      covering.setAttribute('aria-label', 'Fixed author overlay');
+      document.body.append(covering);
+    }
+    if (['transparent-extension', 'svg-hit'].includes(mode)) fixture.querySelector('#operation').addEventListener('click', event => {
+      event.currentTarget.setAttribute('aria-pressed', event.currentTarget.getAttribute('aria-pressed') === 'false' ? 'true' : 'false');
+    });
+    document.documentElement.dataset.fixtureReady = 'true';
+  </script>
+</body>
+</html>

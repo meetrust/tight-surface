@@ -18,7 +18,7 @@
 | `stagger-max` | 240ms | 一组错峰的总延迟上限 |
 | `tick` | 100ms | 实时计时的刷新间隔 |
 
-脚本从 CSS 读取这些值，不写死数字：
+[`tokens.json`](tokens.json) 定义这 11 个参数，由此生成的 [`tokens.css`](tokens.css) 是运行时来源。脚本读取计算值并统一时间单位。适配组件沿用 [Kumo 规范](kumo.md) 的既有动效约定。菜单打开／关闭延迟属于 [交互行为](interaction.md#触发取消与恢复)，具体数值在模式实现取证时确认。
 
 ```js
 const css = getComputedStyle(document.documentElement);
@@ -72,13 +72,39 @@ const EASE = css.getPropertyValue("--ease").trim();   // 可以直接传给 el.a
 - 打断：新的变化开始时，先结束或取消正在进行的动画，再从当前布局开始新一轮，不叠加。方向没变的动画（仍要离开的元素正在淡出）接着播，不从头重来，否则连续输入时会闪回。
 - 循环动画要让全页暂停停得住：页面自己写的 CSS 循环加 `data-loop`；脚本驱动的循环监听 `ts:motion` 事件，或在每一帧读取 `html[data-motion="paused"]`，同时在 `document.hidden` 时停下。
 
+## 生命周期
+
+[Interaction](interaction.md#async-action) 提交状态时就更新可访问状态、内容与有效操作目标。入场和退出的叠影只作视觉表现，旧副本自叠影出现起退出命中、焦点路径和可访问性树（AX）。错峰中尚不可见的控件不得接收点击，取得焦点时须立即可见。若控件须继续隐藏，显露前将其移出焦点路径和 AX，保留可预测的焦点顺序及可用入口。
+
+完成回调只做当前动效的视觉收尾。反向或新目标到来时，从当前画面和已提交布局接续，取消失效的动画、平滑滚动及延迟回调。同向且仍适用的退出可以播完。过期回调只能清理自身资源。
+
+| 条件 | 动效与静态呈现 |
+| --- | --- |
+| [全页 PauseMotion](components/PauseMotion/README.md) | 沿用 `[data-motion-pause]`、`html[data-motion="paused"]`、`ts:motion` 和 `data-loop`。暂停 CSS 循环及脚本视觉循环，允许一次性入场与终态更新。实时计时按现行规则每秒刷新一次。继续时只恢复仍适用的循环。 |
+| 文档切到后台 | 用 `visibilitychange` 和 `document.hidden` 停止脚本视觉循环与待执行帧。[ThinkingTrace](components/ThinkingTrace/README.md) 与 [ToolCall](components/ToolCall/README.md) 的既有实时计时按每秒一次刷新，业务结果继续更新。回前台先读取当前状态，仅在仍有进行中语义且允许播放时恢复循环，过期入场与已结束任务的循环不补播。 |
+| Reduced Motion | 初始化和运行中均响应 `prefers-reduced-motion`。切换至 `reduce` 立即停止动画、过渡和平滑滚动，提交当前状态的静态画面，导航在有效目标即时定位。计时每秒一次，暂停按钮隐藏。退出 `reduce` 后按文档可见性与用户暂停选择重新判断循环，已完成的过渡不补播。 |
+| 终态、隐藏、卸载 | 任务终态或反馈宿主隐藏时停止其循环。卸载或替换时同时释放帧、计时、动画和订阅，清理临时样式。终态的可读结果与有效焦点不等待动效回调，取消和重试沿用真实状态。 |
+
+静态画面保留真实内容、状态文字、可访问名称、可用操作及稳定尺寸。未知进度可显示静止的状态图形和忙碌文字。已知进度与最终用时直接显示实际值。初始、无脚本以及视口外内容遵循规则 5，回到视口不补播一次性动效。
+
 ## 验收
 
 - `tools/page_check.py` 的四项动效检查：
-  - `motion-reduce`：减弱动效下，加载后没有还在播放的动画、过渡（含 `el.animate()`），也没有平滑滚动。
-  - `motion-readable`：没有减弱动效偏好时，加载并等入场编排结束（1.5 秒）后，没有不透明度（连同祖先）低于 0.2 的文字；`aria-hidden` 里的装饰文字除外。
-  - `motion-pause`：无限循环的动画有全页暂停按钮（`[data-motion-pause]`，或名字含“暂停”的按钮），按下后循环全部停住；脚本持续改动 SVG 或 HTML 属性的（`requestAnimationFrame`、计时器），按下后也要停。状态指示（`.trace-dot`、`.ring-arc`、带 `data-motion-status` 的元素）不要求单独的按钮，但按下后同样要停。没有按钮、脚本却一直在改画面时报 WARN，人工确认。
+  - `motion-reduce`（FAIL）：减弱动效下，加载后没有还在播放的动画、过渡（含 `el.animate()`），也没有平滑滚动。
+  - `motion-readable`（FAIL）：没有减弱动效偏好时，加载并等入场编排结束（1.5 秒）后，没有不透明度（连同祖先）低于 0.2 的文字；`aria-hidden` 里的装饰文字除外。
+  - `motion-pause`（FAIL／WARN）：无限循环的动画有全页暂停按钮（`[data-motion-pause]`，或名字含“暂停”的按钮），按下后循环全部停住；脚本持续改动 SVG 或 HTML 属性的（`requestAnimationFrame`、计时器），按下后也要停。状态指示（`.trace-dot`、`.ring-arc`、带 `data-motion-status` 的元素）不要求单独的按钮，但按下后同样要停。适用的无限动画缺少按钮，或按下后动画或脚本仍在改动画面时报 FAIL。没有按钮且仅观察到脚本持续改动画面时报 WARN，人工确认。
   - `motion-token`（WARN）：过渡和动画的时长不是 `dur` / `dur-drawer` / `dur-loop`，或缓动不是 `ease`（循环可以用 linear）；CSS 和 `el.animate()` 都查。最常见的原因是 `transition` 里漏写了缓动，浏览器会用默认的 ease。
 - 组件预览由 `tools/check_components.py` 跑同样的四项，都按 FAIL 计。Kumo 对照页（`kumo/demo/`）也跑 `page_check.py`，基线 0 FAIL、0 WARN。
 - 画在画布上的循环（canvas、WebGL）脚本检查看不到，要人工确认：暂停按钮能停住它，切到后台也会停。
 - 人工按正常速度把每个过渡看一遍：先后顺序符合规则 2，没有瞬移，没有一闪而过的空白。
+
+### P04-B 验收入口
+
+| 门禁 | 独立取证 |
+| --- | --- |
+| G03 Motion | 保留上面四项检查及原页面 FAIL／WARN 和组件 FAIL 口径。补测运行中切换 Reduced Motion（含正在进行的平滑滚动）、用户暂停和后台的组合、恢复前收到终态、反向打断与卸载。检查叠影的命中、焦点和 AX，以及错峰延迟期间的 Tab 与点击。记录计算样式、动画与调度清理、暂停前后帧及恢复后的实际状态。 |
+| G05 Async Action | 按 [IR-20／IR-22](interaction.md#p04-a-验收入口) 的同一业务与输入轨迹，独立核对运行中到终态、取消、重试、过期回包、未知进度与卸载后的循环清理及静态反馈。四个 Loader 方向 L14／L15／L24／L12 归 IR-14／IR-21，随后各自按 G03、G05、G07 取证。 |
+
+可复现帧采样先锁定浏览器版本、主题、视口、偏好、夹具版本及计算后的 Token，记录触发事件、当时业务与 DOM 状态及动效时间零点。对 CSS／WAAPI 动画暂停并设置 `currentTime`，脚本动效用夹具可控的时钟推进。按实际延迟与时长取起始、关键中间帧、循环边界前后与末帧，记录每帧偏移、截图与可测属性。
+
+另用实际播放覆盖自然结束和取消。记录真实输入打断、可见性切换、终态事件或回调与状态提交的先后及焦点。以实际播放的终态事件或回调核对临时样式、动画和待执行帧的清理。帧定位仅用于验证视觉结果。

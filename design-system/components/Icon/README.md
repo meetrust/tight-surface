@@ -1,41 +1,86 @@
-图标：默认图标库是 Lucide，固定在 1.71.0（ISC 许可）。24×24 网格，描边 2，圆头圆角，颜色 `currentColor`；页面里只用 Lucide，不混用其他图标库。
+# 图标 · Icons
 
-## 两种接入方式
-- **静态页面、Artifact**：内联 sprite。从 `icons/sprite.svg` 复制页面要用的 `<symbol>`，放进 `<body>` 开头一个隐藏的内联 `<svg>`，上面保留一行 `<!-- @license lucide-static v1.71.0 - ISC -->`；画图标写 `<svg class="i" aria-hidden="true"><use href="#i-play"/></svg>`。symbol 里只有形状，描边由 `.i` 统一提供。不在运行时从 CDN 加载图标。
-- **React**：`lucide-react@1.71.0`（精确版本）。根节点包一层 `<LucideProvider className="i">`，每个图标都带上 `.i`，自动套用下面的尺寸和描边。尺寸由 CSS 决定，`size` 属性不生效；不改 `strokeWidth`，不用 `nonScalingStroke`（及其旧名 `absoluteStrokeWidth`）。没有 `aria-label` 的图标，lucide-react 会自动加 `aria-hidden="true"`。
+页面默认只用 Lucide 1.71.0。先让文字说明动作或结果，再用图形帮助识别。需要动效时，先确认静态图标配合文字还缺少什么信息。
 
-## 命名
-sprite 的 id 一律是 `i-` 加 Lucide 图标名，与 lucide-react 组件一一对应：`i-arrow-up-right` 对应 `<ArrowUpRight />`。连线图例的 `i-move-right` 和 `i-move-right-dashed` 是例外：前者裁掉了上下留白，后者是自定义变体，React 页面里也用 sprite 画（`<svg className="i"><use href="#i-move-right" /></svg>`），不用 `<MoveRight />`。需要新图标时，在 lucide.dev 查到名字，从 lucide-static 1.71.0 的 `sprite.svg` 复制同名 symbol，把 id 改成 `i-<名字>`，加进 `icons/sprite.svg`。
+## 接入与映射 · Usage and registry
 
-## 清单
-| id | lucide-react | 用途 |
+Use the local sprite or the pinned React components. The same key has the same meaning in both. Keep the action on the button and hide decorative artwork from assistive technology.
+
+### 两种接入方式
+
+- **静态页面、离线 Artifact** 从[本地精灵图](../../icons/sprite.svg)复制所需的 `<symbol>`，放在 `<body>` 开头同一个隐藏的内联 `<svg>` 中。保留 `<!-- @license lucide-static v1.71.0 - ISC -->` 和完整许可。用 `.i` 提供描边。无需 CDN。
+- **React** 固定 `lucide-react@1.71.0`。按名引入组件，沿用 [Kumo 示例](../../kumo/demo/src/main.tsx)的 `<LucideProvider className="i">` 和场景样式。CSS 可覆盖尺寸属性。保留描边 2，不启用 `nonScalingStroke` 或旧名 `absoluteStrokeWidth`。装饰图标显式隐藏。
+
+以下是同一个“暂停动画”按钮里的内容。沿用按钮的原生激活和已有处理函数。
+
+```html
+<svg class="i" aria-hidden="true"><use href="#i-pause"/></svg>
+<span>暂停动画</span>
+```
+
+```jsx
+<><Pause aria-hidden="true" /><span>暂停动画</span></>
+```
+
+### 命名
+
+清单中的 `id` 是本地语义键。新图形从同版 `lucide-static` 取同名 `symbol`，加 `i-` 前缀并同步登记。两个连线图例沿用本地裁剪与变体，React 也用内联精灵图，不能直接换成 `MoveRight`。
+
+### 清单
+
+[组件预览](preview.html)展示其中 12 项。下拉箭头和帮助图标见 Control 的[原生实现](../../../tools/control-contract/reference/native.mjs)和 [React 实现](../../../tools/control-contract/reference/react-reference.jsx)。两边各用 16px，图标不单独获得焦点。
+
+| id | lucide-react | 用途和静态表达 |
 |---|---|---|
-| `i-play` | `Play` | 视频；暂停后的“继续动画” |
-| `i-pause` | `Pause` | 暂停动画（PauseMotion） |
-| `i-code` | `Code` | 代码仓库 |
+| `i-play` | `Play` | 视频入口，或暂停后提示“继续动画” |
+| `i-pause` | `Pause` | 允许播放时提示“暂停动画” |
+| `i-code` | `Code` | 代码仓库链接 |
 | `i-arrow-up-right` | `ArrowUpRight` | 外链 |
 | `i-arrow-up` | `ArrowUp` | 回到顶部 |
-| `i-menu` | `Menu` | 目录按钮 |
-| `i-chevron-right` | `ChevronRight` | 折叠与展开（展开时旋转 90°） |
-| `i-check` | `Check` | 建议、成功（任务和工具调用的状态改用 StatusRing） |
-| `i-x` | `X` | 误区、失败（任务和工具调用的状态改用 StatusRing） |
-| `i-download` | `Download` | 导出、下载 |
-| `i-move-right` | —（源自 `MoveRight`） | 连线图例：必经前置。viewBox 裁成 24×16，React 里也用 sprite |
-| `i-move-right-dashed` | — | 连线图例：推荐或可选。唯一的自定义变体，在 `move-right` 的基础上把杆改成虚线，React 里也用 sprite |
+| `i-menu` | `Menu` | 打开目录 |
+| `i-chevron-right` | `ChevronRight` | 折叠时向右，展开时向下。无过渡时直接到位 |
+| `i-chevron-down` | `ChevronDown` | 选择器的下拉提示。展开状态由控件表达 |
+| `i-info` | `Info` | 筛选帮助。按钮名称为 `Filter help` |
+| `i-check` | `Check` | 建议或已确认成功 |
+| `i-x` | `X` | 误区或已确认失败 |
+| `i-download` | `Download` | 导出或下载入口 |
+| `i-move-right` | 本地 SVG | 必经前置。`MoveRight` 的 `viewBox` 裁成 24×16 |
+| `i-move-right-dashed` | 本地 SVG | 推荐或可选。仅将上一项的箭杆改为虚线 |
 
-## 尺寸（按场景固定）
-胶囊、紧凑操作按钮 12px（`icon-xs`）· 外链箭头 / 图例 / 卡片角标 13px（`icon-sm`）· 资源链接按钮和操作按钮 15px（`icon-md`）· 目录按钮 16px（`icon-menu`）· 回到顶部 18px（`icon-lg`）· 连线图例 22×14（`icon-edge`）。
+## 状态与动效 · State and motion
 
-## 规则
-- 基础类 `.i`：`width: 1em; height: 1em; vertical-align: -0.14em`，再加 Lucide 的描边样式（`fill: none; stroke: currentColor; stroke-width: 2`，圆头圆角）。具体场景里用上面的尺寸 token 覆盖宽高。
-- 装饰图标加 `aria-hidden="true"`，含义由旁边的文字承担；只有图标的按钮必须有 `aria-label`。
-- 不使用字符图标：☰ ↑ ↗ ▶ ◆ ▍ ✓ ✕ 都换成 Lucide 图标或 CSS 形状。例外：正文里表示流程的“→”和带 `aria-label` 的 ★ 星级。
-- 不用 emoji，不混用其他图标库（Phosphor、Heroicons、Tabler、react-icons 等）。Kumo 组件内部自带的 Phosphor 图标是唯一例外，见“Kumo 适配”。
-- 伪元素里需要图标时（如卡片角标），用同一个 Lucide 图标的 SVG 做 `mask`，`background: currentColor`。data URI 里写 `fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'`，图形与 sprite 一致。
-- 判定列表（误区 / 建议）的标记用 `i-x` / `i-check` 的 `mask`，颜色取 `bad` / `good`，并在每条开头加 `.sr-only` 的“误区：”“建议：”，含义不只靠图标和颜色；Markdown 文档里直接写成文字标签“误区”“建议”。
+Show the next available action. A hover effect cannot confirm a state change. Keep the label, focus and final state usable when motion is reduced or artwork fails to load.
 
-## 从旧图标迁移
-v2.3 及更早的页面带着自己的旧 sprite（16×16 网格，1.7–1.8px 描边），不受这次升级影响。升级时换成新 sprite，再按下表改 `href`：
+### 暂停与继续
+
+[PauseMotion](../PauseMotion/preview.html) 和[报告示例](../../../tools/control-contract/reference/interaction-lab/async/index.html)都从 `html.dataset.motion` 读取页面偏好。报告的 Native DOM 与 React 入口共用[同一段逻辑](../../../tools/control-contract/reference/interaction-lab/async/view.mjs)。
+
+- 允许播放时显示 `i-pause` 和“暂停动画”。按 Enter、空格或点按一次后，页面设置 `data-motion="paused"`，按钮同步变为 `i-play` 和“继续动画”。再次激活会移除该属性，恢复原提示。每次切换通过 `ts:motion` 通知脚本循环。暂停动画不取消报告任务。
+- 保留同一按钮和可见名称，图形缺失时仍能操作。报告示例在系统要求减弱动效时停用动画并隐藏暂停入口。若入口持有焦点，转到日间主题按钮。解除减弱后仍尊重原暂停选择。运行中的指示器离屏或进入后台时挂起，终态或卸载时释放。
+- 操作反馈只取当前尝试的真实结果。失败、取消、未知和过期响应不能显示成功。任务与工具调用沿用 [StatusRing](../StatusRing/README.md) 和[异步状态文字](../../async-action.md)。
+
+### 何时允许动态图标
+
+仅当动效能解释真实变化、能随状态反向或停止，并通过许可、按需加载、双入口和可访问性验证，才可逐项批准。按[动效规范](../../motion.md)复用 `--dur` 和 `--ease`。减弱动效时直接显示静态终态。禁止用悬停代替操作、用装饰循环表示进度或混入另一套运行时。
+
+## 样式与迁移 · Styling and migration
+
+Keep the target independent of the glyph size. Verify contrast, optical alignment and visible focus in both themes and forced colors. Preserve license notices when copying assets.
+
+### 尺寸（按场景固定）
+
+沿用 [Token](../../tokens.css) 和[组件样式](../bundle.css)。胶囊和紧凑操作 12px（`--icon-xs`），外链箭头、图例和卡片角标 13px（`--icon-sm`），资源链接和操作 15px（`--icon-md`），目录 16px（`--icon-menu`），回到顶部 18px（`--icon-lg`），连线图例 22×14（宽度 `--icon-edge`）。
+
+### 规则
+
+- 标准图形采用 24×24 网格。`.i` 宽高 `1em`、`vertical-align: -0.14em`、无填充、`currentColor`、描边 2、圆头圆角。按场景覆盖宽高，检查日夜主题及强制色下的文字、光学中心、焦点环和相邻命中。图形尺寸不能代替控件的可操作面积。
+- 装饰图标加 `aria-hidden="true"`，名称由按钮文字提供。纯图标按钮要有准确的 `aria-label`。保持禁用语义，不给图形加第二个点击入口。
+- 不用 emoji、字符图标或其他图标库。正文的流程箭头和带 `aria-label` 的星级可保留。仅 [Kumo 组件内部](../../kumo.md)自带的 Phosphor 例外。
+- 伪元素用同一图形作 `mask`，背景取 `currentColor`。数据 URI 保留无填充、黑色描边、线宽 2、圆头圆角。误区和建议分别用 `i-x`、`i-check`，配 `--bad`、`--good` 和 `.sr-only` 文字。Markdown 中直接写“误区”“建议”。
+
+### 从旧图标迁移
+
+v2.3 及以前页面的旧精灵图使用 16×16 网格和 1.7–1.8px 描边。升级时一起替换精灵图和伪元素的 `mask`，再按下表更新 `href`。
 
 | 旧 id | 新 id |
 |---|---|
@@ -46,7 +91,6 @@ v2.3 及更早的页面带着自己的旧 sprite（16×16 网格，1.7–1.8px �
 | `i-to` | `i-move-right` |
 | `i-to-opt` | `i-move-right-dashed` |
 
-伪元素里的 `mask` 也要换成 Lucide 的图形。
+### 许可
 
-## 许可
-Lucide 采用 ISC 许可，其中 `arrow-up`、`arrow-up-right`、`check`、`chevron-right`、`code`、`download`、`x` 源自 Feather（MIT）。完整声明在 `icons/LICENSE-lucide.txt`。
+Lucide 1.71.0 使用 ISC 许可。清单中的 `arrow-up`、`arrow-up-right`、`check`、`chevron-down`、`chevron-right`、`code`、`download`、`info`、`x` 另含 Feather 的 MIT 声明。分发时保留[完整版权与许可](../../icons/LICENSE-lucide.txt)。

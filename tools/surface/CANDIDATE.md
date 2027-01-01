@@ -12,6 +12,20 @@ The `v2.8.0` Git tag marks the formal release. The P2 Green commit below pins th
 | Raw engine output schema | 2 |
 | Strict CLI envelope schema | 1 |
 
+## TS-P03 candidate Surface identity
+
+| Source | Engine | Rule set | Fixture set | Raw schema | Strict CLI envelope |
+| --- | --- | --- | --- | --- | --- |
+| Accepted Content rc.2 parent `38a94ce8a3eb84ff973d32116dc20b8af2a68be8` | 1.1.0 | 3 | 3 | 2 | 1 |
+| Initial TS-P03 candidate `7336f00eff355140de9ac33ca9537e973afceede` | 1.1.1 | 3 | 4 | 2 | 1 |
+| TS-P03 remediation candidate | 1.1.2 | 4 | 4 | 2 | 1 |
+
+Rule set 4 identifies the TS-UP-01 change. Sequentially focusable native editing hosts, including eligible hosts without a `tabindex`, now participate in the existing 5px focus-clearance rule. An old input with a newly eligible host can produce a focus-clearance finding at a gap of 5 CSS px or less. When adopting an approved candidate, pin its engine and manifest hashes with rule set 4 and fixture set 4, then recheck actual Tab focus and adjacent spacing for affected editing hosts. Existing readers can continue using raw schema 2 and strict CLI envelope 1.
+
+The 187 v2.8.0 fixture inputs, hand-written expectations and Golden entries remain the historical reference. Fixture set 4 adds the existing TS-UP-01 cases. The remediation retains the exact fixture and Golden bytes from the initial TS-P03 candidate.
+
+Run `python3 tools/surface_focus_input_test.py --browser chromium --out ./focus-chromium` and the matching `--browser webkit` command to capture trusted Tab events, the rendered focus outline, raw strict results and the historical contrast against explicit `tabindex="0"`. Pass `--engine-root /path/to/approved-v2.8.0-checkout` for the expected historical regression failure.
+
 ## Fixed source
 
 | Reference | Commit |

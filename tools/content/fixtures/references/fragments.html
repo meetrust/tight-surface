@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<meta charset="utf-8">
+<title>Same-document fragments</title>
+<style>
+  :root { color-scheme: light; background: white; color: #24292f; }
+  :root[data-theme="night"] { color-scheme: dark; background: #101417; color: #ecf1f5; }
+</style>
+<script>
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (theme === "night" || theme === "day") document.documentElement.dataset.theme = theme;
+</script>
+<main>
+  <div id="valid">
+    <a href="#target">Existing target</a>
+    <a href="#%E8%AF%BE%E7%A8%8B">Encoded literal</a>
+    <a href="#run%2F2026%3Fpart%3D1">Encoded ID with punctuation</a>
+    <a href="#hidden-target">Hidden target</a>
+    <a href="#conditional-details">Present in closed details</a>
+    <a href="#legacy-name">Legacy anchor name</a>
+    <a href="#TOP">Implicit document top</a>
+    <a href="#literal%20">Literal percent match before decoding</a>
+    <a href="#bad%AB">UTF-8 replacement on decoded fragment</a>
+    <a href="#query+fragment">Plus remains literal in fragments</a>
+  </div>
+  <div id="missing"><a href="#missing-section">Read the next section</a></div>
+  <div id="dynamic">
+    <button id="run-calculation" type="button">Run calculation</button>
+    <a href="#expanded-result">Read the computed result</a>
+  </div>
+  <div id="insufficient"><a href="#user-details">User details</a></div>
+  <div id="non-fragment">
+    <a href="#">Placeholder check owns this</a>
+    <a href="other.html#other-target">Different document</a>
+    <a href="?q=example#other-target">Different query</a>
+    <a href="https://example.invalid/#external">External</a>
+  </div>
+  <div id="text-directive"><a href="#:~:text=Existing">Text directive</a></div>
+  <div id="with-text-directive"><a href="#target:~:text=Existing">Element plus text directive</a></div>
+  <div id="duplicates"><span id="collision">First occurrence in scope</span><a href="#collision">Navigable, but ID is duplicated</a></div>
+  <span id="collision" hidden>Second occurrence outside scope</span>
+  <div id="target">Existing target</div>
+  <div id="课程">课程</div>
+  <div id="run/2026?part=1">Run identity</div>
+  <div id="hidden-target" hidden>Hidden target</div>
+  <details><summary>Conditional details</summary><div id="conditional-details">Conditionally visible</div></details>
+  <a name="legacy-name">Named anchor</a>
+  <div id="literal%20">Literal percent match</div>
+  <span id="bad�">Replacement scalar</span>
+  <span id="query+fragment">Literal plus sign</span>
+  <div id="missing-conditional"><a href="#template-only">Target absent from the document tree</a></div>
+  <template><div id="template-only">Conditionally constructed content</div></template>
+</main>
+<script>
+  function renderResult() {
+    if (document.getElementById("expanded-result")) return;
+    const output = document.createElement("output");
+    output.id = "expanded-result";
+    output.value = "42";
+    document.getElementById("dynamic").append(output);
+  }
+  document.getElementById("run-calculation").addEventListener("click", renderResult);
+  if (new URLSearchParams(location.search).get("state") === "expanded") renderResult();
+</script>
+</html>

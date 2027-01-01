@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交互速查 · Tight Surface</title>
+  <link rel="license" href="../../../../../LICENSE?no-inline">
+  <link rel="license" href="../../../../../LICENSE-DOCS.md?no-inline">
+  <link rel="license" href="../../../../../design-system/icons/LICENSE-lucide.txt?no-inline">
+  <link rel="stylesheet" href="../../reference.css">
+  <link rel="stylesheet" href="./guide.css">
+  <script type="module" src="./entry.mjs"></script>
+</head>
+<body>
+  <!-- @license lucide-static v1.71.0 - ISC -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  </svg>
+  <main class="ref guide">
+    <header>
+      <div>
+        <div class="eyebrow" lang="en">Tight Surface</div>
+        <h1>交互速查</h1>
+      </div>
+      <button class="act" type="button" id="day" aria-pressed="false" hidden>日间主题</button>
+    </header>
+    <div id="catalog">
+      <nav id="chapters" aria-label="按体系阅读">
+        <a href="#IR-01" lang="en">Pointer</a>
+        <a href="#IR-06" lang="en">Scroll</a>
+        <a href="#IR-11" lang="en">Semantic Icon Motion</a>
+        <a href="#IR-15" lang="en">Spatial</a>
+        <a href="#IR-20" lang="en">State</a>
+        <a href="#IR-24" lang="en">Information</a>
+      </nav>
+      <div id="filters" data-ts-surface="panel" hidden>
+        <label for="query">搜索编号或中英文名称</label>
+        <div class="tools">
+          <input type="search" id="query" placeholder="如重排或 IR-15">
+          <button type="button" class="act" id="clear">清除筛选</button>
+          <button type="button" class="act" id="directory" aria-controls="families" aria-expanded="false">
+            <!-- Lucide Menu → X, 24 × 24 -->
+            <svg class="ref-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+            分类目录
+          </button>
+        </div>
+        <fieldset id="families" hidden><legend>交互体系</legend></fieldset>
+      </div>
+      <section id="results" data-ts-surface="panel" aria-label="搜索结果" hidden>
+        <div class="result-head">
+          <div role="status" aria-atomic="true">
+            <span id="total" class="sr-only"></span>
+            <span aria-hidden="true">显示 <span class="roll"></span> / <span id="size"></span> 项</span>
+          </div>
+          <span id="current"></span>
+        </div>
+        <div id="rows">
+          <ul data-ts-role="control-list"></ul>
+          <p id="empty" hidden>没有匹配的交互。请更换关键词或清除筛选。</p>
+        </div>
+      </section>
+    </div>
+    <div id="reading" data-ts-gap="sp-5">
+      <a id="back" href="#catalog">返回列表</a>
+      <div class="seg" role="tablist" aria-label="条目视图" hidden>
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" id="usage" role="tab" aria-selected="true">用法</button>
+        <button type="button" id="checks" role="tab" aria-selected="false" tabindex="-1">验收</button>
+      </div>
+      <article data-ts-surface="panel">
+        <h2 id="IR-01" tabindex="-1"><code>IR-01</code> <span>悬停反馈</span> <small lang="en">Hover Feedback</small></h2>
+        <p class="family" lang="en">Pointer</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>提示鼠标用户哪些名称可以打开。</p>
+          <p>用于有明确去向的链接。仅在精确指针支持悬停且当前输入是鼠标时，以 <code>--lift</code> 抬升内层，描边变为链接色。不要给静态标题加反馈。</p>
+          <p>用 <code>--dur</code> 和 <code>--ease</code> 回落。键盘显示焦点环，触屏一次激活，减弱动效时只变描边。</p>
+          <p>接入位置 <code>guide.css · .entry</code></p>
+          <p><strong>提示词</strong>给结果链接加鼠标反馈。保持外框不动，移动内部标题，并检查触屏和键盘能否直接打开。</p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>离开链接时看文字是否回到原位，再用触屏轻点一次进入详情。相邻行和链接的命中框应始终不动。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>直接抬升链接会让边缘的指针反复进出。只靠悬停显示入口还会挡住触屏用户。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-02" tabindex="-1"><code>IR-02</code> <span>按压反馈</span> <small lang="en">Press Feedback</small></h2>
+        <p class="family" lang="en">Pointer</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>在按住操作按钮时表明输入已收到。</p>
+          <p>接入位置 <code>async/press.mjs · bindPress</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>按住按钮，拖到外面释放，再正常点击一次，只有最后一次应提交。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>按下就显示成功。输入被取消时，任务可能从未开始。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-03" tabindex="-1"><code>IR-03</code> <span>聚焦反馈</span> <small lang="en">Focus Feedback</small></h2>
+        <p class="family" lang="en">Pointer</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>让键盘用户随时看清下一次操作会落在哪里。</p>
+          <p>接入位置 <code>scroll.html · .reading-nav</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>在吸顶栏下连续按 Tab 和 Shift+Tab，确认整圈焦点线可见且目标没有被挡住。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>只改变鼠标悬停色，键盘移动后看不到当前位置。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-04" tabindex="-1"><code>IR-04</code> <span>智能下拉菜单</span> <small lang="en">Intelligent Dropdown</small></h2>
+        <p class="family" lang="en">Pointer</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>用 Safe Triangle / Safe Polygon 保护斜向移入子菜单的指针路径。</p>
+          <p>接入位置 <code>menu-hover.mjs · bindMenuHover</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>从父项斜向移至翻转后的子菜单，再按 Esc，确认菜单关闭且焦点回到有效入口。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>按固定朝向计算安全区，菜单靠近窗口边缘翻转后会误关。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-05" tabindex="-1"><code>IR-05</code> <span>意图驱动控件呈现</span> <small lang="en">Intent-based Disclosure</small></h2>
+        <p class="family" lang="en">Pointer</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>在聚焦或悬停时呈现行内次要操作，保留明确的触屏入口。</p>
+          <p>接入位置 <code>disclosure.mjs · bindDisclosure</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>用键盘进入笔记行，确认次要操作可见。收起后再按 Tab，应跳过隐藏操作。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>把停止任务藏到悬停区，或只把按钮的透明度设为零。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-06" tabindex="-1"><code>IR-06</code> <span>吸顶导航</span> <small lang="en">Sticky Navigation</small></h2>
+        <p class="family" lang="en">Scroll</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>在长文中保留可用的章节入口。</p>
+          <p>接入位置 <code>scroll.html · .reading-nav</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>在窄屏打开末段锚点，检查标题和第一个焦点目标都露在吸顶栏下方。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>固定导航后仍把目标顶边对齐视口顶端。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-07" tabindex="-1"><code>IR-07</code> <span>平滑滚动</span> <small lang="en">Smooth Scroll</small></h2>
+        <p class="family" lang="en">Scroll</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>在章节间定位时保留方向感，并允许用户随时接管。</p>
+          <p>接入位置 <code>scroll.mjs · bindReading</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>点选远处章节，在滚动中转动滚轮，确认页面不再被拉回旧目标。减弱动效时应立即定位。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>锁住滚轮，强求浏览器在指定毫秒内到达。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-08" tabindex="-1"><code>IR-08</code> <span>滚动定位</span> <small lang="en">Scroll Spy</small></h2>
+        <p class="family" lang="en">Scroll</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>让目录指明当前正在阅读的章节。</p>
+          <p>接入位置 <code>scroll.mjs · bindReading</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>连续越过一长一短两节并到达页尾，核对当前标记唯一，焦点没有被目录抢走。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>只按最后一次点击高亮，手动滚动后仍标记原章节。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-09" tabindex="-1"><code>IR-09</code> <span>返回顶部</span> <small lang="en">Back to Top</small></h2>
+        <p class="family" lang="en">Scroll</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>让读完长文的人快速回到开头继续操作。</p>
+          <p>接入位置 <code>scroll.html · #back-to-top</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>用键盘返回顶部，确认入口收起后下一次 Tab 能到达开头的可见控件。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>固定按钮遮住正文链接，或回顶后焦点仍留在隐藏按钮上。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-10" tabindex="-1"><code>IR-10</code> <span>滚动渐显</span> <small lang="en">Scroll Reveal</small></h2>
+        <p class="family" lang="en">Scroll</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>为已在视口内的非关键引导图提供一次有限入场。</p>
+          <p>接入位置 <code>reveal.html · [data-reading-guide]</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>直接打开后段，向上滚回引导图，确认没有补播。禁用脚本后正文和操作仍应可见。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>先把所有正文设为透明，等观察器触发才允许阅读。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-11" tabindex="-1"><code>IR-11</code> <span>交互式图标</span> <small lang="en">Interactive Icons</small></h2>
+        <p class="family" lang="en">Semantic Icon Motion</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>用箭头的方向说明下方是否已有展开内容。</p>
+          <p>适合有文字名称的披露控件。用本地 Lucide ChevronRight，按原生 <code>open</code> 状态从右转到下。不要把箭头做成第二个按钮。</p>
+          <p>旋转使用 <code>--dur</code> 和 <code>--ease</code>。鼠标、键盘和轻点都激活同一个摘要。减弱动效时直接显示终点，图形对辅助技术隐藏。</p>
+          <p>接入位置 <code>guide.css · summary .ref-glyph</code></p>
+          <p><strong>提示词</strong>让摘要的箭头跟随展开状态转动。快速反向后逐一核对方向、名称和内容。</p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>用空格展开“常见误用”，检查箭头转向下方并停止。再轻点收起，确认只反转一次。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>让箭头一直摆动，或让图标和文字分别触发同一个开关。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-12" tabindex="-1"><code>IR-12</code> <span>形态转换图标</span> <small lang="en">Morphing Icons</small></h2>
+        <p class="family" lang="en">Semantic Icon Motion</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>用菜单与关闭图形的转换表示分类目录当前能执行的动作。</p>
+          <p>适合一对可逆状态。目录关闭时显示 Lucide Menu，打开时将外侧两笔平移、旋转到 X 的端点并淡去中线。不同含义的操作不要共用这个开关。</p>
+          <p>用 <code>aria-expanded</code> 同步驱动目录和图形。沿用 <code>--dur</code>、<code>--ease</code> 与 24 格网格。用回车或轻点反向，减弱动效时立即换形。</p>
+          <p>接入位置 <code>guide.css · #directory</code></p>
+          <p><strong>提示词</strong>让分类开关保留文字和命中框。测量起点、中间笔画和终点，确认快速反向后方向正确。</p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>连续开、关、再开，核对上下两笔在中途移动，终点交叉，目录可见且按钮尺寸不变。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>只替换图形并改变颜色，或等旧动画结束后才更新展开状态。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-13" tabindex="-1"><code>IR-13</code> <span>操作反馈图标</span> <small lang="en">Action Feedback Icons</small></h2>
+        <p class="family" lang="en">Semantic Icon Motion</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>把真实完成、失败或取消的结果配上可辨识的标记。</p>
+          <p>接入位置 <code>async/view.mjs · bindReport</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>先触发报告错误，再修正输入重试，确认仅当前尝试成功后才出现成功图标和对应文字。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>刚发出请求就显示对勾，失败后仍保留旧对勾。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-14" tabindex="-1"><code>IR-14</code> <span>任务状态图标</span> <small lang="en">Progress Icons</small></h2>
+        <p class="family" lang="en">Semantic Icon Motion</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>区分尚无可用进度的等待与已有确定进度的执行。</p>
+          <p>接入位置 <code>async/index.html · #progress</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>从等待切到已知进度，核对图形、数值和可访问值。取消确认后检查循环已停止。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>用固定时长的动画编造完成百分比。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-15" tabindex="-1"><code>IR-15</code> <span>布局重排</span> <small lang="en">Layout Reflow</small></h2>
+        <p class="family" lang="en">Spatial</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>筛选或排序后，让人能追踪仍在列表里的同一条记录。</p>
+          <p>用于新旧结果有交集的列表。按稳定 ID 记下当前矩形，提交真实结果，先淡出旧影，再把留存行从原位置移到新位置，最后让新行从触发点附近依次进入。没有位移就跳过移动。</p>
+          <p>每段用 <code>--dur</code>、<code>--ease</code>。按 <code>--enter-shift</code> 和 <code>--enter-opacity</code> 入场，错峰取 <code>--stagger</code>，总延迟不超过 <code>--stagger-max</code>。连续输入从当前画面接续。旧影不能点按或获得焦点。减弱动效时直接排好。</p>
+          <p>接入位置 <code>motion.mjs · reflow</code></p>
+          <p><strong>提示词</strong>按 IR 编号保留链接节点。连续缩小再放宽筛选，核对键盘焦点、触屏命中和详情始终指向同一编号。</p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>搜索 Transition，在行移动时点开 IR-16，核对标题和链接。返回后选择 Spatial，再选全部，确认原有三行保持原位，查询不变。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>按数组下标复用行。筛掉前几项后，原来的焦点可能打开另一条记录。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-16" tabindex="-1"><code>IR-16</code> <span>共享元素过渡</span> <small lang="en">Shared Element Transition</small></h2>
+        <p class="family" lang="en">Spatial</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>用同一块选中底色连接两个互斥标签的位置。</p>
+          <p>适合“用法”和“验收”这样的单选视图。保留一个装饰底块，实测选中项位置与尺寸。不要把不同对象伪装成同一个共享元素。</p>
+          <p>用 <code>--dur</code>、<code>--ease</code> 平移。轻点、左右方向键、Home 和 End 都同步切换。仅选中项参与 Tab。缩放、换行和减弱动效时直接对齐，强制色以系统选中色标记。</p>
+          <p>接入位置 <code>guide.mjs · place</code></p>
+          <p><strong>提示词</strong>在两个标签下放同一块不接收点击的底色，测量快速反向与换行后的选中位置。</p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>用方向键往返切换，再缩窄容器使标签换行，检查底块只保留一份，边界与选中项对齐。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>为两个位置各复制一个可点击标签，或让底块挡住点击。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-17" tabindex="-1"><code>IR-17</code> <span>面板过渡</span> <small lang="en">Panel Transition</small></h2>
+        <p class="family" lang="en">Spatial</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>让辅助面板的展开和退出保留原任务的位置。</p>
+          <p>接入位置 <code>panel.mjs · bindPanel</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>从宽屏切到窄屏，再按 Esc，确认草稿保留、滚动解锁，焦点回到有效入口。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>把常驻旁栏当作模态窗口，阻止用户访问页面其余部分。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-18" tabindex="-1"><code>IR-18</code> <span>折叠展开</span> <small lang="en">Disclosure Motion</small></h2>
+        <p class="family" lang="en">Spatial</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>按需展开补充说明，并保持可见内容与键盘路径一致。</p>
+          <p>适合常见误用和补充解释。把标题放进 <code>summary</code>，由 <code>details</code> 管理展开语义。不要折叠必读的错误或安全提示。</p>
+          <p>回车、空格或轻点都可反向切换。内容按自然高度折行，用 <code>--dur</code> 和 <code>--ease</code> 收放。减弱动效或浏览器不支持过渡时保留原生开合。</p>
+          <p>接入位置 <code>index.html · details</code></p>
+          <p><strong>提示词</strong>用原生披露控件收放一段带链接的长文。分别验证焦点、可见性和快速反向，单独核对箭头。</p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>展开后按 Tab 到达内部链接。收起再按 Tab，确认不进入隐藏区域。窄屏检查最后一行完整可读。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>用固定高度裁掉长文，或只隐藏文字却让内部链接继续接收焦点。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-19" tabindex="-1"><code>IR-19</code> <span>视图过渡</span> <small lang="en">View Transition</small></h2>
+        <p class="family" lang="en">Spatial</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>让读者从列表进入详情并带着原来的筛选条件返回。</p>
+          <p>适合有明确来路的列表和详情。使用带编号的真实片段链接。只让新内容进入，前进从右、后退从左。直接打开时没有来路，无需播放。</p>
+          <p>用 <code>--enter-shift</code>、<code>--enter-opacity</code>、<code>--dur</code> 和 <code>--ease</code>。轻点或回车后定位标题，返回时优先聚焦原链接。减弱动效即时切换，无脚本按锚点阅读。</p>
+          <p>接入位置 <code>guide.mjs · showView</code></p>
+          <p><strong>提示词</strong>保留浏览器历史与修饰键打开方式。验证连续前进、后退和直达时只有当前视图可以操作。</p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>筛选 Spatial，打开 IR-15 后用浏览器后退再前进。核对进入方向、条目、查询和焦点，再用新标签页直达同一链接。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>让导航等待动画结束，或拿选中底块的位移当作页面内容的过渡。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-20" tabindex="-1"><code>IR-20</code> <span>状态转换</span> <small lang="en">State Transition</small></h2>
+        <p class="family" lang="en">State</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>让等待、执行、成功、失败、取消与重试反映真实任务进展。</p>
+          <p>接入位置 <code>async/action.mjs · createAction</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>取消一次报告再发起新尝试，核对旧响应不会把新结果改回取消状态。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>把动画结束或回执迟到当成任务成功。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-21" tabindex="-1"><code>IR-21</code> <span>加载过渡</span> <small lang="en">Loading Transition</small></h2>
+        <p class="family" lang="en">State</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>在新结果尚未就绪时保留仍有用的正文并说明归属。</p>
+          <p>接入位置 <code>async/view.mjs · bindReport</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>已有报告时更改输入并再次生成，确认旧报告注明来源，新结果可用即替换。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>为了播完加载图形，故意延迟已经可读的结果。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-22" tabindex="-1"><code>IR-22</code> <span>操作确认</span> <small lang="en">Action Confirmation</small></h2>
+        <p class="family" lang="en">State</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>让用户知道操作的真实结果和下一步可以做什么。</p>
+          <p>接入位置 <code>async/index.html · #message</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>用键盘提交无效输入并修正，核对错误说明可达，每个终态只通知一次。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>同时弹出多个相同提示，或只用颜色区别成败。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-23" tabindex="-1"><code>IR-23</code> <span>数值过渡</span> <small lang="en">Number Transition</small></h2>
+        <p class="family" lang="en">State</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>让读者看出筛选结果的数量变化，同时保留准确读数。</p>
+          <p>适合低频更新的计数。从右侧的个位逐位对齐，数位只在值改变时纵向滚动，新增位直接显示。实时连续更新不要排队播放。</p>
+          <p>从实际条目数派生读数，用等宽数字和固定宽度保留单位位置。键盘输入和轻点筛选共用 <code>--dur</code>、<code>--ease</code>。高频或减弱动效时直接更新，状态区只提供完整真值。</p>
+          <p>接入位置 <code>motion.mjs · count</code></p>
+          <p><strong>提示词</strong>显示筛选后的准确数量。检查首屏、增减位、快速输入和清零，确保单位不移位且读屏只取得一个结果。</p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>从 25 项切到 5 项，个位应保持不动。再从 5 项切到 3 项，仅个位滚动。连续输入后核对读数、分母与结果列表。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>首次从零数起，或把每一帧都放进播报区，造成读数和真实结果不一致。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-24" tabindex="-1"><code>IR-24</code> <span>焦点与上下文</span> <small lang="en">Focus + Context</small></h2>
+        <p class="family" lang="en">Information</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>突出当前对象及其关系，同时保留周围结构。</p>
+          <p>接入位置 <code>context.mjs · bindContext</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>用键盘聚焦一个节点，检查相邻连线和标签仍清晰。轻点进入详情后不应残留淡出。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>同时降低父层和子层的透明度，连相关对象也变暗。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+      <article data-ts-surface="panel">
+        <h2 id="IR-25" tabindex="-1"><code>IR-25</code> <span>交互式数据可视化</span> <small lang="en">Interactive Data Visualization</small></h2>
+        <p class="family" lang="en">Information</p>
+        <div class="usage">
+          <h3>用法</h3>
+          <p>借助图例、筛选和详情理解真实数据之间的关系。</p>
+          <p>接入位置 <code>chart.mjs · bindChart</code></p>
+        </div>
+        <div class="checks"><h3>验收</h3><p>关闭脚本后用源表复核一个数值，再用键盘和轻点选中同一对象，核对两次详情一致。</p></div>
+        <details>
+          <summary><svg class="ref-glyph" aria-hidden="true"><use href="#i-chevron-right"/></svg>常见误用</summary>
+          <div><p>让关键数值只能通过鼠标悬停读取。</p><a href="#catalog">返回列表</a></div>
+        </details>
+      </article>
+    </div>
+    <footer>收录范围以交互注册表为准。检索结果不代表验收结论。<br>内容核对于 2026-12-26 · Tight Surface Interaction Lab</footer>
+  </main>
+  <div id="guide-react"></div>
+</body>
+</html>

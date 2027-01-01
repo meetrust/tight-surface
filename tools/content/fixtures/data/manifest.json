@@ -1,0 +1,230 @@
+[
+  {
+    "id": "declared-course-inventory",
+    "file": "compare.html",
+    "widths": [
+      320,
+      1440
+    ],
+    "checks": [
+      {
+        "id": "CC-DATA-01",
+        "selector": "#matching",
+        "region": "matching",
+        "component": "CourseInventory",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "stanford-reference-courses",
+            "path": "courses.json",
+            "sha256": "b7f31229d02978578a4cb36e9e367349a556a9882e1dc9b09a025d21b2233f6d"
+          },
+          "basis": "unique published course IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          },
+          "rows": {
+            "selector": "li[data-course]",
+            "id_attribute": "data-course",
+            "fields": [
+              {
+                "key": "name",
+                "selector": "span",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#drift",
+        "region": "drift",
+        "component": "CourseInventory",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "stanford-reference-courses",
+            "path": "courses.json",
+            "sha256": "b7f31229d02978578a4cb36e9e367349a556a9882e1dc9b09a025d21b2233f6d"
+          },
+          "basis": "unique published course IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          },
+          "rows": {
+            "selector": "li[data-course]",
+            "id_attribute": "data-course",
+            "fields": [
+              {
+                "key": "name",
+                "selector": "span",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#field-drift",
+        "region": "field-drift",
+        "component": "CourseInventory",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "stanford-reference-courses",
+            "path": "courses.json",
+            "sha256": "b7f31229d02978578a4cb36e9e367349a556a9882e1dc9b09a025d21b2233f6d"
+          },
+          "basis": "unique published course IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          },
+          "rows": {
+            "selector": "li[data-course]",
+            "id_attribute": "data-course",
+            "fields": [
+              {
+                "key": "name",
+                "selector": "span",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#empty",
+        "region": "empty",
+        "component": "CourseInventory",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "empty-reference",
+            "path": "empty.json",
+            "sha256": "81dcf184dc773cf4e2e08dd88b2e68b04584b983e8503a8fec5c4ee8a61eba65"
+          },
+          "basis": "unique published course IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          },
+          "rows": {
+            "selector": "li[data-course]",
+            "id_attribute": "data-course",
+            "fields": [
+              {
+                "key": "name",
+                "selector": "span",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#incomplete",
+        "region": "incomplete",
+        "component": "CourseInventory",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "stanford-reference-courses",
+            "path": "courses.json",
+            "sha256": "b7f31229d02978578a4cb36e9e367349a556a9882e1dc9b09a025d21b2233f6d"
+          },
+          "basis": "unique published course IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          }
+        },
+        "status": "NOT_TESTED"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#matching",
+        "region": "external",
+        "component": "CourseInventory",
+        "options": {
+          "source": {
+            "kind": "external",
+            "id": "official-course-list",
+            "uri": "https://example.invalid/course-list",
+            "as_of": "2026-12-06"
+          },
+          "basis": "unique published course IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          },
+          "rows": {
+            "selector": "li[data-course]",
+            "id_attribute": "data-course",
+            "fields": [
+              {
+                "key": "name",
+                "selector": "span",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "status": "NOT_TESTED"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#matching",
+        "region": "invalid-source",
+        "component": "CourseInventory",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "stanford-reference-courses",
+            "path": "courses.json",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "basis": "unique published course IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          },
+          "rows": {
+            "selector": "li[data-course]",
+            "id_attribute": "data-course",
+            "fields": [
+              {
+                "key": "name",
+                "selector": "span",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "status": "ERROR"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#closed",
+        "region": "closed-disclosure",
+        "component": "CourseInventory",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "stanford-reference-courses",
+            "path": "courses.json",
+            "sha256": "b7f31229d02978578a4cb36e9e367349a556a9882e1dc9b09a025d21b2233f6d"
+          },
+          "basis": "unique published course IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          }
+        },
+        "status": "NOT_TESTED"
+      }
+    ]
+  }
+]

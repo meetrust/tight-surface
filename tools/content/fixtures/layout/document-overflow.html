@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document overflow</title>
+<script>
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (theme === "night" || theme === "day") document.documentElement.dataset.theme = theme;
+</script>
+<style>
+  :root { color-scheme: dark; background: #141414; color: #eee; font: 16px/1.5 system-ui; }
+  :root[data-theme="day"] { color-scheme: light; background: #faf8f3; color: #202020; }
+  body { margin: 20px; }
+  .measure { width: 385px; }
+</style>
+<main>
+<h1>Reflow at desktop width only</h1>
+<p class="measure">A fixed-width content box cannot fit narrow screens.</p>
+</main>
+</html>

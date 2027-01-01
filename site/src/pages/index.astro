@@ -1,0 +1,146 @@
+---
+import Layout from '../components/Layout.astro';
+import Code from '../components/Code.astro';
+import Measure from '../components/Measure';
+import Loaders from '../components/Loaders.astro';
+import Gallery from '../components/Gallery.astro';
+import Icon from '../components/Icon.astro';
+import opening from '../opening.js?raw';
+import { base, pages } from '../nav';
+
+const instruction = `$tight-surface-ui 请用原生 HTML 和 CSS
+在项目根新建 weekly.html。
+把“本周进展”和“下周安排”
+放在两个独立面板中，
+用 sp-5 设置垂直间距，再检查实距。`;
+const plates = [
+  ['skill', 'typewriter', '智能体技能', 'Agent Skill'],
+  ['compare', 'stairs', '设计语言', 'Design Language'],
+  ['motion', 'spiral', '交互与动效', 'Interaction & Motion'],
+  ['agent', 'crane', '智能体界面', 'Agent UI Patterns'],
+];
+const steps = [
+  ['open-preview', '预览制品', '查看报告原文', '预览可选。保留 v1 原版，可直接启动检查。'],
+  ['scope', '人工授权', '查看授权范围', '启动检查后可允许或拒绝。执行前可撤回。'],
+  ['start', '执行检查', '查看执行条件', '先启动检查并允许本次，再执行检查。只对当前版本有效。'],
+  ['expected', '核对证据', '对照文件摘要', '允许并执行后，对照字节数和 SHA-256。'],
+  ['switch', '失败恢复', '尝试换版重试', '改动版核对失败后，换回原版并重新授权。'],
+  ['owner', '审查与接收', '查看接收条件', '原版匹配后看完 R1 合成回放，才能决定是否接收。'],
+];
+---
+<Layout title="概览" description="用 Tight Surface 让编程助手按同一套规则生成和检查界面。复制指令、测量间距、试播动效并查看授权流程。">
+  <main id="top" class="home" tabindex="-1">
+    <script is:inline set:html={opening}></script>
+    <div class="cover">
+      <div class="landscape">
+        {['night','day'].map(mode =>
+          <picture class={mode}>
+            <source media="(max-width: 760px)" srcset={base + '/art/'+mode+'-small.webp'} width="940" height="940" />
+            <img src={base + '/art/'+mode+'.webp'} width="1670" height="940" alt="" loading="lazy" fetchpriority="high" />
+          </picture>)}
+      </div>
+      <div class="wrap">
+        <a class="edition" href={base + '/adoption/#versions'}>开源设计语言 <span>Skill 3.0.0</span></a>
+        <h1 lang="en"><span>Tight</span> <span>Surface<i aria-hidden="true">.</i></span></h1>
+        <p class="motto">让 AI 写的界面，有分寸。</p>
+        <p class="purpose">用 Agent 生成界面，按契约检查与修复。</p>
+        <div class="actions">
+          <a class="btn primary" href={base + '/start/#trial'}>安装 Skill <Icon name="move-right" /></a>
+          <a class="btn" href="#compare">试试空间标尺 <Icon name="chevron-down" /></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap atlas">
+      <div class="guide-label">设计图册<span lang="en">FIELD GUIDE</span></div>
+      <nav class="plates" id="plates" tabindex="-1" aria-label="选择设计主题">
+        {plates.map(([id, image, name, en], i) =>
+          <a href={'#'+id} aria-controls={id}>
+            <img src={base + '/art/'+image+'.webp'} width="672" height="448" alt="" loading="lazy" />
+            <span>{name}<small lang="en">{en}</small></span><b aria-hidden="true">0{i+1}</b>
+          </a>)}
+      </nav>
+      <div class="showcases">
+        <section class="showcase skill" id="skill" tabindex="-1" data-ts-surface="card">
+          <header><span>01 · Agent Skill <a class="switch-plate act" href="#plates">换册</a></span><h2>把周报交给编程助手</h2></header>
+          <div class="stage prompt">
+            <Code wrap title="周报指令" code={instruction} />
+            <div class="output"><Icon name="code" /> weekly.html <span>生成示意</span></div>
+          </div>
+          <p>装好 Skill，在新任务中发送指令。先确认项目里没有 weekly.html。复制受限时选中原文，按 ⌘ C 或 Ctrl + C。</p>
+          <div class="actions">
+            <a class="act primary" href={base + '/start/#discover'}>调用指南 <Icon name="move-right" /></a>
+            <a class="deeper" href={base + '/start/#trial'}>安装与升级 <Icon name="chevron-right" /></a>
+          </div>
+        </section>
+
+        <section class="showcase measure" id="compare" tabindex="-1" data-ts-surface="card">
+          <header><span>02 · Design Language <a class="switch-plate act" href="#plates">换册</a></span><h2>量一量周报的留白</h2>
+            <p>两个一级独立面板上下至少相隔 24 px。切换间距，观察标尺读数。</p>
+          </header>
+          <Measure client:load />
+        </section>
+
+        <section class="showcase motion" id="motion" tabindex="-1" data-ts-surface="card">
+          <header><span>03 · Interaction &amp; Motion <a class="switch-plate act" href="#plates">换册</a></span><h2>调节光圈的开合节奏</h2></header>
+          <Loaders compact />
+          <a class="deeper" href={base + '/interaction/#loaders'}>四种加载器与六大体系 <Icon name="chevron-right" /></a>
+        </section>
+
+        <section class="showcase task" id="agent" tabindex="-1" data-ts-surface="card">
+          <header><span>04 · Agent UI Patterns <a class="switch-plate act" href="#plates">换册</a></span><h2>先预览，再决定是否授权</h2>
+            <p>浏览器按授权计算报告摘要。R1 的审查、角色和用量来自合成回放。打开示例不会自动批准。</p>
+          </header>
+          <div class="stage">
+            <div class="file"><b>latency.md · v1</b><span>步骤索引 · 未启动</span></div>
+            <div class="timeline" data-ts-role="control-list" role="group" aria-label="查看任务步骤">
+              {steps.map(([id, name, label, hint], i) =>
+                <button type="button" aria-pressed={i === 1} data-step={id} data-label={label} data-hint={hint}>
+                  {name}<Icon name="chevron-right" />
+                </button>)}
+            </div>
+            <noscript>
+              <ol>{steps.map(([,name]) => <li>{name}</li>)}</ol>
+              启用脚本后可试用本地流程。
+            </noscript>
+          </div>
+          <p role="status">{steps[1][3]}</p>
+          <div class="actions">
+            <a id="task-link" class="act primary" href={base + '/examples/patterns/#scope'}><span>{steps[1][2]}</span> <Icon name="move-right" /></a>
+            <a class="deeper" href={base + '/patterns/'}>十项任务模式 <Icon name="chevron-right" /></a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <Gallery />
+
+    <section class="wrap learn">
+      <h2 id="begin" tabindex="-1">文档 · 从第一份周报开始</h2>
+      <div class="quick">
+        <ol>
+          <li><a href={base + '/start/#trial'}>安装 Skill</a>，在新任务中确认版本。</li>
+          <li><a href={base + '/start/#discover'}>生成周报</a>，把进展和计划分成两块面板。</li>
+          <li><a href={base + '/start/#check'}>检查页面</a>，按诊断修复并复验。</li>
+        </ol>
+        <div class="stack">
+          <Code wrap title="安装稳定版 Skill" code="npx --yes @meetrust/tight-surface" />
+          <p>在项目根目录运行，需 Node.js 22.12 或更高版本。<a href={base + '/start/#upgrade'}>从 RC 升级</a></p>
+        </div>
+      </div>
+      <nav class="actions" aria-label="深入阅读">
+        {pages.slice(1).map(([href, name]) => <a href={href}>{name} <Icon name="chevron-right" /></a>)}
+      </nav>
+    </section>
+  </main>
+</Layout>
+<script>
+  const task = document.querySelector<HTMLAnchorElement>('#task-link')!;
+  const steps = document.querySelectorAll<HTMLButtonElement>('.timeline button');
+  for (const step of steps) step.onclick = () => {
+    for (const item of steps) item.setAttribute('aria-pressed', String(item === step));
+    task.setAttribute('href', task.pathname + task.search + '#' + step.dataset.step);
+    task.querySelector('span')!.textContent = step.dataset.label!;
+    document.querySelector('.task [role=status]')!.textContent = step.dataset.hint!;
+  };
+</script>

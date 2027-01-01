@@ -1,6 +1,6 @@
 # Tight Surface v2.8.0 Candidate · Surface Gap P2
 
-P2 在通过独立复验的 P1 Green 上定稿共享表面契约与发布门禁。正式版本为 v2.7.0。候选来源、消费者迁移与严格 CLI 参数见[候选表面契约](../tools/surface/CANDIDATE.md)。
+P2 在通过独立复验的 P1 Green 上定稿共享表面契约与发布门禁。当时的正式版本为 v2.7.0。候选来源、消费者迁移与严格 CLI 参数见[候选表面契约](../tools/surface/CANDIDATE.md)。
 
 ## 固定基准
 

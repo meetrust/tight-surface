@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data integrity visibility and machine mappings</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || 'day';</script>
+<style>
+  :root { background: #f8f6f1; color: #242323; color-scheme: light; }
+  :root[data-theme="night"] { background: #161616; color: #f1eee9; color-scheme: dark; }
+  body { font: 16px Arial; }
+  .inset { display: block; width: 80px; clip-path: inset(50%); }
+  .transparent { color: transparent; }
+  .unpainted { filter: opacity(0); }
+  .narrow { display: block; width: 4px; overflow: hidden; font-family: monospace; }
+  .mask { mask-image: linear-gradient(90deg, black, transparent); }
+</style>
+<main>
+  <div id="ordinary"><output>1</output></div>
+  <div id="clipped"><output class="inset">1</output></div>
+  <div id="transparent"><output class="transparent">1</output></div>
+  <div id="hidden-ancestor"><span class="unpainted"><output>1</output></span></div>
+  <div id="partially-clipped"><output class="narrow">1</output></div>
+  <div id="machine-count"><data hidden value="1">Wrong visual value</data></div>
+  <div id="wrong-machine-count"><data hidden value="2">1</data></div>
+  <div id="wrong-visual-count"><output>2</output></div>
+  <div id="masked"><output class="mask">1</output></div>
+  <div id="visible-rows"><div data-id="a"><span>Alpha Beta</span></div></div>
+  <div id="partial-rows"><div data-id="a"><span>Alpha <em class="transparent">Beta</em></span></div></div>
+  <div id="hidden-rows"><div hidden data-id="a"><span>Alpha Beta</span></div></div>
+  <div id="machine-rows"><div hidden data-id="a" data-name="Alpha Beta"></div></div>
+  <div id="mixed-rows"><div data-id="a"><span>Alpha Beta</span><data hidden value="1"></data></div></div>
+</main>

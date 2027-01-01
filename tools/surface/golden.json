@@ -7198,5 +7198,703 @@
    }
   ],
   "unclassified": []
+ },
+ "ts-up-01-aria-disabled-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "Editor",
+    "b": "Nearby",
+    "ruleId": "surface-focus",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": 5,
+    "relation": "independent",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-boundary-gap-5": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "Editor",
+    "b": "Nearby",
+    "ruleId": "surface-focus",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 5,
+    "need": 5,
+    "relation": "independent",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-clearance-gap-6": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 6,
+    "need": null,
+    "relation": "independent",
+    "verdict": "ok"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-editing-island-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "Editor",
+    "b": "Nearby",
+    "ruleId": "surface-focus",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": 5,
+    "relation": "independent",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-explicit-positive-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "Editor",
+    "b": "Nearby",
+    "ruleId": "surface-focus",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": 5,
+    "relation": "independent",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-explicit-zero-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "Editor",
+    "b": "Nearby",
+    "ruleId": "surface-focus",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": 5,
+    "relation": "independent",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-false-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": null,
+    "relation": "independent",
+    "verdict": "ok"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-hidden-host-gap-4": {
+  "diagnostics": [],
+  "excluded": [
+   {
+    "label": "Editor",
+    "reason": "hidden"
+   }
+  ],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-implicit-plaintext-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "Editor",
+    "b": "Nearby",
+    "ruleId": "surface-focus",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": 5,
+    "relation": "independent",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-implicit-true-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "Editor",
+    "b": "Nearby",
+    "ruleId": "surface-focus",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": 5,
+    "relation": "independent",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-inert-explicit-zero-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": null,
+    "relation": "independent",
+    "verdict": "ok"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-inert-host-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": null,
+    "relation": "independent",
+    "verdict": "ok"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-inherited-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": null,
+    "relation": "independent",
+    "verdict": "ok"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-invalid-tabindex-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "Editor",
+    "b": "Nearby",
+    "ruleId": "surface-focus",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": 5,
+    "relation": "independent",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-negative-tabindex-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": null,
+    "relation": "independent",
+    "verdict": "ok"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-nested-explicit-zero-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [
+   {
+    "a": "Editor",
+    "b": "Nearby",
+    "ruleId": "surface-focus",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": 5,
+    "relation": "independent",
+    "verdict": "focus-unsafe"
+   }
+  ],
+  "scopes": [],
+  "status": "fail",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-nested-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": null,
+    "relation": "independent",
+    "verdict": "ok"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-other-negative-tabindex-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": null,
+    "relation": "independent",
+    "verdict": "ok"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
+ },
+ "ts-up-01-inert-inherited-tabindex-gap-4": {
+  "diagnostics": [],
+  "excluded": [],
+  "issues": [],
+  "mode": "strict",
+  "pairs": [
+   {
+    "a": "Editor",
+    "axis": "inline",
+    "b": "Nearby",
+    "gap": 4,
+    "need": null,
+    "relation": "independent",
+    "verdict": "ok"
+   }
+  ],
+  "scopes": [],
+  "status": "pass",
+  "surfaces": [
+   {
+    "group": null,
+    "label": "Editor",
+    "source": "declared",
+    "type": "card"
+   },
+   {
+    "group": null,
+    "label": "Nearby",
+    "source": "declared",
+    "type": "card"
+   }
+  ],
+  "unclassified": []
  }
 }

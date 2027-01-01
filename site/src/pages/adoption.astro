@@ -1,0 +1,57 @@
+---
+import Doc from '../components/Doc.astro';
+import Code from '../components/Code.astro';
+import { base, source } from '../nav';
+const chapters = [['versions','版本与来源'],['support','支持边界'],['adopt','接入与更新'],['artifacts','制品兼容性'],['license','许可与告知']];
+const examples = [
+  ['Design Token Explorer','/foundations/#tokens','查变量','tokens.json 版本 1 与同版 CSS','展开变量组，切换主题，读取变量、色样与使用场景。仅对应本版 Web 尺度。'],
+  ['Component Explorer','/components/#button','试按钮','设计系统 v3 的 Button 结构与 CSS','切换常规、紧凑、禁用状态，检查尺寸并复制 HTML。仅演示原生按钮与提示。'],
+  ['Motion Playground','/examples/async/','控制动效','同版 async 页面、整数样本与六态模型','选 L14、L15、L24 或 L12，生成报告并暂停、取消或重试。仅驱动本地计算。'],
+  ['Visual Diff','/contracts/#Surface','比较两次渲染','同版 HTML 与 CSS，320 × 844 视口的 PNG 局部截图','切换主题，对比 8 px 和 24 px。仅对照同一夹具，不作跨平台像素裁决。'],
+  ['Contract Review','/contracts/#Surface','查原生诊断','协议 1 的 run.json 与 Surface 严格报告版本 1','从失败位置回到 surface-gap、修复和复验命令。静态摘录，不执行上传的页面。'],
+  ['Quality Report','/contracts/#report','读检查结果','两份协议 1 清单及 verify 输出','核对覆盖、退出码、拒绝及未测范围。仅说明本地样例，不能替代独立验收。'],
+];
+---
+<Doc description="用项目级 Skill 生成原生摘要页和检查间距。需要五类契约、组件和完整示例时，使用同版源码仓。" {chapters}>
+  <section>
+    <h2 tabindex="-1" id="versions">稳定版 · 3.0.0</h2>
+    <p>npm 已于 2026-12-31（UTC）发布 3.0.0，标记为 <code>latest</code>。在项目根目录运行，需 Node.js 22.12 或更高版本。</p>
+    <Code wrap title="安装稳定版 Skill" code="npx --yes @meetrust/tight-surface" />
+    <div class="actions"><a href={base + '/start/#discover'}>确认安装并试用周报</a><a href={base + '/start/#upgrade'}>固定版本或升级 RC</a></div>
+    <dl class="facts">
+      <div><dt>npm 原包</dt><dd>由公开提交 <a href={source + '/commit/85efb695186c51ea080c4dff74725b4a80390375'}>85efb695186c</a> 构建。后续源码和文档更新不会改变这份包。</dd></div>
+      <div><dt>GitHub 源码</dt><dd>在<a href={source}>仓库</a>核对提交号，正式源码版本以 <a href={source + '/releases'}>GitHub Releases</a> 为准。根包 <code>tight-surface@2.8.0</code> 仍为 private。</dd></div>
+      <div><dt>官网与本地预览</dt><dd>官网地址以仓库 About 中实际列出的 Website 为准。本地也可<a href={base + '/start/#repo'}>取用完整源码</a>，按 <code>site/README.md</code> 预览。</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="support">支持边界</h2>
+    <p>实测系统为 macOS 27.3.1 arm64，使用 Node.js 24.4.1、npm 11.21.3 和 Python 3.13.3。根检查用 Python Playwright 1.65.1 驱动 Chromium 158.0.8127.18 rev1254 无头 Shell。</p>
+    <p>官网与示例用 Node Playwright 1.65.1 分测 Chromium 159.0.8154.6 rev1255、Firefox 159.0 rev1572 和 WebKit 27.2 rev2388。Native DOM 与 React 各限已测的功能、主题和输入。真实切后台已在有界面 Chromium、WebKit 和 Mozilla Firefox 159.0 实测。Firefox 采用官方发行版的原生标签切换，rev1572 未观测到隐藏。具体组合见仓内 <code>docs/control-contract/cross-platform.md</code>。</p>
+    <p>WebKit 26.0 rev2248 在 360 × 844 px 的原长文页上明暗两版均崩溃。按实装规则取消整页继承 <code>text-wrap: pretty</code> 后，修订页在相同条件下通过首屏、滚动、目录及动效操作。这次修复不扩大旧版支持范围。27.2 的结果不适用于旧版或真实 Safari。模拟触控和自动化检查不能证明真机、WebView、读屏或语音控制可用。</p>
+    <p>Control 仅覆盖参考计划（PARTIAL）。<a href={base + '/contracts/#protocol'}>五类契约</a>按适用条件分别运行，不能用其中一类的通过结果代替其余检查。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="adopt">接入与更新</h2>
+    <p>先固定完整源码与规则索引。保留现有技术栈，选一个能实际操作的页面，对照 <a href={base + '/foundations/#sds'}>SDS</a>、布局和主题。记录迁移前后的原值、用途、影响与回归结果。</p>
+    <p>从<a href={base + '/start/#generate'}>双面板示例</a>开始，保留反例和修复证据。更新时核对 <code>skill/contracts.json</code> 的版本与入口，再测受影响范围。<a href={base + '/start/#upgrade'}>查看项目级升级与恢复方法</a>。</p>
+    <details class="fold">
+      <summary>早期试验与预发布版</summary>
+      <p>早期本地试验仅覆盖隔离项目中的原生摘要页和 Surface 子集。公开 3.0.0-rc.1 曾在 Codex CLI 0.180.0 实测安装与周报任务。升级前请核对目录及实际版本。</p>
+    </details>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="artifacts">制品兼容性 · AE-04</h2>
+    <p>下列六个示例使用同一份静态构建。交互需要脚本，报告和说明可静态读取。没有验证外部制品协议或第三方导入。</p>
+    {examples.map(([name,href,action,input,output]) => <div class="ir" data-artifact={name}>
+      <h3 lang="en">{name}</h3>
+      <p><strong>输入</strong> · {input}</p>
+      <p>{output}</p><a href={base + href}>{action}</a>
+    </div>)}
+  </section>
+  <section>
+    <h2 tabindex="-1" id="license">许可与告知</h2>
+    <p>本站整理并改编自 © 2026 meetrust 的 <a href="https://github.com/meetrust/tight-surface" target="_blank" rel="noopener">Tight Surface</a>，调整了篇章、操作说明和示例接入。原创说明文档按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 署名，代码、样式、Token 和代码示例采用 MIT。</p>
+    <p>“日隙”是本站的品牌标志。通用图标沿用 Lucide 1.71.0，保留 ISC 和源自 Feather 的 MIT 告知。第三方依赖各依其许可。<a href={base + '/notices.txt'}>查看随附许可</a>，并核对<a href={base + '/examples/dependencies.md'}>示例依赖告知</a>。</p>
+  </section>
+</Doc>

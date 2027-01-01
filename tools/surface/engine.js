@@ -21,8 +21,8 @@
   "use strict";
 
   const SCHEMA_VERSION = 2;
-  const ENGINE_VERSION = "1.1.0";
-  const RULESET_VERSION = "3";
+  const ENGINE_VERSION = "1.1.2";
+  const RULESET_VERSION = "4";
   const EPS = 1; // geometry tolerance in CSS px: |gap| <= EPS is touching; a declared target t accepts [t - EPS, t + EPS]
   const FLOOR_EPS = 0.1; // a floor (sp-5, sp-2) only absorbs layout-unit rounding (1/64px per edge), so 7px never passes an 8px floor
   const RING_WIDTH = 2; // Tight Surface principle 5
@@ -47,7 +47,37 @@
   const SCOPE = DIALOG + ", [data-ts-scope]";
   const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "TEMPLATE", "NOSCRIPT", "BR", "WBR", "LINK", "META", "HEAD", "TITLE"]);
   const REPLACED = "img, svg, canvas, video, iframe, object, embed, input, select, textarea, progress, meter";
-  const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
+  const NATIVE_FOCUSABLE = "a[href], button, input, select, textarea, summary";
+  const FOCUSABLE = `${NATIVE_FOCUSABLE}, [tabindex]:not([tabindex="-1"])`;
+
+  const EDITING_STATE = '[contenteditable=""], [contenteditable="true" i], [contenteditable="plaintext-only" i], [contenteditable="false" i]';
+
+  function inInertFocusScope(el) {
+    // A modal dialog escapes an inert ancestor unless the dialog declares inert itself.
+    return !!el.closest("[inert], :modal")?.hasAttribute("inert");
+  }
+
+  function isSurfaceFocusTarget(el) {
+    const editingState = el.contentEditable;
+    const declaresEditing = editingState === "true" || editingState === "plaintext-only";
+    if (!declaresEditing && el.isContentEditable !== true) {
+      const legacyFocusTarget = el.matches(FOCUSABLE);
+      if (!legacyFocusTarget || editingState !== "inherit" || !inInertFocusScope(el)) return legacyFocusTarget;
+
+      // WebKit can clear live editability under inert. Check only this potential
+      // focus target's declared editing context, stopping at an explicit false.
+      const owner = el.closest(EDITING_STATE);
+      return !owner || owner.contentEditable === "false";
+    }
+    if (inInertFocusScope(el) || el.matches(":disabled")) return false;
+
+    // Apply the HTML integer parsing prefix for an explicit sequential-focus override.
+    const tabindex = el.getAttribute("tabindex");
+    if (tabindex !== null && /^[\t\n\f\r ]*[+-]?[0-9]/.test(tabindex)) return el.tabIndex >= 0;
+
+    // Inherited editability and nested editors do not create an additional Tab stop.
+    return el.matches(NATIVE_FOCUSABLE) || (declaresEditing && !el.parentElement?.isContentEditable);
+  }
 
   const CS = (el) => getComputedStyle(el);
   const num = (v) => {
@@ -463,7 +493,7 @@
         raw: g.raw,
         vis: g.vis,
         partial: g.partial,
-        focusable: el.matches(FOCUSABLE),
+        focusable: isSurfaceFocusTarget(el),
       };
       const geo = unsupportedGeometry(el, root);
       if (geo) warn({ ruleId: "surface-classification", severity: "WARN", verdict: "unsupported-geometry", surface: s.id, label: s.label, message: `${geo}：按边框盒近似测量` });

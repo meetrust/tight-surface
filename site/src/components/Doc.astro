@@ -1,0 +1,37 @@
+---
+import Layout from './Layout.astro';
+import { pages } from '../nav';
+interface Props { description: string; chapters: string[][] }
+const { description, chapters } = Astro.props;
+const index = pages.findIndex(([path]) => path === Astro.url.pathname);
+const [, title, en] = pages[index];
+---
+<Layout {title} {description}>
+  <div class="wrap manual">
+    <div id="rail">
+      <nav class="toc" aria-label="文档导航">
+        <ol data-ts-role="control-list">
+          {pages.slice(1).map(([path, label], i) => <li>
+            <a href={path} class:list={{active: i+1 === index}} aria-current={i+1 === index ? 'page' : undefined}>{label}</a>
+            {i+1 === index && chapters.length > 0 && <ol class="sub" data-ts-role="control-list">
+              {chapters.map(([id,text]) => <li><a href={'#'+id}>{text}</a></li>)}
+            </ol>}
+          </li>)}
+        </ol>
+      </nav>
+    </div>
+    <main id="top" tabindex="-1">
+      <div class="intro">
+        <span class="t-eyebrow" lang="en">{en.toUpperCase()}</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <slot name="actions" />
+      </div>
+      <slot />
+      <nav class="adjacent" aria-label="相邻章节">
+        <a href={pages[index-1][0]} rel="prev">上一章 · {pages[index-1][1]}</a>
+        {pages[index+1] && <a href={pages[index+1][0]} rel="next">下一章 · {pages[index+1][1]}</a>}
+      </nav>
+    </main>
+  </div>
+</Layout>

@@ -1,0 +1,59 @@
+#lab-home {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--h-nav-link);
+  gap: var(--sp-2);
+  font: 600 var(--fs-sm)/1.4 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:where(#lab-home) { color: var(--ice); }
+.guide:not([data-guide]) .try a[href="#results"] { display: none; }
+html[lang=en] #lab-home::after { content: "夜间"; color: var(--dim); font-size: var(--fs-2xs); }
+html[lang=en][data-theme=day] #lab-home::after { content: "日间"; }
+body .ref:is(.review,.guide,.report) { padding-block-start: var(--sp-5); }
+body #day[aria-pressed] { color: var(--ink-2); background: transparent; border-color: var(--rule-2); font-weight: 500; }
+body #day::before { content: ""; height: var(--sp-2); width: var(--sp-2); border-radius: 50%; border: 1px solid currentColor; }
+body #day[aria-pressed=true]::before { border-color: var(--amber); background: var(--amber); }
+body .choices label:has(:checked) { background: var(--panel-2); color: var(--ink); }
+body .choices input:checked { box-shadow: inset 0 -2px var(--amber); }
+body .choices input:checked + .glyph { color: var(--amber); }
+body .act.primary:not([aria-disabled=true]) {
+  background: color-mix(in srgb, var(--amber) 16%, var(--panel));
+  border-color: var(--amber);
+  font-weight: 700;
+  padding-inline: var(--sp-5);
+}
+#actions .buttons { flex-wrap: wrap; }
+#generate { flex-grow: 1; }
+body .review :target { scroll-margin-block: var(--sp-4); }
+/* Hold the two Notes positions while the reference adapter is loading. */
+@media (scripting: enabled) {
+  .panel-reference:has(#panel-trigger[hidden]):has(#panel-guide-trigger[hidden]) [aria-controls="reader-panel"] {
+    display: inline-block;
+    visibility: hidden;
+  }
+  .ref #day[hidden] { display: inline-flex !important; visibility: hidden; }
+}
+@media (hover: hover) and (pointer: fine) {
+  body #day:hover { border-color: var(--ice); }
+  body .act.primary:not([aria-disabled=true]):hover { background: color-mix(in srgb, var(--amber) 24%, var(--panel)); }
+}
+@media (max-width: 760px) {
+  body .report header { gap: var(--sp-2); }
+  body .report [data-tools] { margin-inline-start: 0; }
+  body .report textarea { block-size: calc(3.2em + var(--sp-4) + 2px); }
+  body .report :is(label[for],#actions,#actions .buttons,.task) { margin-block-start: var(--sp-3); }
+  #actions .buttons .act { padding-inline: var(--sp-2); }
+  body .reading-tools #lab-home { flex-direction: column; justify-content: center; gap: 0; max-width: 6em; }
+  body .reading-tools .ref-button { padding-inline: var(--sp-1); }
+}
+@media (max-width: 359px) {
+  body .reading-tools #lab-home { font-size: var(--fs-xs); max-width: 4em; }
+  body .reading-tools { gap: var(--sp-2); }
+  body .reading-tools a, body .reading-tools .ref-button { font-size: var(--fs-xs); }
+}
+@media (forced-colors: active) {
+  body #day[aria-pressed=true], body .choices label:has(:checked) { background: Highlight; color: HighlightText; }
+  body .choices input:checked + .glyph { color: HighlightText; }
+}

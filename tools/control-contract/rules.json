@@ -1,0 +1,135 @@
+{
+  "contractVersion": "1.0.0-rc.1",
+  "rules": [
+    {
+      "id": "CTL-GEO-01", "version": 1, "owner": "Control / design-system component adapter", "title": "Control boxes and density",
+      "sources": [{"reference":"design-system/tokens.json (size)","level":"Tight Surface design"}],
+      "applies": "Declared rendered control and density, including optional shell, visual box and peer controls for the same family",
+      "measurement": "Actual action element border box, distinct declared visual, content, hit and shell extents, viewport, computed layout and peer heights",
+      "expectation": "Actual visual height and peer heights satisfy the declared family profile and any inline reflow has positive vertical overlap",
+      "examples": ["fixtures/measurement-cases.mjs", "fixtures/reference-plan.mjs"],
+      "exception": "Density tokens are declared per family and capability; a shell never establishes actual action geometry",
+      "boundary": "Only the declared axes, states and viewports are measured"
+    },
+    {
+      "id": "CTL-GEO-02", "version": 1, "owner": "Control / design-system component adapter", "title": "Internal text and icon fit",
+      "sources": [{"reference":"design-system/qa.md#3","level":"Tight Surface design"}],
+      "applies": "Declared text or icons within a control, including long Latin and CJK text",
+      "measurement": "Accepted Content visibility facts, usable box, text fragments and declared icon boxes and roles",
+      "expectation": "Text lies inside the measured usable box and stays clear of declared icons",
+      "examples": ["fixtures/measurement-cases.mjs"],
+      "exception": "Unknown native text paint or clip models require explicit limited evidence",
+      "boundary": "DOM ranges and clipping facts do not extract glyphs from native shadow content"
+    },
+    {
+      "id": "CTL-HIT-01", "version": 1, "owner": "Control / product input adapter", "title": "Hit ownership at sampled coordinates",
+      "sources": [{"reference":"https://drafts.csswg.org/cssom-view/#dom-document-elementsfrompoint","level":"DOM measurement"}],
+      "applies": "Active rectangular operation regions and declared native arrow/main subregions",
+      "measurement": "Spatial grid with edge, center and interior probes plus raw hit stack and ownership",
+      "expectation": "The declared operation owns the top target at each tested point",
+      "examples": ["fixtures/measurement-cases.mjs", "fixtures/reference-plan.mjs"],
+      "exception": "Out-of-viewport points and potential label forwarding lack static ownership evidence; unsupported shapes require other evidence",
+      "boundary": "Finite coordinate sampling; holes between probe points and OS widgets require separate evidence"
+    },
+    {
+      "id": "CTL-HIT-02", "version": 1, "owner": "Control / product input adapter and exception reviewer", "title": "Target size and spacing",
+      "sources": [{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum","level":"WCAG 2.2 AA"},{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced","level":"WCAG 2.2 AAA"}],
+      "applies": "Active rectangular controls, including uniform circular corners in CSS pixels for size only",
+      "measurement": "CSS-pixel action extent, hit ownership and neighbor geometry under the declared policy",
+      "expectation": "24 CSS px minimum or applicable spacing evidence; enhanced/touch profile uses 44 CSS px when declared",
+      "examples": ["fixtures/measurement-cases.mjs"],
+      "exception": "Executable spacing route has a bounded inventory; inline, equivalent, user-agent and essential exceptions require independent review",
+      "boundary": "Geometry and sample evidence for the declared region; no product-wide WCAG certification"
+    },
+    {
+      "id": "CTL-HIT-03", "version": 1, "owner": "Control / product input adapter", "title": "Browser pointer and touch dispatch",
+      "sources": [{"reference":"https://www.w3.org/TR/pointerevents/","level":"W3C input events"}],
+      "applies": "Declared single-input probes with a precondition and observable ownership or specified terminal values",
+      "measurement": "Browser coordinate input, trusted capture event path, pre/post state and static hit observation reported separately",
+      "expectation": "Trusted events reach the declared operation and match its declared outcome or the default native Select focus transition",
+      "examples": ["fixtures/measurement-cases.mjs"],
+      "exception": "Native menu UI may be outside the page's observable evidence; no simulated menu assertion",
+      "boundary": "No physical device or multi-action sequence certification"
+    },
+    {
+      "id": "CTL-SEL-01", "version": 1, "owner": "Control / NativeSelect adapter", "title": "NativeSelect text and arrow clearance",
+      "sources": [{"reference":"https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element","level":"HTML"},{"reference":"design-system/tokens.json (size)","level":"Tight Surface design"}],
+      "applies": "Single native Select with declared inspectable author-managed arrow and usable text padding",
+      "measurement": "Current option text, computed font/line, available text extent, author arrow rect and separation",
+      "expectation": "Selected text fits its usable extent with arrow safety space",
+      "examples": ["fixtures/measurement-cases.mjs", "fixtures/reference-plan.mjs"],
+      "exception": "Opaque platform arrow layout or paint remains unsupported when metrics are unavailable",
+      "boundary": "Open OS-native menu paint and contents are outside the DOM observation"
+    },
+    {
+      "id": "CTL-SEL-02", "version": 1, "owner": "Control / NativeSelect adapter", "title": "NativeSelect keyboard outcome",
+      "sources": [{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/keyboard","level":"WCAG 2.2 A"}],
+      "applies": "Sequentially focusable native Select with a declared representative keyboard input path",
+      "measurement": "Trusted keyboard and focus events with observable selected value before and after input",
+      "expectation": "Keyboard input reaches the Select and produces a declared observable value outcome",
+      "examples": ["fixtures/measurement-cases.mjs"],
+      "exception": "Engine-native selection interaction can vary; unobserved menu or terminal outcome stays explicit",
+      "boundary": "Representative current-state input; full keyboard interaction and state sequences belong to P04"
+    },
+    {
+      "id": "CTL-SEM-01", "version": 1, "owner": "Control / product accessibility adapter", "title": "Control identity and current state",
+      "sources": [{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/name-role-value","level":"WCAG 2.2 A"}],
+      "applies": "Declared interactive control with role, name and applicable current state/value assertions",
+      "measurement": "Playwright accessibility snapshot, computed axe name/description, role and state cross-checks, native Chromium AX when available",
+      "expectation": "Accessible target is exposed under its declared identity and applicable state and value agree",
+      "examples": ["fixtures/semantics-cases.mjs", "fixtures/reference-plan.mjs"],
+      "exception": "Icon-only controls still need an accessible name; platform AX support is declared per engine",
+      "boundary": "Voice control and full screen-reader flows remain NOT_TESTED"
+    },
+    {
+      "id": "CTL-SEM-02", "version": 1, "owner": "Control / product accessibility adapter", "title": "Label in Name",
+      "sources": [{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/label-in-name","level":"WCAG 2.2 A"}],
+      "applies": "Rendered declared text or formula label associated with an interactive control",
+      "measurement": "Accepted Content visible text facts, browser snapshot name, standards comparison and explicit axe rule coverage when requested",
+      "expectation": "The actual accessible name contains the measured control text and any declared external visible label according to the declared comparison mode",
+      "examples": ["fixtures/semantics-cases.mjs", "fixtures/reference-plan.mjs"],
+      "exception": "Graphical icon-only labels are N/A for containment and retain the independent naming requirement",
+      "boundary": "No voice-control test or automated determination of all linguistic and visual labels"
+    },
+    {
+      "id": "CTL-SEM-03", "version": 1, "owner": "Control / product accessibility adapter", "title": "Control description and references",
+      "sources": [{"reference":"https://www.w3.org/TR/accname-1.2/","level":"W3C accessible name and description"}],
+      "applies": "Declared label or description references and computed accessible descriptions",
+      "measurement": "Current ID relationships, unique targets, resolved name and description evidence",
+      "expectation": "Declared references resolve with the expected name/description evidence",
+      "examples": ["fixtures/semantics-cases.mjs"],
+      "exception": "Hidden descriptive text may legitimately participate via ID reference",
+      "boundary": "Assistive technology reading behavior remains NOT_TESTED"
+    },
+    {
+      "id": "CTL-FOC-01", "version": 1, "owner": "Control / component focus adapter", "title": "Current keyboard focus",
+      "sources": [{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible","level":"WCAG 2.2 AA"}],
+      "applies": "Declared current focus target or exclusion in a representative keyboard probe",
+      "measurement": "Sequential browser input and actual focus identities with :focus-visible observation",
+      "expectation": "Current focus agrees with declared applicable reachability",
+      "examples": ["fixtures/measurement-cases.mjs"],
+      "exception": "Platform sequential navigation settings are recorded with actual behavior",
+      "boundary": "No full focus order, trap or restoration verdict"
+    },
+    {
+      "id": "CTL-FOC-02", "version": 1, "owner": "Control / component focus adapter", "title": "Representative painted focus indication",
+      "sources": [{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/focus-visible","level":"WCAG 2.2 AA"},{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum","level":"WCAG 2.2 AA"},{"reference":"https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance","level":"WCAG 2.2 AAA"}],
+      "applies": "Author-declared outline with observable geometry and focused/unfocused pixel samples",
+      "measurement": "Actual focused/active identity, computed outline, sampled paint delta and representative obstruction evidence",
+      "expectation": "Declared outline is visibly painted and representative focus samples satisfy current-state safeguards",
+      "examples": ["fixtures/measurement-cases.mjs"],
+      "exception": "Unsupported paint models and unavailable Forced Colors report UNSUPPORTED or NOT_TESTED",
+      "boundary": "Scope does not assess WCAG 2.4.13 contrast and area compliance"
+    },
+    {
+      "id": "CTL-FOC-03", "version": 1, "owner": "Control / component focus adapter; Surface owns surface pair policy", "title": "Focus outline clearance",
+      "sources": [{"reference":"design-system/qa.md#3","level":"Tight Surface design"}],
+      "applies": "Focused rectangle with an inspectable default or authored outline and declared adjacent boxes",
+      "measurement": "Outline width, offset and extent compared with declared adjacent geometry",
+      "expectation": "The current outline does not intersect declared adjacent boxes",
+      "examples": ["fixtures/measurement-cases.mjs"],
+      "exception": "Outlines using an unsupported paint model retain their evidence boundary",
+      "boundary": "Only the declared neighbors and state; Surface continues to own inter-surface focus clearance"
+    }
+  ]
+}

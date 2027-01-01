@@ -1,13 +1,13 @@
 {
- "engineVersion": "1.1.0",
+ "engineVersion": "1.1.2",
  "files": {
-  "CANDIDATE.md": "bb9144b16e945b76d11f31bab2b4eb80e21c7767c63af91ce6c54a9675ca3177",
-  "README.md": "17f169029e6202699c5af562647a11d5dd05f748f8c61fe48bc42b94dff0c193",
-  "engine.js": "e33549abc5567a251d1117d08e431ac22d37a2013178ec6ce873a4177b156d57",
-  "fixtures.json": "1953c9714ebe7b3d9f4a31bf77c46b97ffe6f287d53b04c03299b7be4532170a",
-  "golden.json": "a74236ee98744732e7f46d58196d77ac73111a4cdd56966a9c79a694d3e81032"
+  "CANDIDATE.md": "62324f94f3171a1996598230a5812644162aa78fc6f49f44afa9a88b9af94c88",
+  "README.md": "2d371d9a14d23cb89dbd273f721a61fbaacb47995bd88176ee652cd4a75d8e3d",
+  "engine.js": "f8214dd5a634a165cd74127f82c0343151b3fcb6c2e701d395a02d0303a087e7",
+  "fixtures.json": "df13e1de73cb30c5173761adeee49801fbb49678561c48a6097a28f505ea21a2",
+  "golden.json": "c1eb85219c57cbd13f92f501eadc8eb9770eb8a3aa2f42d38b4eb7d4cbfb41bc"
  },
- "fixtureSetVersion": "3",
- "ruleSetVersion": "3",
+ "fixtureSetVersion": "4",
+ "ruleSetVersion": "4",
  "schemaVersion": 2
 }

@@ -1,0 +1,75 @@
+---
+import '../site.css';
+import { readFileSync } from 'node:fs';
+import sprite from '../../../design-system/icons/sprite.svg?raw';
+import Icon from './Icon.astro';
+import { base, pages, source } from '../nav';
+interface Props { title: string; description: string; section?: string }
+const { title, description, section = Astro.url.pathname } = Astro.props;
+const sunGap = readFileSync('public/favicon.svg', 'utf8').match(/ d="([^"]+)"/)![1];
+const home = section === base + '/';
+const links = pages.slice(1).map(([href, label]) => {
+  if (home && href === base + '/adoption/') return ['#begin', '文档'];
+  if (home && href === base + '/patterns/') return [href, 'Agent UI'];
+  return [href, label];
+});
+---
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={base + '/favicon.svg'} type="image/svg+xml" />
+    <meta name="description" content={description} />
+    <title>{title} · Tight Surface</title>
+    <link rel="license" href={base + '/notices.txt'} />
+    <link rel="stylesheet" href={base + '/ui.css'} />
+    <script is:inline>
+      const html = document.documentElement;
+      const preferred = matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night';
+      html.dataset.theme = preferred;
+      try { html.dataset.theme = localStorage.getItem('ts-theme') || preferred; } catch {}
+      html.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <Fragment set:html={'<!-- @license lucide-static v1.71.0 - ISC -->\n' + sprite.slice(sprite.indexOf('<svg xmlns='))} />
+    <a class="skip" href="#top">跳到正文</a>
+    <header class="nav">
+      <nav class:list={["wrap nav-in", { "home-nav": home }]} aria-label="主导航">
+        <a class="brand" href={base + '/'}>
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d={sunGap} />
+          </svg>
+          <span class="brand-name">Tight Surface</span>
+        </a>
+        <ol>
+          {links.map(([href, label], i) => <li class:list={{ 'more-links': !home && [2,6].includes(i) }}><a href={href} class:list={{ 'start-link': home && i === 0, active: section === href }}
+            aria-current={section === href ? 'page' : undefined}>{label}</a></li>)}
+          <li><a href={source} target="_blank" rel="noopener">{home ? "GitHub" : "源码"} <Icon name="arrow-up-right" /></a></li>
+        </ol>
+        <div class="controls">
+          <a class="backtop" href="#top" aria-label="回到顶部" hidden><Icon name="arrow-up" /></a>
+          <button type="button" class="act theme" aria-label="日间主题" aria-pressed="false" hidden>
+            <span aria-hidden="true"></span><span class="theme-label">日间主题</span>
+          </button>
+          <button type="button" class="menu-btn" aria-controls="drawer" aria-expanded="false" hidden>
+            <Icon name="menu" />目录
+          </button>
+        </div>
+      </nav>
+    </header>
+    <dialog id="drawer" aria-label="文档目录">
+      <form method="dialog" data-ts-role="control"><button class="act" autofocus><Icon name="x" />关闭目录</button></form>
+    </dialog>
+    <slot />
+    <footer class="wrap foot">
+      <a href={base + '/'}>Tight Surface</a>
+      <a href={base + '/adoption/#versions'}>Skill 3.0.0 · 版本与来源</a>
+      <span>与交互速查同属 Tight Surface 设计系列</span>
+      <a href={source} target="_blank" rel="noopener">GitHub 源码</a>
+      <a href={base + '/adoption/#license'}>许可与告知</a>
+    </footer>
+    <script src="../site.ts"></script>
+  </body>
+</html>

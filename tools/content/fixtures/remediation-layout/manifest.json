@@ -1,0 +1,307 @@
+[
+  {
+    "id": "TS-P02-R01-R02-visibility",
+    "file": "visibility.html",
+    "ready": "html[data-fixture-ready=\"true\"]",
+    "checks": [
+      {
+        "id": "CC-GEO-01",
+        "selector": "#complete",
+        "region": "complete",
+        "component": "RemediationFixture",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#lost-display",
+        "region": "lost-display",
+        "component": "RemediationFixture",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#lost-opacity",
+        "region": "lost-opacity",
+        "component": "RemediationFixture",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#lost-filter",
+        "region": "lost-filter",
+        "component": "RemediationFixture",
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#visibility-override",
+        "region": "visibility-override",
+        "component": "RemediationFixture",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#legitimate-wrap",
+        "region": "legitimate-wrap",
+        "component": "RemediationFixture",
+        "status": "PASS"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#legitimate-ellipsis",
+        "region": "legitimate-ellipsis",
+        "component": "RemediationFixture",
+        "status": "PASS",
+        "options": {
+          "policy": "ellipsis",
+          "reason": "Optional annotation may shorten",
+          "evidence": "The same complete annotation is retained in the title attribute"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#legitimate-helper",
+        "region": "legitimate-helper",
+        "component": "RemediationFixture",
+        "status": "PASS",
+        "options": {
+          "auxiliary": [
+            {
+              "selector": ".assistant-note",
+              "reason": "Separate instructions for assistive reading",
+              "evidence": "The visual location label is Region and the synthetic helper repeats generic instructions"
+            }
+          ]
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#legitimate-responsive",
+        "region": "legitimate-responsive",
+        "component": "RemediationFixture",
+        "status": "PASS",
+        "options": {
+          "target": ".responsive",
+          "policy": "responsive-hidden",
+          "reason": "Equivalent small viewport presentation",
+          "evidence": "Both alternatives preserve the same source text",
+          "maxWidth": 400,
+          "alternative": ".alternate"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#legitimate-disclosure",
+        "region": "legitimate-disclosure",
+        "component": "RemediationFixture",
+        "status": "N/A",
+        "options": {
+          "target": ".folded",
+          "policy": "disclosure",
+          "reason": "Closed native disclosure",
+          "evidence": "More details is the visible native summary for this collapsed state"
+        },
+        "allow_na": {
+          "reason": "A native details summary remains exposed",
+          "evidence": "Observed summary and fixture state"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#covered",
+        "region": "covered",
+        "component": "RemediationFixture",
+        "status": "NOT_TESTED"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#unknown-rounded",
+        "region": "unknown-rounded",
+        "component": "RemediationFixture",
+        "status": "UNSUPPORTED"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#unknown-shadow",
+        "region": "unknown-shadow",
+        "component": "RemediationFixture",
+        "status": "UNSUPPORTED"
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#local-text",
+        "region": "local-text",
+        "component": "RemediationFixture",
+        "status": "PASS",
+        "options": {
+          "target": ".wide",
+          "policy": "local-scroll",
+          "reason": "Useful source line extends horizontally",
+          "evidence": "Overflow is local to the text container and its viewport is bounded"
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#terminal-retained",
+        "region": "terminal-retained",
+        "component": "RemediationFixture",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "End important",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#terminal-loss",
+        "region": "terminal-loss",
+        "component": "RemediationFixture",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "End important",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#table-retained",
+        "region": "table-retained",
+        "component": "RemediationFixture",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "Last column",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#table-loss",
+        "region": "table-loss",
+        "component": "RemediationFixture",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "Last column",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#code-retained",
+        "region": "code-retained",
+        "component": "RemediationFixture",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "--validate-only",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#code-loss",
+        "region": "code-loss",
+        "component": "RemediationFixture",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "--validate-only",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#formula-retained",
+        "region": "formula-retained",
+        "component": "RemediationFixture",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "λ + ρ",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#formula-loss",
+        "region": "formula-loss",
+        "component": "RemediationFixture",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "λ + ρ",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#identifier-retained",
+        "region": "identifier-retained",
+        "component": "RemediationFixture",
+        "status": "PASS",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "c9c8b",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#identifier-loss",
+        "region": "identifier-loss",
+        "component": "RemediationFixture",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "c9c8b",
+          "requireOverflow": true
+        }
+      },
+      {
+        "id": "CC-REACH-01",
+        "selector": "#retained-loss",
+        "region": "retained-loss",
+        "component": "RemediationFixture",
+        "status": "FAIL",
+        "options": {
+          "terminal": ".terminal",
+          "expectedText": "c9c8b",
+          "requireOverflow": true,
+          "content": ".wide",
+          "expectedContent": "run-0123456789-c9c8b"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#legitimate-hidden",
+        "region": "legitimate-hidden",
+        "component": "RemediationFixture",
+        "status": "N/A",
+        "options": {
+          "policy": "state-hidden",
+          "reason": "Preview unavailable before approval",
+          "evidence": "The fixture state precedes preview approval"
+        },
+        "allow_na": {
+          "reason": "This state has no visual preview obligation",
+          "evidence": "Fixture records the preview as hidden"
+        }
+      },
+      {
+        "id": "CC-GEO-01",
+        "selector": "#unexpected-visible",
+        "region": "unexpected-visible",
+        "component": "RemediationFixture",
+        "status": "FAIL",
+        "options": {
+          "policy": "state-hidden",
+          "reason": "Preview unavailable before approval",
+          "evidence": "The fixture state precedes preview approval"
+        }
+      }
+    ]
+  }
+]

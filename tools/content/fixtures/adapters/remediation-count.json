@@ -1,0 +1,5 @@
+{
+  "id": "remediation-adapter-runs",
+  "basis": "unique run IDs in the adapter fixture snapshot",
+  "entities": [{ "id": "run-1792" }]
+}

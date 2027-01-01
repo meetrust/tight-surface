@@ -1,0 +1,20 @@
+{
+  "name": "tight-surface-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node ../tools/control-contract/reference/node_modules/vite/bin/vite.js build --config examples.mjs && python3 -IB build-specs.py",
+    "preview": "astro preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.11",
+    "astro": "7.5.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "5.9.3"
+  }
+}

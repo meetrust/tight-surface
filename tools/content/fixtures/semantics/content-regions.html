@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<meta charset="utf-8">
+<title>Scrolling content-region names</title>
+<style>
+  :root { color-scheme: light; background: white; color: #24292f; }
+  :root[data-theme="night"] { color-scheme: dark; background: #101417; color: #ecf1f5; }
+  .scroll { max-inline-size: 15rem; overflow-x: auto; margin-block: 0.5rem; }
+  .formula { min-inline-size: 28rem; white-space: nowrap; }
+</style>
+<script>
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (theme === "night" || theme === "day") document.documentElement.dataset.theme = theme;
+</script>
+<main>
+  <div id="repeated-formula" class="scroll" aria-label="公式 FORMULA" role="region" tabindex="0">
+    <div class="formula">A = Q × K × V, a long formula requiring horizontal scrolling.</div>
+  </div>
+  <div class="scroll" aria-label="公式 FORMULA" role="region" tabindex="0">
+    <div class="formula">B = softmax(A), another formula requiring horizontal scrolling.</div>
+  </div>
+  <div id="scoped-legal">
+    <section class="scroll" aria-labelledby="named-formula" tabindex="0">
+      <span class="formula" id="named-formula">Forward projection formula</span>
+      <div class="formula">Spacious formula requiring horizontal scrolling.</div>
+    </section>
+    <div class="scroll" aria-label="Inverse projection formula" role="region" tabindex="0">
+      <div class="formula">Likewise requiring horizontal scrolling.</div>
+    </div>
+    <nav aria-label="Inverse projection formula"><a href="#scoped-legal">Links</a></nav>
+    <div class="scroll" aria-label="Forward projection formula" aria-hidden="true" role="region">
+      <div class="formula">Region hidden from the accessibility tree.</div>
+    </div>
+    <section>Generic unnamed document structure.</section>
+  </div>
+  <div id="non-scrolling">
+    <div class="scroll" aria-label="Brief summary" role="region">First</div>
+    <div class="scroll" aria-label="Brief summary" role="region">Second</div>
+  </div>
+  <div id="unnamed-region" class="scroll" role="region" tabindex="0">
+    <div class="formula">This exposed scroll region has no name.</div>
+  </div>
+</main>
+</html>

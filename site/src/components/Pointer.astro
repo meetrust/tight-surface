@@ -1,0 +1,45 @@
+---
+import '@lab/lab.css';
+import { base } from '../nav';
+const home = Astro.url.pathname === base + '/';
+---
+<div class="pointer" id={home ? "pointer" : undefined} data-kind={home ? "motion" : undefined} data-ts-surface="panel">
+  <div>
+    <h3 id={home ? "IR-04" : "menu-demo"} tabindex="-1">智能下拉菜单</h3>
+    <p>打开文件菜单，从 Export 斜向移至 Plain text。这里只记录选择。</p>
+    <div id="menu-slot" lang="en"></div>
+    <p id="menu-result" lang="en" role="status">No action selected.</p>
+  </div>
+  <div>
+    <h3 id={home ? "IR-05" : "notes-demo"} tabindex="-1">意图驱动控件呈现</h3>
+    <p>移入操作行或用 Tab 聚焦，查看次要操作。触屏可点按“更多操作”。</p>
+    <div class="notes-row" hidden>
+      <button type="button" class="act primary" data-notes-open aria-expanded="false" aria-controls="notes-preview">打开笔记</button>
+      <button type="button" class="act" aria-expanded="false" aria-controls="notes-secondary">更多操作</button>
+      <div class="notes-secondary" id="notes-secondary" inert>
+        <button type="button" class="act" aria-pressed="false">固定笔记</button>
+      </div>
+    </div>
+    <p id="notes-status" lang="en" role="status">Notes ready.</p>
+    <p id="notes-preview" hidden>笔记 · 一级表面之间至少留出 24 px。</p>
+  </div>
+  <noscript>启用脚本后可尝试菜单与笔记操作。</noscript>
+</div>
+<script>
+  import { mountMenu } from '@lab/native.mjs';
+  import { bindDisclosure } from '@lab/disclosure.mjs';
+  const slot = document.querySelector<HTMLElement>('#menu-slot')!;
+  const row = document.querySelector<HTMLElement>('.notes-row')!;
+  function mount() {
+    const menu = mountMenu(slot);
+    const notes = bindDisclosure(row);
+    row.hidden = false;
+    window.addEventListener('pagehide', () => {
+      notes();
+      menu();
+      row.hidden = true;
+    }, { once: true });
+  }
+  mount();
+  window.addEventListener('pageshow', event => { if (event.persisted) mount(); });
+</script>

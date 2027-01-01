@@ -79,9 +79,13 @@ Kumo 的四档控件高度正好落在已有的尺寸 token 上，按下表使�
 |---|---|---|---|
 | `xs` | 20px | `h-tag` | 微型标签、Badge |
 | `sm` | 26px | `h-pill` | 表格和工具栏里的紧凑控件 |
-| `base` | 36px | `h-filter` | 默认：操作按钮、输入框、下拉、Tabs、筛选 |
+| `base` | 36px | `h-filter` | 默认视觉档位（`regular`）：操作按钮、输入框、下拉、Tabs、筛选 |
 | `lg` | 40px | `h-nav-link` | 只用于导航 |
 | `ResourceButton` | 48px | `h-btn` | 两行标签的资源链接按钮 |
+
+Kumo 2.18.1 的常规 Tabs 以按钮为准。分段外框保留上下各 2px 留白，下划线另留底线空间，焦点环画在滚动区域内。主指针为粗指针时，两种常规 Tabs 均使用 `touch` 档，按钮至少 48×48px，另核 44×44px 的内接命中区。
+
+`labels` 只命名滚动按钮。按[对照页](kumo/demo/src/main.tsx)另给每个 `tablist` 命名，用 `aria-controls` 和 `aria-labelledby` 关联标签与面板。只显示选中项的面板。内容只有文字时，用 `tabIndex={0}` 让键盘可以进入面板。
 
 中文字重只用已加载的 400 / 500 / 700 / 900：选项文字、Tabs、Badge 为 400，字段标签、Banner 标题、操作按钮保持 Kumo 的 500，资源按钮与 `.btn` 一致写 600，选中的筛选按钮 700。适配层已把 Kumo 里 Tabs、Badge、开关文字的 500 降到 400，与勾选框文字一致。
 
@@ -89,7 +93,7 @@ Kumo 的四档控件高度正好落在已有的尺寸 token 上，按下表使�
 |---|---|---|
 | 采用 | Input、InputArea、Select、Combobox、Autocomplete、Checkbox、Radio、Switch、Slider、DatePicker、TagInput、SensitiveInput、Field、Label | 默认 36px；示例里常见的 `w-72`（288px）在窄屏改成 `w-full max-w-72` |
 | 采用 | Dialog、Popover、Tooltip、DropdownMenu、CommandPalette、Toasty | 浮层：`pop` 底色加 `rule-2` 描边，无投影；Toast 标题与说明为 14 / 13px |
-| 采用 | Button、LinkButton、ButtonGroup、Tabs、Breadcrumbs、Pagination、Sidebar、MenuBar、Toolbar、Collapsible | 按钮走适配组件；导航用下划线 Tabs，当前项是 2px 琥珀底线；Sidebar 当前项是琥珀淡底加 3px 琥珀竖条 |
+| 采用 | Button、LinkButton、ButtonGroup、Tabs、Breadcrumbs、Pagination、Sidebar、MenuBar、Toolbar、Collapsible | 按钮走适配组件；导航用下划线 Tabs，当前项是 2px 琥珀底线。下划线和分段 Tabs 都按实际按钮的边框盒（border box）核对视觉档位，命中范围另测。单独记录 `tablist` 外框高度，不能用外框、底线或选中块代替按钮测量。Sidebar 当前项是琥珀淡底加 3px 琥珀竖条 |
 | 采用 | Banner、Badge（状态变体）、Meter、Loader、ClipboardText、InlineCopyText | Meter 表示数据系列时用 `indicatorClassName` 换成 `--c` |
 | 采用，放进 `.tbl` | Table | 表头和单元格与 DataTable 一致，保留行选择和吸顶列 |
 | 用 TS 的 | Empty、TableOfContents、Code、Text（标题）、LayerCard | 分别改用 EmptyState、SideToc、CodeBlock、SectionHead、Figure / ModuleCard |

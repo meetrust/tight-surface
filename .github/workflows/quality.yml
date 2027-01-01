@@ -1,0 +1,128 @@
+name: Quality and release packages
+
+'on':
+  workflow_call:
+    inputs:
+      wrong-link:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  RC: meetrust-tight-surface-3.0.0-rc.1.tgz
+  RC_SHA256: 4e6c32cbe8f44c8e5bdf0694928d3fb8f736b690491582f87bd9da9136863dac
+  STABLE: meetrust-tight-surface-3.0.0.tgz
+  STABLE_SHA256: 606bcdf22f29febb988e4e646fc3f5ee953443f106b807181f71a5b8f2e4deca
+
+jobs:
+  check:
+    runs-on: macos-15
+    outputs:
+      quality: ${{ steps.quality.outcome }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.4.1'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.3'
+      - name: Prepare dependencies
+        run: |
+          git log -1 --format='%H %T %P'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          npm install --prefix "$RUNNER_TEMP/cli" --ignore-scripts --no-audit --no-fund npm@11.21.3
+          export PATH="$RUNNER_TEMP/cli/node_modules/.bin:$PATH"
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+          npm --version
+          python3 -m pip install -r tools/surface/requirements.txt
+          python3 -m playwright install --only-shell chromium
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix tools/control-contract/reference --ignore-scripts --no-audit --no-fund
+          npm ci --prefix site --ignore-scripts --no-audit --no-fund
+      - name: Exercise the MIT link in the runner checkout only
+        if: inputs.wrong-link
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("README.md")
+          source = p.read_bytes()
+          old = b"code-mit.svg)](LICENSE)"
+          assert source.count(old) == 1 and Path("LICENSE-DOCS.md").is_file()
+          p.write_bytes(source.replace(old, b"code-mit.svg)](LICENSE-DOCS.md)"))
+          PY
+          test "$(git diff --name-only HEAD)" = README.md
+          git diff HEAD -- README.md
+      - name: Check and pack
+        id: quality
+        shell: bash
+        continue-on-error: ${{ inputs.wrong-link }}
+        run: |
+          git diff --cached --exit-code
+          shasum -a 256 README.md
+          sh tools/check-and-pack.sh --with-stable 2>&1 | tee "$RUNNER_TEMP/check.log"
+      - name: Verify the expected refusal
+        if: inputs.wrong-link
+        run: |
+          test '${{ steps.quality.outcome }}' = failure
+          log="$RUNNER_TEMP/check.log"
+          grep -F 'badge must link to LICENSE: docs/readme-contract/assets/code-mit.svg' "$log"
+          grep -Fx 'README.md: 1 errors, 0 warnings' "$log"
+          if grep -F 'Skill references and versions:' "$log"; then exit 1; fi
+          out=$(sed -n '1s/^RC output //p' "$log")
+          test -d "$out"
+          test -z "$(ls -A "$out")"
+          git restore -- README.md
+          git diff --exit-code HEAD
+          shasum -a 256 README.md
+          echo "Quality outcome: failure. No package created."
+      - name: Bind the clean build to this run
+        if: steps.quality.outcome == 'success'
+        id: pack
+        run: |
+          git diff --exit-code HEAD
+          out=$(sed -n '1s/^RC output //p' "$RUNNER_TEMP/check.log")
+          shasum -a 256 "$out/$RC" "$out/$STABLE"
+          echo "path=$out" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: github.event_name == 'push' && !inputs.wrong-link && steps.quality.outcome == 'success'
+        with:
+          name: packages-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.pack.outputs.path }}/${{ env.RC }}
+            ${{ steps.pack.outputs.path }}/${{ env.STABLE }}
+          if-no-files-found: error
+
+  publish:
+    needs: check
+    if: >-
+      needs.check.outputs.quality == 'success' && github.event_name == 'push' &&
+      github.repository == 'meetrust/tight-surface' && github.ref == 'refs/heads/v3.0.0-preview' &&
+      github.event.before == '85efb695186c51ea080c4dff74725b4a80390375'
+    runs-on: ubuntu-latest
+    # This job authorizes only the verified artifact. Registry access stays off the runners.
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.check.outputs.artifact }}
+          merge-multiple: true
+      - name: Verify artifact ${{ needs.check.outputs.artifact }}
+        shell: bash
+        run: |
+          verify() {
+            echo "$2  $1" | shasum -a 256 -c -
+            tar -xOzf "$1" package/package.json | jq -e --arg version "$3" --arg tag "$4" '
+              .name == "@meetrust/tight-surface" and .version == $version and .private == false and
+              .publishConfig == {registry:"https://registry.npmjs.org/", access:"public", tag:$tag}'
+          }
+          verify "$RC" "$RC_SHA256" 3.0.0-rc.1 rc
+          verify "$STABLE" "$STABLE_SHA256" 3.0.0 latest
+          echo "Verified packages $GITHUB_SHA, run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT"

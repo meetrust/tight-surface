@@ -1,0 +1,85 @@
+---
+import { base } from '../nav';
+import Doc from '../components/Doc.astro';
+import Code from '../components/Code.astro';
+
+const chapters = [
+  ['trial', '安装稳定版'], ['discover', '确认并生成周报'], ['check', '检查实际页面'],
+  ['upgrade', '固定版本与升级'], ['repo', '完整源码仓'], ['generate', '周报反例'], ['repair', '修复与复验'], ['pack', '维护与打包'],
+];
+const sample = `<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周报</title>
+<link rel="stylesheet" href="design-system/tokens.css">
+<style>
+body { margin: var(--sp-5); color: var(--ink); background: var(--void); }
+main { display: grid; gap: var(--sp-2); }
+section { padding: var(--sp-5); background: var(--panel); }
+</style>
+<main>
+  <section data-ts-surface="panel">本周进展</section>
+  <section data-ts-surface="panel">下周安排</section>
+</main>
+</html>`;
+---
+<Doc description="安装项目级 Skill，让编程助手生成周报，再用 Surface 检查两块面板的间距。" {chapters}>
+  <section>
+    <h2 tabindex="-1" id="trial">安装稳定版 · 3.0.0</h2>
+    <p>准备 Node.js 22.12 或更高版本，在项目根目录运行。已有 RC 请看<a href="#upgrade">升级条件</a>。</p>
+    <Code wrap title="安装稳定版 Skill" code="npx --yes @meetrust/tight-surface" />
+    <p>看到 <code>Installed .agents/skills/tight-surface-ui/SKILL.md (3.0.0)</code> 即可在此项目使用。复制受限或脚本关闭时，选中命令并按 ⌘ C 或 Ctrl + C。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="discover">确认技能，生成周报</h2>
+    <p>在项目根新开 Codex 任务，查看可用技能中是否有 <code>tight-surface-ui</code>。请助手读取安装目录下的 <code>SKILL.md</code> 和 <code>contracts.json</code>，确认版本为 3.0.0。未发现时可直接指定这两个文件。</p>
+    <p>先确认项目里没有 weekly.html。可以描述周报需求，观察助手是否选用技能，也可以显式调用。</p>
+    <Code wrap title="周报指令" code={`$tight-surface-ui 请用原生 HTML 和 CSS 在项目根新建 weekly.html。
+用本版 Token，在 main 里放两个独立的 section 面板，
+分别展示“本周进展”和“下周安排”。为每个面板设置唯一 id，
+标记 data-ts-surface="panel"。按 sp-5 留出垂直间距。
+检查实距并报告规则、修复和复验结果。`} />
+    <p>请打开生成的页面，核对内容和布局。安装目录留给技能，页面和笔记保存在项目中。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="check">检查实际页面</h2>
+    <p>按安装目录的 <code>tools/surface/requirements.txt</code> 准备 Python 依赖和匹配的 Chromium。将 <code>PAGE</code> 设为周报的绝对路径，从项目根运行。</p>
+    <Code title="检查周报的两种主题" code={'python3 -B .agents/skills/tight-surface-ui/tools/page_check.py "$PAGE" --strict-surface --surface-root main --surface-required section --theme night,day'} />
+    <p>若 <code>surface-gap</code> 报告上下只隔 8 px，把父容器的 <code>gap</code> 改成 <code>var(--sp-5)</code>，用原命令复验。确认各视口实距至少 24 px，严格检查退出 0。<a href={base + '/#compare'}>先用空间标尺试一次</a></p>
+    <p>随包提供原生摘要页指南、StatTile 结构片段、Token 和 Surface 检查。其余契约请用<a href="#repo">完整源码仓</a>。<a href={base + '/adoption/#support'}>查看实测环境</a></p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="upgrade">固定版本或从 RC 升级</h2>
+    <p>固定安装 3.0.0 或从公开的 3.0.0-rc.1 升级时，先记录现有版本、页面和笔记，在原项目根运行。</p>
+    <Code wrap title="固定安装或升级至 3.0.0" code="npx --yes @meetrust/tight-surface@3.0.0" />
+    <p>安装器只替换未改动的受管技能目录。遇到外来目录或本地修改会拒绝替换。保留原目录，在干净项目试用。升级后重读入口与索引，核对版本、页面和无关文件，再用相同参数检查。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="repo">完整源码仓 · 五类契约</h2>
+    <p>从含 <code>skill/SKILL.md</code> 和 <code>tools/contracts.mjs</code> 的<a href={base + '/adoption/#versions'}>同版源码</a>根目录运行。按 <code>docs/maintaining.md</code> 准备依赖，Surface 使用仓内 <code>tools/surface/requirements.txt</code> 和匹配的 Chromium。</p>
+    <Code title="列出仓内入口" code="node tools/contracts.mjs list" />
+    <p>成功时会列出 Surface、Content、Control、Interaction（含 Motion）和 README。按<a href={base + '/contracts/#protocol'}>协议说明</a>分别运行检查。列出入口不代表通过。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="generate">周报反例 · 8 px</h2>
+    <p>在未占用同名文件的练习仓中，把代码保存为根目录下的 <code>weekly.html</code>。这里特意使用组内间距，让检查指出问题。</p>
+    <Code title="weekly.html · 待修复" code={sample} />
+  </section>
+  <section>
+    <h2 tabindex="-1" id="repair">检查与修复</h2>
+    <p>在仓库根目录执行。每次使用未占用的输出目录，保留前一次结果。首条预期退出 1。</p>
+    <Code title="检查一级面板" code="node tools/contracts.mjs run Surface weekly check-before weekly.html --strict-surface --surface-root main --surface-required section --theme night,day" />
+    <p>检查 <code>check-before/stdout</code> 的 <code>surface-gap</code>。实距 8 px，一级面板上下至少需要 24 px。仅把父容器的 <code>gap</code> 改为 <code>var(--sp-5)</code>。</p>
+    <Code title="复验并核对两份清单" code={`node tools/contracts.mjs run Surface weekly check-after weekly.html --strict-surface --surface-root main --surface-required section --theme night,day
+node tools/contracts.mjs verify check-before/run.json check-after/run.json`} />
+    <p>第二次预期退出 0。两份记录都能核对，质量判定分别为 FAIL 与 PASS。如需检查其他问题，去掉 <code>--strict-surface</code>，换用新的输出目录再运行。普通诊断不判通过，原生退出 0 时统一入口退出 3。<a href={base + '/contracts/#Surface'}>对照原生诊断与实测条件</a>。</p>
+  </section>
+  <section>
+    <h2 tabindex="-1" id="pack">维护与本地打包</h2>
+    <p>仅供维护者按仓内锁检查和构建。根包 <code>tight-surface@2.8.0</code> 为 private。</p>
+    <Code title="检查并打包" code="sh tools/check-and-pack.sh --with-stable" />
+    <p>全部通过后，从本轮 <code>RC output</code> 目录取 <code>meetrust-tight-surface-3.0.0.tgz</code>。将 <code>TGZ</code> 设为其绝对路径，在隔离项目根运行。若退出 126，核对路径和可执行名。</p>
+    <Code title="本地离线试用" code={'npx --offline --yes --package="$TGZ" tight-surface'} />
+  </section>
+</Doc>

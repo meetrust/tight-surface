@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Data Visualization · Interaction Lab</title>
+  <link rel="stylesheet" href="../reference.css">
+  <link rel="stylesheet" href="./chart.css">
+  <script type="module" src="./chart-entry.mjs"></script>
+</head>
+<body>
+  <main class="ref chart-page">
+    <header>
+      <a id="lab-home" href="./index.html">Interaction Lab</a>
+      <h1>Interactive data visualization</h1>
+    </header>
+    <figure class="request-figure" data-ts-surface="panel" aria-labelledby="chart-heading">
+      <figcaption>
+        <h2 id="chart-heading">FIG.01 · Completed requests by run</h2>
+        <p id="chart-source">Source: synthetic Interaction Lab fixture. Each cell counts completed requests for one run and series.
+          Missing means a count was not recorded. Totals sum recorded requests.</p>
+      </figcaption>
+      <div id="chart-controls" hidden>
+        <div id="chart-key" class="fig-key" role="group" aria-label="Filter by series"></div>
+        <p id="chart-status" role="status" aria-atomic="true"></p>
+        <div id="chart-axis" class="bars-axis" aria-hidden="true"></div>
+        <ol id="chart-bars" class="bar-list" role="list" aria-label="Recorded and missing request counts"></ol>
+      </div>
+    </figure>
+    <div class="request-table" data-ts-surface="table">
+      <table id="request-data" aria-describedby="chart-source">
+        <caption>All runs (requests)</caption>
+        <thead><tr><th scope="col">Run</th><th scope="col" id="local">Local</th><th scope="col" id="remote">Remote</th></tr></thead>
+        <tbody>
+          <tr id="run-a"><th scope="row">Run A</th><td>12</td><td>8</td></tr>
+          <tr id="run-b"><th scope="row">Run B</th><td>8</td><td>0</td></tr>
+          <tr id="run-c"><th scope="row">Run C</th><td>Missing</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <template id="series-control">
+      <button class="ref-button" type="button" aria-controls="chart-bars" aria-pressed="true">
+        <span class="chart-swatch" aria-hidden="true"></span>
+        <span class="chart-label"></span>
+        <span class="chart-filter-state" aria-hidden="true"></span>
+      </button>
+    </template>
+    <template id="bar-control">
+      <li><button class="ref-button" type="button" aria-pressed="false">
+        <span class="chart-label"></span>
+        <span class="chart-track" aria-hidden="true"></span>
+        <span class="chart-value"></span>
+      </button></li>
+    </template>
+  </main>
+  <div id="chart-react" hidden></div>
+</body>
+</html>

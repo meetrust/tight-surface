@@ -1,0 +1,27 @@
+---
+import tokens from '../../../design-system/tokens.json';
+
+const type = [['fs-xl','章节标题'],['fs-body','正文与说明'],['fs-sm','操作标签']];
+const colors = ['ink','dim','amber','ice','good','bad'];
+---
+<div class="samples">
+  <div>
+    <h3>字阶</h3>
+    {type.map(([name, text]) => <div class="type-sample">
+      <span style={{fontSize:'var(--'+name+')'}}>{text}</span>
+      <code>{name} · {tokens.fontSize.tokens.find(t => t.name === name)!.value.replace('px',' px')}</code>
+    </div>)}
+  </div>
+  <div>
+    <h3>主题色</h3>
+    <div class="palette">{colors.map(name => <span>
+      <span style={{background:'var(--'+name+')'}}></span>{name}
+    </span>)}</div>
+  </div>
+  <div>
+    <h3>间距</h3>
+    {tokens.spacing.tokens.filter(t => ['sp-2','sp-4','sp-5','sp-7'].includes(t.name)).map(({name,value}) =>
+      <div class="scale"><code>{name}</code><span class="ruler" style={{width:'var(--'+name+')'}}></span>
+        <span>{value.replace('px',' px')}</span></div>)}
+  </div>
+</div>

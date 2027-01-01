@@ -1,0 +1,64 @@
+{
+  "cli": "tools/contracts.mjs",
+  "target": "3.0.0",
+  "versions": {
+    "package.json": {
+      "version": "2.8.0",
+      "private": true
+    },
+    "design-system/tokens.json": {
+      "version": 1
+    },
+    "design-system/design-system.json": {
+      "v": 3
+    },
+    "tools/surface/manifest.json": {
+      "engineVersion": "1.1.2",
+      "ruleSetVersion": "4",
+      "fixtureSetVersion": "4",
+      "schemaVersion": 2
+    },
+    "tools/content/rules.json": {
+      "contract_version": "1.0.0-rc.2"
+    },
+    "tools/control-contract/rules.json": {
+      "contractVersion": "1.0.0-rc.1"
+    }
+  },
+  "contracts": {
+    "Surface": {
+      "guide": "tools/surface/README.md#规则",
+      "entry": "tools/page_check.py",
+      "rules": ["surface-gap", "surface-focus"],
+      "example": "tools/control-contract/reference/interaction-lab/async/report.css"
+    },
+    "Content": {
+      "guide": "docs/content-contract/specification.md",
+      "entry": "tools/content/cli.mjs",
+      "rules": ["CC-GEO-03", "CC-REACH-01", "CC-DATA-01"],
+      "example": "tools/content/fixtures/layout/manifest.json"
+    },
+    "Control": {
+      "guide": "docs/control-contract/specification.md",
+      "entry": "tools/control-contract/cli.mjs",
+      "rules": ["CTL-GEO-01", "CTL-HIT-02", "CTL-FOC-01"],
+      "example": "tools/control-contract/fixtures/reference-plan.mjs"
+    },
+    "Interaction": {
+      "guide": "design-system/interaction.md#async-action",
+      "motion": "design-system/motion.md#生命周期",
+      "entry": "tools/control-contract/reference/interaction-lab/async/regression.mjs",
+      "rules": ["IR-03", "IR-21"],
+      "example": "tools/control-contract/reference/interaction-lab/async/index.html",
+      "loaders": "design-system/async-action.md#选择反馈",
+      "patterns": "design-system/agent-ui-patterns.md"
+    },
+    "README": {
+      "guide": "design-system/github-readme.md",
+      "entry": "tools/readme_check.py",
+      "preview": "tools/readme_preview.py",
+      "example": "README.md",
+      "counterexamples": "tools/readme_check_test.py"
+    }
+  }
+}

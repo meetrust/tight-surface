@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<meta charset="utf-8">
+<title>Visible field-label semantics</title>
+<style>
+  :root { color-scheme: light; background: white; color: #24292f; }
+  :root[data-theme="night"] { color-scheme: dark; background: #101417; color: #ecf1f5; }
+  main > div { margin-block: 0.75rem; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .modern-sr-only { position: absolute; clip-path: inset(50%); }
+  .clipped-parent { width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+</style>
+<script>
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (theme === "night" || theme === "day") document.documentElement.dataset.theme = theme;
+</script>
+<main>
+  <div id="visible-explicit">
+    <label for="project">Project name</label>
+    <input id="project" placeholder="e.g. Forecast">
+  </div>
+  <div id="visible-wrap">
+    <label><span>Report format</span><select><option>CSV</option></select></label>
+  </div>
+  <span id="owner-label">Owner name</span>
+  <div id="visible-aria">
+    <div contenteditable="true" role="textbox" aria-labelledby="owner-label"></div>
+  </div>
+  <div id="visible-partial">
+    <label><span class="sr-only">Required:</span><span>Region</span><input></label>
+  </div>
+  <div id="sr-only-label">
+    <label><span class="sr-only">Hidden user name</span><input id="hidden-label"></label>
+  </div>
+  <div id="modern-hidden-label">
+    <span id="modern-clip" class="modern-sr-only">API key</span>
+    <input aria-labelledby="modern-clip">
+  </div>
+  <div id="label-in-overflow">
+    <div class="clipped-parent"><span id="overflow-label">Organization</span></div>
+    <input aria-labelledby="overflow-label">
+  </div>
+  <div id="ancestor-hidden-label">
+    <div hidden><label for="hidden-ancestor">Account email</label></div>
+    <input id="hidden-ancestor" type="email">
+  </div>
+  <div id="unassociated-label">
+    <label for="different-field">Unrelated field name</label>
+    <input aria-label="User name">
+  </div>
+  <div id="aria-name-only">
+    <input aria-label="Account email" type="email" placeholder="e.g. mine@company.invalid">
+  </div>
+  <div id="transparent-label">
+    <label><span style="opacity: 0">Hidden email</span><input type="email"></label>
+  </div>
+  <div id="filtered-label">
+    <label><span style="filter: opacity(0)">Completely transparent name</span><input></label>
+  </div>
+  <div id="masked-label">
+    <label><span style="mask-image: linear-gradient(transparent, transparent)">Completely masked name</span><input></label>
+  </div>
+  <div id="shape-unknown">
+    <label><span style="clip-path: circle(30%); display: inline-block">Clipped name</span><input></label>
+  </div>
+  <div id="hidden-controls">
+    <div hidden><input><input type="checkbox"></div>
+    <input type="hidden" name="token">
+    <input style="visibility: hidden">
+    <input class="sr-only">
+    <details><summary>Optional fields</summary><input type="email"></details>
+    <button aria-label="Expand"><span aria-hidden="true">+</span></button>
+  </div>
+  <div id="pagination" data-slot="pagination-controls">
+    <input type="number" aria-label="页码">
+  </div>
+  <div id="below-fold" style="margin-block-start: 110vh">
+    <label>Notes<textarea></textarea></label>
+  </div>
+</main>
+</html>

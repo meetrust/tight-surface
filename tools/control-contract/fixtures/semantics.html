@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control semantics regressions</title>
+  <link rel="stylesheet" href="/design-system/tokens.css">
+  <style>
+    body { margin: 20px; font: 16px/1.6 system-ui, sans-serif; background: var(--void); color: var(--ink); }
+    button { min-block-size: 32px; border: 1px solid var(--rule-2); background: var(--panel-2); color: var(--ink); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .partial { display: inline-block; vertical-align: middle; width: 17px; overflow: hidden; white-space: nowrap; }
+    .visual-mask { mask-image: linear-gradient(black, transparent); }
+  </style>
+</head>
+<body>
+  <main id="fixture"></main>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    document.documentElement.dataset.theme = params.get('theme') === 'night' ? 'night' : 'day';
+    const icon = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 8h14M8 1v14"/></svg>';
+    const cases = {
+      'll-w01-original': '<button id="operation" lang="zh" type="button" class="diag-pip" data-state="open" aria-current="step" aria-label="第 1 题：因果掩码，未作答">Q01</button>',
+      'll-w01-reference': '<button id="operation" lang="zh" type="button" class="diag-pip" data-state="open" aria-current="step" aria-label="Q01，第 1 题：因果掩码，未作答">Q01</button>',
+      'q01-is-not-q012': '<button id="operation" type="button" aria-label="Q012，Answer">Q01</button>',
+      'case-punctuation': '<label id="field-label" for="operation">First Name:</label> <input id="operation" aria-label="first name">',
+      'unicode-cjk': '<button id="operation" lang="zh" aria-label="导出记录，ÉQUIPE">导出记录，E&#x0301;quipe</button>',
+      'formula-equivalence': '<button id="operation" aria-label="11×3=33">11×3=33</button>',
+      'formula-mismatch': '<button id="operation" aria-label="11*3=33">11×3=33</button>',
+      'icon-named': '<button id="operation" aria-label="Add filter">' + icon + '</button>',
+      'icon-unlabelled': '<button id="operation">' + icon + '</button>',
+      'icon-has-text': '<button id="operation" aria-label="Add filter">' + icon + 'More</button>',
+      'icon-external-label': '<button id="operation" aria-labelledby="menu-title">' + icon + '</button><span id="menu-title">Add filter</span>',
+      'icon-hidden-label': '<button id="operation" aria-labelledby="menu-title">' + icon + '</button><span id="menu-title" hidden>Add filter</span>',
+      'hidden-by-aria': '<span aria-hidden="true"><button id="operation">Visible action</button></span>',
+      'wrong-disabled': '<button id="operation" disabled>Apply filters</button>',
+      'readonly-current-value': '<label for="operation">Run ID</label> <input id="operation" value="run_2026_12_07" readonly required aria-invalid="true">',
+      'state-mismatch': '<button id="operation" aria-checked="false" role="switch">Live updates</button>',
+      'tag-is-not-control': '<div id="operation"><button>Apply filters</button></div>',
+      'valid-describedby': '<label id="field-label" for="operation">First Name</label> <input id="operation" aria-label="backup" aria-labelledby="field-label" aria-describedby="assistive-one assistive-two"><span id="assistive-one" hidden>Enter your given name.</span><span id="assistive-two" class="sr-only">It appears on your report.</span>',
+      'missing-idref': '<button id="operation" aria-label="Fallback" aria-labelledby="missing">Apply filters</button>',
+      'self-idref': '<span id="resource">Audit report</span><button id="operation" aria-labelledby="operation resource" aria-label="Delete">Delete</button>',
+      'partial-label': '<button id="operation" aria-label="Deploy new version"><span class="partial">Deploy new version</span></button>',
+      'internal-underspecification': '<button id="operation" aria-label="Run"><span id="visible">Run</span> <span>audit</span></button>',
+      'external-replacement': '<span id="short">Summary</span> <button id="operation" aria-labelledby="short">Send report</button>',
+      'external-extension': '<span id="short">Summary</span> <button id="operation" aria-labelledby="operation short">Send report</button>',
+      'unsupported-label': '<button id="operation" aria-label="Deploy new version"><span class="visual-mask">Deploy new version</span></button>',
+      'supplemental-text': '<button id="operation" aria-labelledby="visible supplementary"><span id="visible">Save run</span><span id="supplementary" class="sr-only">as a draft</span></button>',
+    };
+    const name = params.get('case') ?? 'll-w01-reference';
+    if (!Object.hasOwn(cases, name)) throw new Error('Undefined semantics fixture');
+    document.getElementById('fixture').innerHTML = cases[name];
+    document.documentElement.dataset.fixtureReady = 'true';
+  </script>
+</body>
+</html>

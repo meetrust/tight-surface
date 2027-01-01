@@ -1,0 +1,62 @@
+@import '../../../../design-system/tokens.css';
+
+html[data-theme='day'] { color-scheme: light; }
+html[data-theme='night'] { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-width: 700px;
+  padding: 16px;
+}
+
+h1 { margin-block: 0 16px; font-size: 24px; }
+h2 { font-size: 20px; }
+
+form,
+nav { display: grid; justify-items: start; gap: 8px; margin-block-end: 16px; }
+
+input { font: inherit; max-width: min(230px, 100%); }
+a { color: var(--ice); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap, .clip { inline-size: 140px; margin-block: 8px; }
+.wrap { overflow-wrap: anywhere; }
+.clip { overflow: hidden; white-space: nowrap; }
+
+.table-scroll {
+  max-inline-size: 230px;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+}
+
+.table-scroll table {
+  inline-size: 640px;
+  table-layout: fixed;
+  text-align: start;
+}
+
+.table-scroll th,
+.table-scroll td { border: 1px solid var(--rule); padding: 4px; text-align: start; }
+
+html:not([data-remediation='1']) #remediation { display: none; }
+.remediation-label-clip { display: inline-block; inline-size: 3px; margin-inline-end: 8px; overflow: hidden; white-space: nowrap; }
+.remediation-transparent { color: transparent; }

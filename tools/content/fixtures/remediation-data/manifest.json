@@ -1,0 +1,327 @@
+[
+  {
+    "id": "ts-p02-r04-data-visibility",
+    "file": "visibility.html",
+    "widths": [
+      320,
+      1440
+    ],
+    "checks": [
+      {
+        "id": "CC-DATA-01",
+        "selector": "#ordinary",
+        "region": "ordinary",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#clipped",
+        "region": "clipped",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          }
+        },
+        "status": "NOT_TESTED"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#transparent",
+        "region": "transparent",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          }
+        },
+        "status": "NOT_TESTED"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#hidden-ancestor",
+        "region": "hidden-ancestor",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          }
+        },
+        "status": "NOT_TESTED"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#partially-clipped",
+        "region": "partially-clipped",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          }
+        },
+        "status": "NOT_TESTED"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#machine-count",
+        "region": "machine-count",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "data",
+            "attribute": "value"
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#wrong-machine-count",
+        "region": "wrong-machine-count",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "data",
+            "attribute": "value"
+          }
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#wrong-visual-count",
+        "region": "wrong-visual-count",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          }
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#masked",
+        "region": "masked",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "count": {
+            "selector": "output"
+          }
+        },
+        "status": "UNSUPPORTED"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#visible-rows",
+        "region": "visible-rows",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "rows": {
+            "selector": "[data-id]",
+            "id_attribute": "data-id",
+            "fields": [
+              {
+                "key": "name",
+                "selector": "span",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#partial-rows",
+        "region": "partial-rows",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "rows": {
+            "selector": "[data-id]",
+            "id_attribute": "data-id",
+            "fields": [
+              {
+                "key": "name",
+                "selector": "span",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "status": "NOT_TESTED"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#hidden-rows",
+        "region": "hidden-rows",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "rows": {
+            "selector": "[data-id]",
+            "id_attribute": "data-id",
+            "fields": [
+              {
+                "key": "name",
+                "selector": "span",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#machine-rows",
+        "region": "machine-rows",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "rows": {
+            "selector": "[data-id]",
+            "id_attribute": "data-id",
+            "fields": [
+              {
+                "key": "name",
+                "selector": ":scope",
+                "type": "string",
+                "attribute": "data-name"
+              }
+            ]
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "CC-DATA-01",
+        "selector": "#mixed-rows",
+        "region": "mixed-rows",
+        "component": "RemediationData",
+        "options": {
+          "source": {
+            "kind": "local",
+            "id": "remediation-data-one",
+            "path": "one.json",
+            "sha256": "977fa2b3251c591189b985f905af0e36f0631a40be18673eef3c4d8c5f84ad63"
+          },
+          "basis": "unique entity IDs in the selected fixture snapshot",
+          "rows": {
+            "selector": "[data-id]",
+            "id_attribute": "data-id",
+            "fields": [
+              {
+                "key": "name",
+                "selector": "span",
+                "type": "string"
+              },
+              {
+                "key": "rank",
+                "selector": "data",
+                "type": "integer",
+                "attribute": "value"
+              }
+            ]
+          }
+        },
+        "status": "PASS"
+      }
+    ]
+  }
+]

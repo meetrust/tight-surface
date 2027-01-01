@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control gate cases</title>
+<style>
+  #rotated { transform: rotate(12deg) }
+  [data-theme="night"] { background: #17191c; color: #e6e9ed }
+</style>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || 'day';</script>
+<button id="first" type="button">First</button>
+<button id="second" type="button">Second</button>
+<button id="missing-name" type="button"></button>
+<button id="rotated" type="button">Rotated</button>
+</html>

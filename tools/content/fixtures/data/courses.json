@@ -1,0 +1,17 @@
+{
+  "id": "stanford-reference-courses",
+  "basis": "unique published course IDs in the selected fixture snapshot",
+  "entities": [
+    {"id":"CS221","name":"Artificial Intelligence"},
+    {"id":"CS224N","name":"Natural Language Processing"},
+    {"id":"CS224W","name":"Machine Learning with Graphs"},
+    {"id":"CS229","name":"Machine Learning"},
+    {"id":"CS230","name":"Deep Learning"},
+    {"id":"CS231N","name":"Computer Vision"},
+    {"id":"CS234","name":"Reinforcement Learning"},
+    {"id":"CS236","name":"Deep Generative Models"},
+    {"id":"CS25","name":"Transformers United"},
+    {"id":"CS336","name":"Language Modeling from Scratch"},
+    {"id":"CS329Z","name":"Machine Learning Systems"}
+  ]
+}
