@@ -1,3 +1,4 @@
+const base = new URL('.', import.meta.url).pathname.slice(0, -1);
 const params = new URLSearchParams(location.search);
 const html = document.documentElement;
 const home = document.querySelector('#lab-home');
@@ -10,8 +11,8 @@ let loader = params.get('loader');
 // The reference pages set their own query string during mounting.
 function navigation() {
   const local = /^\/(?:(?:start|foundations|components|interaction|patterns|contracts|adoption)\/|examples\/guide\/(?:\?[^#]*)?)?#[\w-]+$/;
-  home.href = local.test(from) ? from : fallback;
-  if (home.pathname === '/examples/guide/') {
+  home.href = local.test(from) ? base + from : fallback;
+  if (home.pathname === base + '/examples/guide/') {
     const back = new URL(home.href);
     back.searchParams.set('theme', html.dataset.theme);
     home.href = back;
@@ -19,16 +20,16 @@ function navigation() {
   } else if (home.hash === '#loaders') {
     home.textContent = '返回四种加载器';
     if (loader) home.search = '?loader=' + encodeURIComponent(loader);
-  } else if (home.pathname === '/') home.textContent = '返回首页';
-  else if (home.pathname !== '/interaction/') home.textContent = home.pathname === '/patterns/' ? '返回界面模式' : '返回文档';
+  } else if (home.pathname === base + '/') home.textContent = '返回首页';
+  else if (home.pathname !== base + '/interaction/') home.textContent = home.pathname === base + '/patterns/' ? '返回界面模式' : '返回文档';
 
   for (const link of document.querySelectorAll('.try a[href^="/"]')) {
     const url = new URL(link.href);
     const back = new URL(location.href);
     back.hash = link.closest('article').querySelector('h2').id;
     back.searchParams.set('resume', '1');
-    url.searchParams.set('from', back.pathname + back.search + back.hash);
-    if (url.pathname.startsWith('/examples/')) {
+    url.searchParams.set('from', back.pathname.slice(base.length) + back.search + back.hash);
+    if (url.pathname.startsWith(base + '/examples/')) {
       url.searchParams.set('theme', html.dataset.theme);
       if (params.get('adapter') === 'react') url.searchParams.set('adapter', 'react');
     }

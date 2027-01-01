@@ -1,4 +1,4 @@
-export {};
+import { base } from './nav';
 
 const html = document.documentElement;
 const theme = document.querySelector<HTMLButtonElement>('.theme')!;
@@ -15,20 +15,20 @@ const from = new URLSearchParams(location.search).get('from');
 const galleryReturn = /^\/#demo-[\w-]+$/.test(from ?? '');
 if (from && (galleryReturn || from.startsWith('/examples/guide/?'))) {
   const link = document.createElement('a');
-  link.setAttribute('href', from);
+  link.setAttribute('href', base + from);
   link.textContent = galleryReturn ? '返回示例画廊' : '返回交互速查';
   document.getElementById(location.hash.slice(1))?.after(link);
 }
 
 function themeState() {
   theme.setAttribute('aria-pressed', String(html.dataset.theme === 'day'));
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="/examples/"], .tiles a[id^="demo-"]')) {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(`a[href^="${base}/examples/"], .tiles a[id^="demo-"]`)) {
     const params = new URLSearchParams(link.search);
     const id = link.id.startsWith('demo-') ? link.id : link.closest<HTMLElement>('[data-ir]')?.dataset.ir
       ?? link.closest<HTMLElement>('[data-component]')?.dataset.component
       ?? link.closest('.showcase')?.id ?? link.closest('section')?.querySelector('h2')?.id;
-    if (!params.has('resume')) params.set('from', location.pathname + '#' + (id || 'top'));
-    if (link.pathname.startsWith('/examples/')) params.set('theme', html.dataset.theme!);
+    if (!params.has('resume')) params.set('from', location.pathname.slice(base.length) + '#' + (id || 'top'));
+    if (link.pathname.startsWith(base + '/examples/')) params.set('theme', html.dataset.theme!);
     link.setAttribute('href', link.pathname + '?' + params + link.hash);
   }
 }
@@ -157,7 +157,7 @@ const feedbackMs = parseFloat(getComputedStyle(html).getPropertyValue('--dur-loo
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
   button.hidden = false;
   const code = button.closest('.term')!.querySelector('code')!;
-  const label = button.querySelector('span')!;
+  const result = button.parentElement!.querySelector('[role=status]')!;
   const icon = button.querySelector('use')!;
   const pre = code.parentElement!;
   // Like the Lab table, keep arrow keys local in WebKit when the code overflows.
@@ -175,8 +175,9 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')
     clearTimeout(timer);
     button.classList.remove('ok');
     icon.setAttribute('href', '#i-code');
-    label.textContent = '复制';
+    result.textContent = '';
   }
+  code.addEventListener('change', reset);
   window.addEventListener('pagehide', reset);
   button.onclick = async () => {
     clearTimeout(timer);
@@ -196,7 +197,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')
     if (id !== attempt) return;
     button.classList.toggle('ok', ok);
     icon.setAttribute('href', ok ? '#i-check' : '#i-x');
-    label.textContent = ok ? '已复制' : '复制失败，请手动复制';
+    result.textContent = ok ? '已复制' : '复制失败，请手动复制';
     if (ok) timer = window.setTimeout(reset, feedbackMs);
   };
 }

@@ -2,11 +2,12 @@
 
 版本号遵循语义化版本。v2.3.0 是迁入 GitHub 时的第一个标签；更早的版本按 Design System artifact 的修改记录补记，没有对应的 Git 标签。
 
-## v3.0.0 · 研发中
+## v3.0.0
 
-- 官网、仓内五类契约和双语 README 采用同一份源码。根包仍是私有的 `tight-surface@2.8.0`。
+- 2026-12-31（UTC），`@meetrust/tight-surface@3.0.0` 已发布至 npm，`latest` 指向 3.0.0。原包由[公开提交 85efb695186c](https://github.com/meetrust/tight-surface/commit/85efb695186c51ea080c4dff74725b4a80390375) 构建，包含长文换行与周报窄屏修订。`rc` 保留 3.0.0-rc.1。
+- 在项目根运行 `npx --yes @meetrust/tight-surface`。固定安装或从未改动的公开 RC 升级用 `npx --yes @meetrust/tight-surface@3.0.0`。根包仍是私有的 `tight-surface@2.8.0`。
 - 补齐等半径圆角目标的命中测量，校正 Kumo Tabs 的常规和触控尺寸。目录、复制、开合与横向滚动片段可以实际操作。
-- Codex 已实测安装公开预发布包 `@meetrust/tight-surface@3.0.0-rc.1`。npm 的 `latest` 也指向该版本。长文换行与周报窄屏修订仅在本地包中提供，稳定版尚未发布。
+- 后续官网与双语 README 更新了安装、周报和检查路径。站点适配 `/tight-surface/`，修正复制按钮名称、移动开场误中断与图册定位，技术页先展示示例和结果。源码发布以 [GitHub Releases](https://github.com/meetrust/tight-surface/releases) 为准，官网入口见仓库 About 中实际列出的 Website。
 
 ## [2.8.0] · 契约定稿与发布门禁
 

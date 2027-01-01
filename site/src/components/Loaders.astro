@@ -1,4 +1,5 @@
 ---
+import { base } from '../nav';
 import tokens from '../../../design-system/tokens.json';
 import Icon from './Icon.astro';
 import report from '@lab/async/index.html?raw';
@@ -19,7 +20,7 @@ const loops = styles.match(/\.glyph \{ display: block;[\s\S]+?(?=@media)/)![0];
 {gallery ? (
   <div class="glyphs">
     {choices.map(([,id,glyph,label]) =>
-      <a id={'demo-'+id} href={'/examples/async/?loader='+id}>
+      <a id={'demo-'+id} href={base + '/examples/async/?loader='+id}>
         <Fragment set:html={glyph} /><span>{label}</span>
       </a>)}
   </div>
@@ -62,7 +63,7 @@ const loops = styles.match(/\.glyph \{ display: block;[\s\S]+?(?=@media)/)![0];
         <Icon name="pause" /><span>暂停动画</span>
       </button>
     </div>
-    <p><b role="status">启用脚本试播。</b>到示例页点<a href="/examples/async/?loader=L24">生成报告</a>，按本地计算结果停转。</p>
+    <p><b role="status">启用脚本试播。</b>六片叶片开合三轮，调时只影响本次演示。到示例页点<a href={base + '/examples/async/?loader=L24'}>生成报告</a>，按本地计算结果停转。</p>
   </div>
 ) : (
 <div id="previews">
@@ -84,8 +85,8 @@ const loops = styles.match(/\.glyph \{ display: block;[\s\S]+?(?=@media)/)![0];
   </div>
   <p>打开报告后点“生成报告”，用本地 Worker 处理可编辑的样本，观察进度、取消与重试。</p>
   <div class="actions">
-    <a class="act primary" href="/examples/async/">打开动效示例 <Icon name="move-right" /></a>
-    <a class="act" href="/examples/async/?adapter=react">用 React 打开</a>
+    <a class="act primary" href={base + '/examples/async/'}>打开动效示例 <Icon name="move-right" /></a>
+    <a class="act" href={base + '/examples/async/?adapter=react'}>用 React 打开</a>
   </div>
 </div>
 )}

@@ -1,6 +1,7 @@
 ---
 import '@lab/lab.css';
-const home = Astro.url.pathname === '/';
+import { base } from '../nav';
+const home = Astro.url.pathname === base + '/';
 ---
 <div class="pointer" id={home ? "pointer" : undefined} data-kind={home ? "motion" : undefined} data-ts-surface="panel">
   <div>

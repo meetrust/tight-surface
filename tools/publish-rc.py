@@ -40,7 +40,7 @@ def checked_artifact(run_id, local, version):
     tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
     commit = json.loads(github("git/commits/" + head))
     require(head == tip["object"]["sha"] and commit["tree"]["sha"] == tree
-            and [p["sha"] for p in commit["parents"]] == ["325763118e96ea3bf3e00bacaee46556dd9d48ab"],
+            and [p["sha"] for p in commit["parents"]] == ["85efb695186c51ea080c4dff74725b4a80390375"],
             "Expected the verified preview child with the local tree")
     jobs = json.loads(github(f"{path}/attempts/{attempt}/jobs"))["jobs"]
     require({j["name"]: j["conclusion"] for j in jobs} == {

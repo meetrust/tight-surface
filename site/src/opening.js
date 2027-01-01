@@ -22,7 +22,12 @@
     mark.remove();
     ruler.remove();
   }
-  for (const type of ['pointerdown', 'keydown', 'click', 'wheel', 'scroll', 'resize', 'pagehide']) {
+  // A mobile viewport can emit resize during initialization without changing size.
+  const { innerWidth: width, innerHeight: height } = window;
+  window.addEventListener('resize', () => {
+    if (innerWidth !== width || innerHeight !== height) finish();
+  }, { signal });
+  for (const type of ['pointerdown', 'keydown', 'click', 'wheel', 'scroll', 'pagehide']) {
     window.addEventListener(type, finish, { capture: true, passive: true, signal });
   }
   document.addEventListener('visibilitychange', finish, { signal });

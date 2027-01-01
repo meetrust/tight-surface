@@ -1,4 +1,5 @@
 ---
+import { base } from '../nav';
 import Doc from '../components/Doc.astro';
 import Code from '../components/Code.astro';
 import Pointer from '../components/Pointer.astro';
@@ -18,10 +19,10 @@ const topics = [
 ];
 const chapters = [...topics.map(([name, title]) => [name.split(' ')[0], title]), ['loaders','四种加载器'], ['motion','动效与生命周期']];
 ---
-<Doc description="按任务找动作。每项都有可操作的入口，速查页列出用法、验收步骤和常见误用。" {chapters}>
+<Doc description="按六类任务试用交互。速查页支持搜索、筛选和逐项查看验收步骤。" {chapters}>
   <div class="actions" slot="actions">
-    <a class="act primary" href="/examples/guide/">搜索 25 项交互</a>
-    <a class="act" href="#loaders">试用加载器</a>
+    <a class="act primary" href={base + '/examples/guide/'}>搜索 25 项交互</a>
+    <a class="act" href="#loaders">试用四种加载器</a>
   </div>
   {topics.map(([family, title, lead], i) => <section>
     <h2 tabindex="-1" id={chapters[i][0]}>{title}</h2>
@@ -29,15 +30,15 @@ const chapters = [...topics.map(([name, title]) => [name.split(' ')[0], title]),
     {i === 2 && <details class="fold">
       <summary><Icon name="chevron-right" />试着展开，观察箭头方向</summary>
       <p>按空格收起后再按 Tab。折叠的内容退出焦点顺序，减弱动效时箭头立即切换方向。</p>
-      <a href="/examples/guide/#IR-11">查看图标用法</a>
+      <a href={base + '/examples/guide/#IR-11'}>查看图标用法</a>
     </details>}
     <p>{lead}</p>
     {entries.filter(m => m[4] === family).map(([,id,cn,en]) => {
       const [url, instruction, token] = actions[id];
       return <div class="ir" data-ir={id}>
-        <h3 id={id} tabindex="-1"><a href={'/examples/guide/#'+id}>{id} · {cn}</a> <small lang="en">{en}</small></h3>
+        <h3 id={id} tabindex="-1">{cn} <small lang="en">{id} · {en}</small></h3>
         <p>{instruction}</p>
-        <div class="actions"><code>{token}</code><a href={url}>操作示例</a><a href={'/examples/guide/#'+id}>规范与反例</a></div>
+        <div class="actions"><a href={base + url} aria-label={'操作示例 · '+cn}>操作示例</a><a href={base + '/examples/guide/#'+id} aria-label={'规范与反例 · '+cn}>规范与反例</a><code>{token}</code></div>
       </div>
     })}
     {i === 0 && <p>多级菜单根据实际弹出方向和鼠标轨迹计算临时安全区。转向其他目标、关闭或卸载后释放。仅收起次要动作，打开、撤销、错误和安全提示保持可见。</p>}
@@ -60,7 +61,7 @@ window.addEventListener('pagehide', release, { once: true });`} />
   </section>
   <section>
     <h2 id="motion" tabindex="-1">动效与生命周期</h2>
-    <p>状态过渡用 <code>--dur</code>，抽屉用 <code>--dur-drawer</code>，循环用 <code>--dur-loop</code>。统一采用 <code>--ease</code>，匀速循环用 linear。<a href="/foundations/#tokens">查动效参数</a>。</p>
+    <p>状态过渡用 <code>--dur</code>，抽屉用 <code>--dur-drawer</code>，循环用 <code>--dur-loop</code>。统一采用 <code>--ease</code>，匀速循环用 linear。<a href={base + '/foundations/#tokens'}>查动效参数</a>。</p>
     <p>按退出、移动、进入、连线的顺序编排。保留项从旧位置过渡，反向操作从当前画面接续。拖动松手需要惯性时才考虑阻尼，必须保留等价单击和键盘入口。</p>
     <p>暂停只管视觉循环。切后台、离屏、隐藏时停转，终态和卸载释放订阅、计时及动画。系统减弱动效时直接显示结果，保留可访问名称、焦点和操作。</p>
     <p>回归采样先锁定主题、视口与事件时刻。定位动画帧可检查几何关系，实时性能要另测。让 Agent 交付触发、中断和结束的证据。</p>

@@ -21,7 +21,18 @@ function openPlate(hash: string) {
 }
 
 openPlate(plates.some(link => link.hash === location.hash) ? location.hash : plates[0].hash);
-window.addEventListener('hashchange', () => openPlate(location.hash));
+window.addEventListener('hashchange', () => {
+  openPlate(location.hash);
+  const saved = filters.find(f => f.dataset.filter === history.state?.gallery?.kind);
+  if (saved && saved !== current) show(saved);
+  // A fragment change within this page can point into a filtered-out example.
+  const target = gallery.querySelector<HTMLElement>(':target');
+  if (target?.closest('[data-kind][inert]')) {
+    show(filters[0]);
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: 'instant' });
+  }
+});
 for (const link of plates) link.onfocus = () => {
   if (link.matches(':focus-visible')) link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 };
@@ -32,11 +43,17 @@ for (const link of plates) link.onclick = event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   openPlate(link.hash);
-  link.focus({ preventScroll: true });
-  const atlas = link.parentElement!;
-  const box = atlas.getBoundingClientRect();
-  if (box.top < galleryTop() || box.bottom > innerHeight / 2) {
-    (box.height > innerHeight / 2 ? link : atlas).scrollIntoView();
+  if (matchMedia('(max-width: 760px)').matches) {
+    const panel = document.getElementById(link.hash.slice(1))!;
+    panel.focus({ preventScroll: true });
+    panel.scrollIntoView({ behavior: 'instant' });
+  } else {
+    link.focus({ preventScroll: true });
+    const atlas = link.parentElement!;
+    const box = atlas.getBoundingClientRect();
+    if (box.top < galleryTop() || box.bottom > innerHeight / 2) {
+      (box.height > innerHeight / 2 ? link : atlas).scrollIntoView();
+    }
   }
   history.replaceState({ ...history.state, gallery: { kind: current.dataset.filter } }, '', link.hash);
 };

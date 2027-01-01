@@ -1,3 +1,4 @@
+import { base } from '../nav';
 import { useLayoutEffect, useRef, useState } from 'react';
 
 const choices = [2, 4, 5, 6];
@@ -35,11 +36,11 @@ export default function Measure() {
     </div>
     <p role="status" aria-atomic="true">
       <b className={short ? 'bad' : 'good'}>{gap === undefined ? '静态示意值' : '浏览器实距'} {gap ?? 24} px</b>
-      {short ? '“下周安排”距上方不足 24 px。选 sp-5 修复。' :
+      {short ? '面板间距不足 24 px。选 sp-5 修复。' :
         '已达一级表面下限。选 sp-2 试试反例。'}
     </p>
     <noscript>启用脚本后可切换间距并测量。</noscript>
-    <a className="deeper diagnosis" href="/contracts/#Surface">对照 surface-gap 离线诊断
+    <a className="deeper diagnosis" href={base + '/contracts/#Surface'}>对照 surface-gap 离线诊断
       <svg className="i" aria-hidden="true"><use href="#i-chevron-right" /></svg>
     </a>
   </>;

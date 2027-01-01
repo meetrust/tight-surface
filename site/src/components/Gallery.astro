@@ -1,4 +1,5 @@
 ---
+import { base } from '../nav';
 import Icon from './Icon.astro';
 import Pointer from './Pointer.astro';
 import Loaders from './Loaders.astro';
@@ -25,7 +26,7 @@ const runs = [...chart.matchAll(/<th scope="row">(Run .)<\/th><td>([^<]+)<\/td>/
   </div>
   <div class="tiles" data-ts-repeat-group>
     <article data-kind="design" data-ts-surface="panel">
-      <h3><a id="demo-button" href="/components/#button">按钮与提示 <Icon name="move-right" /></a></h3>
+      <h3><a id="demo-button" href={base + '/components/#button'}>按钮与提示 <Icon name="move-right" /></a></h3>
       <div class="spec-buttons">
         <button type="button" class="act primary" popovertarget="gap-tip">查看间距</button>
         <button type="button" class="act sm" popovertarget="gap-tip">紧凑</button>
@@ -34,12 +35,12 @@ const runs = [...chart.matchAll(/<th scope="row">(Run .)<\/th><td>([^<]+)<\/td>/
       <p>常规 36 px，紧凑 26 px。按 Esc 关闭提示。</p>
     </article>
     <article data-kind="motion" data-ts-surface="panel">
-      <h3><a id="demo-loaders" href="/interaction/#loaders">四种加载器 <Icon name="move-right" /></a></h3>
+      <h3><a id="demo-loaders" href={base + '/interaction/#loaders'}>四种加载器 <Icon name="move-right" /></a></h3>
       <Loaders gallery />
       <p>选择图形进入异步报告，试试取消与重试。</p>
     </article>
     <article data-kind="data" data-ts-surface="panel">
-      <h3><a id="demo-chart" href={actions['IR-25'][0]}>交互数据图 <Icon name="move-right" /></a></h3>
+      <h3><a id="demo-chart" href={base + actions['IR-25'][0]}>交互数据图 <Icon name="move-right" /></a></h3>
       <div class="bars" data-ts-role="marks">
         {runs.map(([,run,value]) => <div><span>{run}</span>
           <span>{value !== 'Missing' && <i style={{width: Number(value)/12*100+'%'}} />}</span>
@@ -48,7 +49,7 @@ const runs = [...chart.matchAll(/<th scope="row">(Run .)<\/th><td>([^<]+)<\/td>/
       <p>Local 完成请求数 · 合成样本。切换系列看明细。</p>
     </article>
     <article data-kind="design" data-ts-surface="panel">
-      <h3 id="tokens" tabindex="-1"><a id="demo-spacing" href="/foundations/#spacing">SDS 空间尺度 <Icon name="move-right" /></a></h3>
+      <h3 id="tokens" tabindex="-1"><a id="demo-spacing" href={base + '/foundations/#spacing'}>SDS 空间尺度 <Icon name="move-right" /></a></h3>
       <div class="scales">
         {tokens.spacing.tokens.slice(1,6).map(({name,value}) => <div class="scale"><span>{name}</span>
           <span class="ruler" style={{width:'var(--'+name+')'}}></span>{value.replace('px',' px')}</div>)}
@@ -56,7 +57,7 @@ const runs = [...chart.matchAll(/<th scope="row">(Run .)<\/th><td>([^<]+)<\/td>/
       <p>组内用小间距，独立面板按层级留白。</p>
     </article>
     <article data-kind="motion" data-ts-surface="panel">
-      <h3><a id="demo-icon" href={actions['IR-11'][0]}>语义图标 <Icon name="move-right" /></a></h3>
+      <h3><a id="demo-icon" href={base + actions['IR-11'][0]}>语义图标 <Icon name="move-right" /></a></h3>
       <details class="fold">
         <summary><Icon name="chevron-right" />常见误用</summary>
         <p>让箭头一直摆动，或让图标和文字分别触发同一个开关。</p>
@@ -64,25 +65,25 @@ const runs = [...chart.matchAll(/<th scope="row">(Run .)<\/th><td>([^<]+)<\/td>/
       <p>展开或收起，观察箭头如何指示当前状态。</p>
     </article>
     <article data-kind="agent" data-ts-surface="panel">
-      <h3><a id="demo-preview" href="/examples/patterns/#open-preview">制品预览 <Icon name="move-right" /></a></h3>
+      <h3><a id="demo-preview" href={base + '/examples/patterns/#open-preview'}>制品预览 <Icon name="move-right" /></a></h3>
       <div class="excerpt"><b>latency.md</b>{report.split('\n').slice(2,5).map(line => <span>{line.slice(2)}</span>)}</div>
       <p>原版报告摘录。预览只读，检查需单独授权。</p>
     </article>
     <article data-kind="motion" data-ts-surface="panel">
-      <h3><a id="demo-scroll" href={actions['IR-06'][0]+'#benchmarks'}>滚动与定位 <Icon name="move-right" /></a></h3>
+      <h3><a id="demo-scroll" href={base + actions['IR-06'][0]+'#benchmarks'}>滚动与定位 <Icon name="move-right" /></a></h3>
       <nav class="mini-nav" aria-label="跳到阅读示例的章节">
         {['Overview','Benchmarks','Sources'].map(name =>
-          <a id={'demo-'+name} href={actions['IR-06'][0]+'#'+name.toLowerCase()}>{name}</a>)}
+          <a id={'demo-'+name} href={base + actions['IR-06'][0]+'#'+name.toLowerCase()}>{name}</a>)}
       </nav>
       <p>进入任一章节，上下滚动，观察吸顶目录。</p>
     </article>
     <article data-kind="motion" data-ts-surface="panel">
-      <h3><a id="demo-panel" href={actions['IR-17'][0]}>阅读面板 <Icon name="move-right" /></a></h3>
+      <h3><a id="demo-panel" href={base + actions['IR-17'][0]}>阅读面板 <Icon name="move-right" /></a></h3>
       <div class="spread" data-ts-role="marks"><span>Reader guide</span><span>Notes</span></div>
       <p>打开 Notes，试试在侧栏和抽屉间保留草稿。</p>
     </article>
     <article data-kind="data" data-ts-surface="panel">
-      <h3 id="quality" tabindex="-1"><a id="demo-surface" href="/contracts/#Surface">间距检查与修复 <Icon name="move-right" /></a></h3>
+      <h3 id="quality" tabindex="-1"><a id="demo-surface" href={base + '/contracts/#Surface'}>间距检查与修复 <Icon name="move-right" /></a></h3>
       <div class="outcomes">
         <div><code>--sp-2</code><b>8 px</b><strong class="bad">拒绝</strong></div>
         <div><code>--sp-5</code><b>24 px</b><strong class="good">通过</strong></div>

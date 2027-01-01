@@ -1,4 +1,5 @@
 ---
+import { base } from '../nav';
 import Doc from '../components/Doc.astro';
 import Code from '../components/Code.astro';
 import TokenSamples from '../components/TokenSamples.astro';
@@ -21,17 +22,18 @@ const sds = [
   ['Accessible & Adaptive Layout','缩放或换行后维持阅读顺序、滚动锚点和键盘可达性。'],
 ];
 ---
-<Doc description="按内容关系选间距。切换日间主题只改变颜色，布局和控件尺寸保持不变。" {chapters}>
+<Doc description="切换日间主题，对照字阶、色彩和间距。两套主题共用布局和控件尺寸。" {chapters}>
   <section>
-    <h2 id="spacing" tabindex="-1">空间与间距</h2>
+    <h2 id="spacing" tabindex="-1">字阶、主题色与间距</h2>
     <TokenSamples />
-    <p>一级独立表面上下至少相隔 24 px。同组重复表面与嵌套表面，两轴至少留 8 px。组件自己管内边距，排列交给父容器。</p>
+    <p>周报的两个一级面板上下至少留 <strong>24 px</strong>（sp-5）。同组重复表面与嵌套表面，两轴至少留 <strong>8 px</strong>（sp-2）。</p>
+    <div class="actions"><a class="act primary" href={base + '/#compare'}>在周报中切换间距</a><a href="#tokens">查找 Token</a></div>
     <Code title="页面一级表面 · CSS" code={`.panels {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-5);
 }`} />
-    <p>先引入 <code>design-system/tokens.css</code>，再把这段样式应用到共同父容器。子项无需另加外边距。<a href="/#compare">动手调间距</a>。</p>
+    <p>先引入 <code>design-system/tokens.css</code>，再把这段样式应用到共同父容器。组件自己管内边距，子项无需另加外边距。</p>
     <p>声明 <code>data-ts-gap</code> 只约束直接布局子项。给定目标 T 和下限 F，判据为 <code>[max(T - 1, F - 0.1), T + 1]</code> CSS px。还要量包装层内的真实表面。仅同轴接缝与合规边框允许 <code>data-surface-attached</code> 附着例外。</p>
   </section>
   <section>
@@ -73,13 +75,13 @@ chapter.gap             64`} />
   <section>
     <h2 id="density" tabindex="-1">密度与焦点</h2>
     <div class="actions">
-      <a class="act sm" href="/components/#button">紧凑 · 26 px</a>
-      <a class="act" href="/components/#button">常规 · 36 px</a>
+      <a class="act sm" href={base + '/components/#button'}>紧凑 · 26 px</a>
+      <a class="act" href={base + '/components/#button'}>常规 · 36 px</a>
       <span>按 Tab 比较焦点环和命中范围。</span>
     </div>
     <p>Compact 用于表格和工作台，Comfortable 用于一般应用，Spacious 用于阅读和引导。窄屏让同一设置的说明、状态和操作一起换行，文字左右保留至少 16 px。</p>
     <p>焦点环 2 px，外偏 3 px。可聚焦表面和列表行净距严格大于 5 px。<code>data-ts-role="control-list"</code> 保留 6 px 行距，逐项按 Tab 检查裁切、遮挡和可操作范围。</p>
     <p>正文实际底色对比至少 4.5∶1，24 px 及以上文字至少 3∶1。用 320 px 视口和放大文字复核重排。对宽代码保留可聚焦的横向滚动区。</p>
-    <p>触屏有直接入口，键盘可退出。系统减弱动效时直接显示结果。<a href="/interaction/#motion">查看动效与生命周期</a>。</p>
+    <p>触屏有直接入口，键盘可退出。系统减弱动效时直接显示结果。<a href={base + '/interaction/#motion'}>查看动效与生命周期</a>。</p>
   </section>
 </Doc>

@@ -1,4 +1,5 @@
 ---
+import { base } from '../nav';
 import Doc from '../components/Doc.astro';
 import source from '../../../design-system/agent-ui-patterns.md?raw';
 
@@ -24,27 +25,31 @@ const patterns = source.split(/<a name="ae05-\d+"><\/a>/).slice(1).map((part,i) 
   const ir = [...new Set(part.match(/IR-\d+/g))];
   return {id: 'ae05-'+number, title, name: names[i], contract: contracts[i], example: examples[i], fields, ir};
 });
-const chapters = [['task','操作说明'], ...patterns.map(({id,name}) => [id,name])];
+const chapters = [['task','检查本地报告'], ...patterns.map(({id,name}) => [id,name])];
 ---
-<Doc description="用同一份本地报告，练习授权、查看工具调用、从失败恢复和审查结果。每个入口都会打开一次新任务。" {chapters}>
+<Doc description="用一份报告练习授权、核对证据和失败恢复。每次打开示例都从新任务开始。" {chapters}>
   <section>
-    <h2 id="task" tabindex="-1">检查并接收报告</h2>
-    <p>预览可选。保留 v1，依次选择“启动检查”“允许本次”“执行检查”。浏览器只读本地样本，计算字节数和 SHA-256。换成改动版后再核一次，比较同长文件。</p>
-    <p>原版匹配后展开“审查活动”，每次按“下一片段”推进一段。R1 的三个片段是合成记录。角色、摘录、用量、质量核对和独立审查都来自样本，没有后台 Agent 或实际工程裁决。</p>
+    <h2 id="task" tabindex="-1">检查本地报告</h2>
+    <p><strong>latency.md · v1 · 未启动</strong>。可先预览原文，或直接启动检查。打开示例不会授权执行。</p>
     <div class="actions">
-      <a class="act primary" href="/examples/patterns/">检查本地报告</a>
-      <a href="/examples/patterns/?adapter=react">使用 React 入口</a>
+      <a class="act primary" href={base + '/examples/patterns/'}>打开报告</a>
+      <a href={base + '/examples/patterns/?adapter=react'}>使用 React 入口</a>
     </div>
-    <p>需要本机回环和支持 Web Crypto 的浏览器。授权仅限当前版本和尝试。换版清空本次证据及决定，时间线保留旧事件，离页清空记录。</p>
-    <p>十项任务模式（AE-05）与交互规则（IR）分别核对。各节取自 <code>design-system/agent-ui-patterns.md</code>。共用 <a href="/contracts/#Surface">Surface</a> 检查间距与焦点，按节核对输入、归属和内容。</p>
+    <ol class="stack">
+      <li><strong>授权</strong> · 启动后可拒绝。选择“允许本次”后，执行前仍可撤回。授权仅限当前版本和尝试。</li>
+      <li><strong>核对</strong> · 选择“执行检查”，浏览器计算本地样本的字节数和 SHA-256。换成改动版后，字节数相同，摘要不匹配。换回 v1，重新授权再试。</li>
+      <li><strong>审查</strong> · 原版匹配后展开“审查活动”，用“下一片段”看完 R1 再决定是否接收。三个片段中的角色、摘录、用量、质量核对和独立审查均为合成回放，没有后台 Agent 或实际工程裁决。</li>
+    </ol>
+    <p>需在 HTTPS 或本机回环地址使用支持 Web Crypto 的浏览器。换版清空本次证据及决定，时间线保留旧事件，离页清空记录。</p>
+    <p>十项任务模式（AE-05）与交互规则（IR）分别核对。各节取自 <code>design-system/agent-ui-patterns.md</code>。共用 <a href={base + '/contracts/#Surface'}>Surface</a> 检查间距与焦点，按节核对输入、归属和内容。</p>
   </section>
   {patterns.map(({id,title,name,fields,contract,ir,example}) => <section data-pattern={id}>
     <h2 tabindex="-1" id={id}>{name} <small lang="en">{title}</small></h2>
     <p>{example[2]}</p>
     <div class="actions">
-      <a class="act" href={'/examples/patterns/#'+example[0]}>{example[1]}</a>
-      {ir.map(key => <a href={'/interaction/#'+key}>{key}</a>)}
-      <a href={'/contracts/#'+contract}>{contract} 契约</a>
+      <a class="act" href={base + '/examples/patterns/#'+example[0]}>{example[1]}</a>
+      {ir.map(key => <a href={base + '/interaction/#'+key}>{key}</a>)}
+      <a href={base + '/contracts/#'+contract}>{contract} 契约</a>
     </div>
     <details class="fold">
       <summary>{name}的适用边界、正反例与复用</summary>

@@ -1,14 +1,38 @@
 ---
+import { base } from '../nav';
 import Doc from '../components/Doc.astro';
 import Code from '../components/Code.astro';
 import { contracts, versions } from '../../../skill/contracts.json';
 const chapters = [
-  ['protocol','判读结果'],['Surface','Surface · 表面'],['Content','Content · 内容'],
+  ['Surface','周报间距 · Surface'],['protocol','判读结果'],['Content','Content · 内容'],
   ['Control','Control · 控件'],['Interaction','Interaction · 动效'],['README','README · 首页'],['report','质量报告'],
 ];
 const surface = versions['tools/surface/manifest.json'];
 ---
-<Doc description="先确认检查对象、规则与范围，再从原生诊断回到失败位置。下面是本地执行方法和实测摘录。本站不在浏览器中运行检测器。" {chapters}>
+<Doc description="从周报的间距反例找到失败原因，修复后复验。这里展示离线诊断，检查命令在本地运行。" {chapters}>
+  <section>
+    <h2 tabindex="-1" id="Surface">周报间距 · Surface</h2>
+    <p>先选 sp-2 把 24 px 缩到 8 px，再选 sp-5 恢复。标尺读取两块面板边缘之间的距离。</p>
+    <div class="actions"><a class="act primary" href={base + '/#compare'}>操作空间标尺</a><a href={base + '/start/#generate'}>取用周报反例</a></div>
+    <div class="diff">
+      {[8,24].map(gap => <figure data-ts-surface="figure">
+        <figcaption class={gap === 8 ? 'bad' : 'good'}>{gap} px · {gap === 8 ? '拒绝' : '通过'}</figcaption>
+        {['night','day'].map(mode => <img width="320" height="212" loading="lazy" class={mode}
+          src={base + '/gap-'+gap+'-'+mode+'.png'} alt={'周报的两个独立面板上下相隔 '+gap+' px'} />)}
+      </figure>)}
+    </div>
+    <p>上图是同一周报在 320 × 844 CSS px 的局部实拍，可切换主题对照。第二个面板“下周安排”在 8 px 时触发 <code>surface-gap</code>。</p>
+    <blockquote>与上方的 本周进展 只隔 8px，页面一级的不同表面至少 24px</blockquote>
+    <p>在共同父级把 <code>gap</code> 从 <code>var(--sp-2)</code> 换成 <code>var(--sp-5)</code>。一级表面遵循分组尺度。若命中 <code>surface-focus</code>，另量焦点净距是否严格大于 5 px。</p>
+    <h3>在完整源码仓复验</h3>
+    <p>从仓库根执行，先准备<a href={base + '/start/#repo'}>依赖与周报文件</a>，每次用新的结果目录。第一条命令预期退出 1。查看 <code>check-before/stdout</code> 的 <code>findings</code>。</p>
+    <Code title="严格检查 · 与上手页同一示例" code="node tools/contracts.mjs run Surface weekly check-before weekly.html --strict-surface --surface-root main --surface-required section --theme night,day" />
+    <p>改为 sp-5 后重新检查。两次记录都可复算，只有 24 px 的一组通过。</p>
+    <Code title="保留首败并复验" code={`node tools/contracts.mjs run Surface weekly check-after weekly.html --strict-surface --surface-root main --surface-required section --theme night,day
+node tools/contracts.mjs verify check-before/run.json check-after/run.json`} />
+    <p><code>{contracts.Surface.entry}</code> · 引擎 {surface.engineVersion} · 规则集 {surface.ruleSetVersion}。检查相邻表面的实距、交叠与焦点净距。普通扫描列出发现，严格模式逐视口判定。</p>
+    <a href="#report">查看两份清单的实测结果</a>
+  </section>
   <section>
     <h2 tabindex="-1" id="protocol">判读协议 1</h2>
     <p>从完整仓库根执行，先按各工具的锁准备依赖和浏览器。每个示例使用一个新的结果目录，重复操作要换名。运行清单见各自的 <code>run.json</code>。</p>
@@ -16,25 +40,6 @@ const surface = versions['tools/surface/manifest.json'];
     <p>核对 <code>repository</code> 的提交、树和工作区状态，用 <code>spec.sources</code> 与 <code>inputs</code> 识别版本和输入。按 <code>result</code> 找原始输出，结合 <code>native</code> 的实参、耗时和退出码定位问题。</p>
     <p>只有 <code>execution=COMPLETED</code> 且 <code>qualityGate=PASS</code> 才通过。统一入口通过退出 0，拒绝退出 1，执行错误或缺证退出 2。纯诊断保留原非零码，原为 0 的非门禁调用退出 3。</p>
     <p><code>verify</code> 复算文件字节、摘要与原生判定映射。证据相符、质量通过、独立验收、所有者采纳四项分别记录。缺测项不能推算为通过。</p>
-  </section>
-  <section>
-    <h2 tabindex="-1" id="Surface">Surface · 表面</h2>
-    <p><code>{contracts.Surface.entry}</code> · 引擎 {surface.engineVersion} · 规则集 {surface.ruleSetVersion}。检查相邻表面的实距、交叠与焦点净距。普通扫描列出发现，严格模式逐视口判定。</p>
-    <p>在<a href="/#compare">首页切换实距</a>，或保存<a href="/start/#generate">周报示例</a>自行检查。下面是两份离线检查样本在 320 × 844 CSS px 下的相同区域。切换日间主题可查看对应实拍。</p>
-    <div class="diff">
-      {[8,24].map(gap => <figure data-ts-surface="figure">
-        <figcaption class={gap === 8 ? 'bad' : 'good'}>{gap} px · {gap === 8 ? '拒绝' : '通过'}</figcaption>
-        {['night','day'].map(mode => <img width="320" height="212" loading="lazy" class={mode}
-          src={'/gap-'+gap+'-'+mode+'.png'} alt={'周报的两个独立面板上下相隔 '+gap+' px'} />)}
-      </figure>)}
-    </div>
-    <Code title="严格检查 · 与上手页同一示例" code="node tools/contracts.mjs run Surface weekly check-before weekly.html --strict-surface --surface-root main --surface-required section --theme night,day" />
-    <p>读取 <code>stdout</code> 中的 <code>findings</code>。第二个 section“下周安排”命中 <code>surface-gap</code>。</p>
-    <blockquote>与上方的 本周进展 只隔 8px，页面一级的不同表面至少 24px</blockquote>
-    <p>在共同父级把 <code>gap</code> 从 <code>var(--sp-2)</code> 换成 <code>var(--sp-5)</code>。一级表面遵循分组尺度。若命中 <code>surface-focus</code>，另量焦点净距是否严格大于 5 px。</p>
-    <Code title="保留首败并复验" code={`node tools/contracts.mjs run Surface weekly check-after weekly.html --strict-surface --surface-root main --surface-required section --theme night,day
-node tools/contracts.mjs verify check-before/run.json check-after/run.json`} />
-    <a href="#report">查看两份清单的实测结果</a>
   </section>
   <section>
     <h2 tabindex="-1" id="Content">Content · 内容</h2>
@@ -49,12 +54,12 @@ node tools/contracts.mjs verify check-before/run.json check-after/run.json`} />
     <p><code>{contracts.Control.entry}</code> · {versions['tools/control-contract/rules.json'].contractVersion}。先按 <code>tools/control-contract/reference/README.md</code> 构建适配器。默认仅执行批准的参考计划，能力为 PARTIAL。</p>
     <Code title="运行参考计划" code="node tools/contracts.mjs run Control control-review check-control --output check-control/control.json" />
     <p>参考计划原验 234 项通过。传入空 profile 时，<code>control.json#/results/0</code> 的 <code>#apply</code> 缺少必需的 <code>CTL-SEM-01</code>，记为 <code>NOT_TESTED</code> 并拒绝。恢复必需范围再运行。</p>
-    <p>看到选中装饰移动，不能据此推断按钮命中。用 <code>CTL-GEO-01</code> 量真实按钮边框盒，按 <code>CTL-HIT-02</code> 核对采样点，按 <code>CTL-FOC-01</code> 检查焦点。<a href="/components/#button">试常规与紧凑按钮</a>。</p>
+    <p>看到选中装饰移动，不能据此推断按钮命中。用 <code>CTL-GEO-01</code> 量真实按钮边框盒，按 <code>CTL-HIT-02</code> 核对采样点，按 <code>CTL-FOC-01</code> 检查焦点。<a href={base + '/components/#button'}>试常规与紧凑按钮</a>。</p>
   </section>
   <section>
     <h2 tabindex="-1" id="Interaction">Interaction · 交互与动效</h2>
-    <p>从 <code>{contracts.Interaction.entry}</code> 启动回归。需锁定的三引擎和已构建的<a href="/examples/async/">异步报告</a>。在本地 4186 端口启动本站后运行。</p>
-    <Code title="异步报告 · Night · 1440 × 900" code="node tools/contracts.mjs run Interaction async-report check-async http://127.0.0.1:4186/examples/async/index.html" />
+    <p>从 <code>{contracts.Interaction.entry}</code> 启动回归。需锁定的三引擎和已构建的<a href={base + '/examples/async/'}>异步报告</a>。在本地 4186 端口启动本站后运行。</p>
+    <Code title="异步报告 · Night · 1440 × 900" code="node tools/contracts.mjs run Interaction async-report check-async http://127.0.0.1:4186/tight-surface/examples/async/index.html" />
     <p>Chromium、WebKit、Firefox 各跑 Native DOM 和 React。看 <code>logs</code> 下按引擎和适配器命名的 JSON。要求六份都达到 PASS。曾因建页中断使 Firefox 未达，判定为 <code>NOT_EVALUATED</code>。恢复运行条件后按原矩阵复验。</p>
     <p><code>IR-03</code> 要求键盘焦点可见。<code>IR-21</code> 要求按真实异步结果停转，取消请求仍可能由成功抢先完成。只让当前尝试更新终态，再核失败、取消与重试。其余 IR 另验。</p>
   </section>
@@ -74,6 +79,6 @@ node tools/contracts.mjs verify check-readme/run.json`} />
       <div><dt>范围与未测</dt><dd>本例只判断 main 内两个独立面板。未由此核验其他规则、实机、读屏或发布拦截。</dd></div>
     </dl>
     <p>Content、Control 和 README 的正反例取自同版工具的原验记录，不能外推本站全部页面。独立复核与采用决定另行记录。</p>
-    <a href="/adoption/#artifacts">查看六类研发制品的兼容范围</a>
+    <a href={base + '/adoption/#artifacts'}>查看六类研发制品的兼容范围</a>
   </section>
 </Doc>

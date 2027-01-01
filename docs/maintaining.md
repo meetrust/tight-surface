@@ -17,7 +17,7 @@ sh tools/check-and-pack.sh
 1. [根检查](../package.json)依次核对类名、Surface、组件预览、页面、严格 CLI 和根 README。遇到 `missing relative target`，按报错行从 README 所在目录核对目标路径和大小写，修复引用。外链和 GitHub 实际显示另验。
 2. `python3 -IB tools/skill_check.py` 核对 Skill 引用、索引、规则和版本。
 3. `npm run build --prefix site` 在关闭 Astro 遥测后生成 `site/dist/`，同次构建包含参考示例。按日志区分 Astro 与 Vite 错误。
-4. 前三步均成功后，[打包脚本](../skill/pack.mjs)才在该空目录生成 `meetrust-tight-surface-3.0.0-rc.1.tgz`。用 `sh tools/check-and-pack.sh --with-stable` 复现 CI，同一轮检查通过后还会从源码单独生成 `meetrust-tight-surface-3.0.0.tgz`，用于稳定版安装、升级和发布前核验。分别核对文件列表、版本和完整性。根包保留 `tight-surface@2.8.0` 和 `private: true`。
+4. 前三步均成功后，[打包脚本](../skill/pack.mjs)才在该空目录生成 `meetrust-tight-surface-3.0.0-rc.1.tgz`。用 `sh tools/check-and-pack.sh --with-stable` 复现 CI，同一轮检查通过后还会从源码单独生成 `meetrust-tight-surface-3.0.0.tgz`，用于与已发布的稳定版原包逐字节比对。分别核对文件列表、版本和完整性。根包保留 `tight-surface@2.8.0` 和 `private: true`。
 
 本地验证时，将 `TGZ` 设为本次输出中稳定版原包的绝对路径。在隔离项目根运行下列命令，新装或从未改动的公开 RC 升级。用 Codex 打开项目，检查技能列表和 `.agents/skills/tight-surface-ui/contracts.json` 中的实际版本。已有外来目录或本地修改时，安装器保留原目录并退出。
 
@@ -33,21 +33,12 @@ PR 只检查和打包。预览分支推送及故障恢复先在隔离检出中�
 
 ### 核验受检包与发布授权
 
-在同树的干净源码仓使用已登录的 GitHub CLI 和 npm 11.21.3。将 `RUN` 设为预览快照的 push 运行号，`STABLE_TGZ` 指向本地检查的稳定版原包。执行只读预检。
+2026-12-31（UTC），`@meetrust/tight-surface@3.0.0` 已发布。`latest` 指向 3.0.0，`rc` 保留 3.0.0-rc.1。默认用 `npx --yes @meetrust/tight-surface`，固定安装或从未改动的公开 RC 升级用 `npx --yes @meetrust/tight-surface@3.0.0`。新开 Codex 任务，重读安装目录的入口和 `contracts.json`。
 
-```sh
-python3 -IB tools/publish-rc.py "$RUN" "$STABLE_TGZ" --stable
-```
-
-入口核对最新尝试、远端尖端、唯一父、同树、拒绝及放行任务、核准工件 ID、ZIP 摘要和稳定包字节。随后核对 npm 官方源、作用域所有者、写权限、双因素认证、3.0.0 未占用、现有标签及公开 RC 的完整性。入口从原包解出目录，禁用脚本并离线重打，要求逐字节相同。见到 `Preflight passed` 后仍以非零码停在授权前。普通 PR、错包和本地 RC 对照包均无发布资格。
-
-仅在同版综合独立验收通过、所有者另行明确批准该运行、唯一工件及稳定包 SHA-256，且确认尚未尝试写入后，才可在原命令末尾加 `--publish-once`。所有者须在交互终端确认 `APPROVE 包名@版本 latest 运行号 工件ID SHA-256`，并亲自完成 npm 官方认证。开关本身不授权。入口只从核过的目录向官方源公开发布 3.0.0，指定 `latest`，保留 `rc`。尝试记录仅保护当前副本。任何结果不明时只读核对完整标签集、默认选版、元数据和实物，禁止重试或换副本补发。
-
-2026-12-31 核到 `rc` 和 `latest` 均指向已发布的 `3.0.0-rc.1`。试用须固定 `npx --yes @meetrust/tight-surface@3.0.0-rc.1`。该原包 SHA-256 为 `d1765e99e291bd42cdfe55a8f50daa59ea2cbba7827117b5bc0f9e4197c45cba`，与同版本号的本地对照包不同，禁止补发。公开 RC 的 `_resolved` 仍含临时路径，不要直接用 TGZ 路径作为发布输入。
-
-3.0.0 发布后，匿名核对默认、固定版本和两个标签的解析、完整性、公开字段及下载字节。再分别用 `npx --yes @meetrust/tight-surface` 新装和用 `npx --yes @meetrust/tight-surface@3.0.0` 从公开 RC 升级。
-
-2026-12-31，TS-V3-D67 解除了 TS-UP-05 的独立 P1 发布阻断。受控检查、拒绝与恢复、产物核验和所有者授权继续生效。稳定版未获发布授权。
+- 稳定版原包来自[公开提交 85efb695186c](https://github.com/meetrust/tight-surface/commit/85efb695186c51ea080c4dff74725b4a80390375) 的 [push 构建](https://github.com/meetrust/tight-surface/actions/runs/53043629255)，第 1 次尝试，工件 `18362865966`。文件长 71579 字节，SHA-256 为 `606bcdf22f29febb988e4e646fc3f5ee953443f106b807181f71a5b8f2e4deca`。后续文档与站点构建只能验证可复现性。
+- 公开 RC 的 SHA-256 为 `d1765e99e291bd42cdfe55a8f50daa59ea2cbba7827117b5bc0f9e4197c45cba`，与本地同版本号对照包不同。旧包的 `_resolved` 元数据仍带临时路径，不要转录其值。
+- [原发布入口](../tools/publish-rc.py)仅保留作历史核验。原流程要求最新尝试、远端尖端、唯一父、同树、拒绝及放行任务、指定工件和原包字节一致，并核对官方源、权限、双因素认证、版本未占用、标签和 RC 完整性。须在隔离目录禁用脚本离线重打并逐字节比对，通过独立验收后由所有者单独授权并确认。
+- 本次 npm 发布已经完成，不再运行发布入口或重放写入。CI 中的 `publish` 仅核对工件。标签、源码 Release 和官网部署分别核对，均不触发 npm 发布。结果不明时只读核对，不补发、不改标签。
 
 ## 对应关系
 
@@ -60,7 +51,7 @@ Artifact 里由类型提供的文件（`SKILL.md`、`artifact-type/`、`index.ht
 
 ## 源码版本与历史同步流程
 
-以下是源码仓的历史流程。项目级 Skill 发布按上节执行，根包仍为私有的 2.8.0。
+以下是源码仓的历史流程。项目级 Skill 原包见上节，根包仍为私有的 2.8.0。
 
 候选验收和正式发布分别批准。v2.8.0 的严格门禁、P2 固定来源及消费方迁移见[候选表面契约](../tools/surface/CANDIDATE.md)。
 

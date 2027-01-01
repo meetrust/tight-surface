@@ -1,14 +1,14 @@
 ---
 import Icon from './Icon.astro';
-interface Props { title: string; code: string }
-const { title, code } = Astro.props;
+interface Props { title: string; code: string; wrap?: boolean }
+const { title, code, wrap } = Astro.props;
 ---
 <div class="term" data-ts-surface="code">
   <div class="term-bar" data-ts-role="control">
-    <span class="lbl">{title}</span>
-    <button class="copy" type="button" data-copy hidden>
-      <Icon name="code" /><span role="status">复制</span>
+    <div><span class="lbl">{title}</span> <span role="status"></span></div>
+    <button class="copy" type="button" data-copy hidden aria-label={'复制 ' + title}>
+      <Icon name="code" />复制
     </button>
   </div>
-  <pre tabindex="0" role="region" aria-label={'代码 ' + title + '（长行可横向滚动）'}><code>{code}</code></pre>
+  <pre class:list={{ reflow: wrap }} tabindex="0" role="region" aria-label={'代码 ' + title + (wrap ? '' : '（长行可横向滚动）')}><code>{code}</code></pre>
 </div>

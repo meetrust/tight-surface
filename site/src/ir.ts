@@ -16,7 +16,7 @@ export const actions: Record<string, [string, string, string]> = {
   'IR-10': ['/examples/reveal.html', '从页首打开，观察引导图一次入场。滚回时不补播。', '--enter-opacity'],
   'IR-11': [guide + '#IR-11', '打开两次“常见误用”，观察箭头指示的方向。', '--icon-md'],
   'IR-12': [guide, '开合分类目录，观察菜单图标转为关闭图标。', '--dur'],
-  'IR-13': ['/start/#discover', '复制仓内命令，检查文字和图标是否反映结果。', '--good'],
+  'IR-13': ['/start/#trial', '复制安装命令，检查文字和图标是否反映结果。', '--good'],
   'IR-14': [report, '选择一种图形并生成，观察未知与已知进度。', '--dur-loop'],
   'IR-15': [guide, '按分类筛选后清除，观察保留行如何换位。', '--stagger'],
   'IR-16': [guide + '#IR-16', '切换“用法”和“验收”，观察同一选中块。', '--ease'],

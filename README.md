@@ -11,15 +11,15 @@
 *Build UI with your agent. Check it against design rules and fix what fails.*
 
 [![源码版本 v2.8.0](https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723)](package.json) [![代码 MIT](docs/readme-contract/assets/code-mit.svg)](LICENSE) [![文档 CC BY 4.0](docs/readme-contract/assets/docs-cc-by-4.0.svg)](LICENSE-DOCS.md)
-<br><sub>私有根包 v2.8.0 · v3.0.0 研发中<br>Private root package v2.8.0 · v3.0.0 in development</sub>
+<br><sub>npm 稳定版 v3.0.0 · 私有根包 v2.8.0<br>Stable npm package v3.0.0 · Private root package v2.8.0</sub>
 
-[试用 Try](#本地运行--run-locally) · [检查 Check](skill/SKILL.md#选检查与反例) · [许可 License](#许可证--license)
+[安装 Install](#本地运行--run-locally) · [检查 Check](skill/SKILL.md#选检查与反例) · [许可 License](#许可证--license)
 
 </div>
 
 | 任务 Task | 从这里开始 Start here |
 |---|---|
-| 生成周报<br><sub>Build a report</sub> | [复制试用指令<br><sub>Copy the agent prompt</sub>](#本地运行--run-locally) |
+| 生成周报<br><sub>Build a report</sub> | [安装技能与试用<br><sub>Install and try the skill</sub>](#本地运行--run-locally) |
 | 检查间距<br><sub>Check spacing</sub> | [复现并修复间距问题<br><sub>Find and fix the short gap</sub>](#检查与修复--check-and-fix) |
 | 查阅规范<br><sub>Read the rules</sub> | [间距与布局<br><sub>Spacing and layout</sub>](design-system/README.md#间距与布局) |
 
@@ -27,8 +27,7 @@
 
 ![周报面板间距 24 → 8 → 24 px · Weekly report panel gap](docs/readme-contract/assets/surface-gap.gif)
 
-两块一级独立面板上下至少间隔 24 CSS px。从 `sp-5` 切到 `sp-2` 后，浏览器量到 8 px，少了 16 px。选回 `sp-5` 恢复到 24 px。
-
+两块一级独立面板上下至少间隔 24 CSS px。从 `sp-5` 切到 `sp-2` 后，浏览器量到 8 px，少了 16 px。选回 `sp-5` 恢复到 24 px。<br>
 The two top-level panels need at least 24 CSS px of vertical space. Switch from `sp-5` to `sp-2` and the browser measures 8 px, 16 px short. Selecting `sp-5` restores the gap to 24 px.
 
 ## 概览 · Overview
@@ -53,23 +52,33 @@ Tight Surface gives you and your coding agent shared rules for building and revi
 
 ## 本地运行 · Run locally
 
-使用包含[站点](site/README.md)和[五类契约 CLI](tools/contracts.mjs) 的同版源码。根包 `tight-surface@2.8.0` 标为 `private: true`，v3.0.0 稳定版尚未发布。
+在项目根目录安装 npm 稳定版 3.0.0，需 Node.js 22.12 或更高版本。<br>
+Run this in your project root with Node.js 22.12 or later to install the stable npm release, 3.0.0.
 
-Use the same revision of the [site](site/README.md) and the [CLI for all five contracts](tools/contracts.mjs). The root package `tight-surface@2.8.0` is marked `private: true`. The stable v3.0.0 release is pending.
+```sh
+npx --yes @meetrust/tight-surface
+```
 
-在可写的练习副本中，确认根目录没有 `weekly.html`。让 Agent 读取[项目说明](AGENTS.md)和[仓内 Skill](skill/SKILL.md)，任选一种语言试用。
+在项目中新开 Codex 任务，确认可用技能中有 `tight-surface-ui`，重读 `.agents/skills/tight-surface-ui/` 下的 `SKILL.md` 和 `contracts.json`，核对版本为 3.0.0。确认 `weekly.html` 未被占用，再发送下列指令。<br>
+Start a new Codex task in the project. Look for `tight-surface-ui` and check that `SKILL.md` and `contracts.json` in `.agents/skills/tight-surface-ui/` report 3.0.0. Make sure `weekly.html` does not already exist. Use either prompt.
 
-Use a writable practice copy with no `weekly.html` at its root. Give your agent access to the [project instructions](AGENTS.md) and [repository skill](skill/SKILL.md). Send either prompt.
+> `$tight-surface-ui` 用原生 HTML、CSS 和本版 Token 新建 `weekly.html`。在 `main` 里竖排“本周进展”和“下周安排”两个独立面板。用 `sp-5` 设置间距，检查两种主题，报告实距并复验修复。<br>
+> `$tight-surface-ui` Create `weekly.html` with native HTML, CSS and the supplied tokens. Stack two independent panels in `main` for this week’s progress and next week’s plans. Use `sp-5` for the gap. Check both themes, report the measured gaps and verify any fixes.
 
-> 读 `AGENTS.md` 和 `skill/SKILL.md`，选用 `tight-surface-ui`。用 `site/src/pages/start.astro` 的周报反例新建 `weekly.html`，引用设计变量。将“本周进展”和“下周安排”作为独立面板竖排在 `main` 中。先用 `sp-2`，按该页的严格 Surface 命令检查两种主题。只改父容器的 `gap`，复验并报告规则、实距和退出码。
+固定安装 3.0.0 或从未改动的公开 RC 升级时，用下方命令。安装器拒绝替换外来或已修改的技能目录。保留原目录，在干净项目试用。升级后重读版本，核对页面与笔记。<br>
+To pin 3.0.0 or upgrade an unmodified public RC, use the command below. The installer refuses to replace an unmanaged or modified skill folder. Keep it intact and try a clean project. After upgrading, recheck the version, pages and notes.
 
-> Read `AGENTS.md` and `skill/SKILL.md`. Use `tight-surface-ui` to create `weekly.html` from the sample in `site/src/pages/start.astro` with the project tokens. Stack two independent panels in `main`, labelled 本周进展 and 下周安排. Start with `sp-2` and run the strict Surface check from that page in both themes. Fix only the parent’s `gap`. Recheck and report the rule, distances and both exit codes.
+```sh
+npx --yes @meetrust/tight-surface@3.0.0
+```
+
+包内提供原生摘要页指南、StatTile、Token 和 Surface 检查。Content、Control、Interaction（含 Motion）和 README 检查在[完整仓库](tools/contracts.mjs)运行。根包 `tight-surface@2.8.0` 仍为私有。<br>
+The package includes the native summary page guide, StatTile, tokens and Surface checks. Run Content, Control, Interaction (including Motion) and README checks in the [full repository](tools/contracts.mjs). The root package `tight-surface@2.8.0` remains private.
 
 ### 检查与修复 · Check and fix
 
-按[站点说明](site/README.md)启动本地站点。「试试空间标尺」显示浏览器实距。手动复现时，从「快速上手」的「生成首个页面」（`/start/#generate`）复制[周报反例](site/src/pages/start.astro)，保存为根目录的 `weekly.html`。
-
-Follow the [local site guide](site/README.md) to try the browser ruler. To run the check yourself, open Get Started → Generate your first page (`/start/#generate`) and save the [weekly report example](site/src/pages/start.astro) as `weekly.html` at the repository root.
+官网入口以仓库 About 的 Website 为准，也可[本地预览](site/README.md)。选择「试试空间标尺」。要在完整仓库中复现，请从快速上手（`/tight-surface/start/#generate`）将[周报反例](site/src/pages/start.astro)另存为仓库根目录下的 `weekly.html`，避免覆盖原文件。<br>
+Use the Website link in About when available, or [preview locally](site/README.md). Try the spacing ruler. For the full repository check, save the [weekly report counterexample](site/src/pages/start.astro) from Get Started (`/tight-surface/start/#generate`) as `weekly.html` in the repository root. Keep any existing file intact.
 
 在仓库根目录使用 Node.js 24.4.1、[锁定的 Python 依赖](tools/surface/requirements.txt)和匹配的 Chromium。先确认 `check-before` 和 `check-after` 目录都不存在。
 
@@ -104,17 +113,11 @@ node tools/contracts.mjs verify \
 每次检查的输出目录都包含 `run.json`。`verify` 只核对记录，首份清单仍为 FAIL。精确复制时，打开 README.md 的 Raw 视图，从代码首行行首选到结束围栏行首，保留末尾换行。<br>
 Each check writes `run.json` in its output directory. `verify` checks the records. The first result remains FAIL. For an exact copy, open README.md in Raw view and select from the start of the first code line to the start of the closing fence to include the final newline.
 
-在 Codex 中已显式选用仓内 Skill 审阅页面、按钮和首页。用 `node tools/contracts.mjs list` 查[契约入口](skill/contracts.json)，按[指南](skill/SKILL.md#选检查与反例)运行所选检查。Control 仅部分覆盖。支持范围见[实测组合](docs/control-contract/cross-platform.md#已测环境与支持范围)，暂不承诺支持 WebKit 26.0 rev2248。
-
+在 Codex 中已显式选用仓内 Skill 审阅页面、按钮和首页。用 `node tools/contracts.mjs list` 查[契约入口](skill/contracts.json)，按[指南](skill/SKILL.md#选检查与反例)运行所选检查。Control 仅部分覆盖。支持范围见[实测组合](docs/control-contract/cross-platform.md#已测环境与支持范围)，未承诺支持 WebKit 26.0 rev2248。<br>
 Explicit selection in Codex has been tested for page, button and README reviews. Use `node tools/contracts.mjs list` to find [contract entry points](skill/contracts.json), then follow the [guide](skill/SKILL.md#选检查与反例) to run a check. Control coverage is partial. Support for WebKit 26.0 rev2248 is unconfirmed. See the [tested combinations](docs/control-contract/cross-platform.md#已测环境与支持范围).
 
-试用请固定版本 `npx --yes @meetrust/tight-surface@3.0.0-rc.1`。截至 2026-12-31，npm 的 `latest` 也指向这个 RC，省略版本会装到预发布包。Codex CLI 0.180.0 曾为中文周报自主选用该技能。包内提供原生摘要页指南、StatTile 结构示例和 Surface 页面检查，其他四类检查在仓内运行。
-
-To try the prerelease, run `npx --yes @meetrust/tight-surface@3.0.0-rc.1`. As of 2026-12-31, npm’s `latest` also selects this RC. Codex CLI 0.180.0 selected the skill for a Chinese weekly report without an explicit request. The package includes a native summary page guide, StatTile markup and Surface page checks. Run the other four checks in the repository.
-
-3.0.0 发布后，在项目根运行 `npx --yes @meetrust/tight-surface@3.0.0` 安装或从未修改的 RC 升级。重开 Codex 任务，核对 `.agents/skills/tight-surface-ui/contracts.json` 中的版本。发布前可[本地打包验证](docs/maintaining.md#检查并生成本地试验包)。公开 RC 不含本次修订。
-
-Once 3.0.0 is published, run `npx --yes @meetrust/tight-surface@3.0.0` from the project root to install it or upgrade an unmodified RC. Start a new Codex task and check the version in `.agents/skills/tight-surface-ui/contracts.json`. Until then, [build locally](docs/maintaining.md#检查并生成本地试验包) to test the changes missing from the public RC.
+npm 原包由[公开提交 85efb695186c](https://github.com/meetrust/tight-surface/commit/85efb695186c51ea080c4dff74725b4a80390375) 构建。后续源码变更见[更新记录](CHANGELOG.md)，正式版本见 [GitHub Releases](https://github.com/meetrust/tight-surface/releases)。<br>
+The npm package was built from [commit 85efb695186c](https://github.com/meetrust/tight-surface/commit/85efb695186c51ea080c4dff74725b4a80390375). See the [changelog](CHANGELOG.md) for later changes and [GitHub Releases](https://github.com/meetrust/tight-surface/releases) for tagged releases.
 
 ## 项目结构 · Structure
 
@@ -128,9 +131,9 @@ Once 3.0.0 is published, run `npx --yes @meetrust/tight-surface@3.0.0` from the 
 
 ## 数据说明 · Data notes
 
-2026-12-30 按[主题定义](design-system/tokens.json)和[组件目录](design-system/components/)核对，共 2 个主题、28 份组件说明和 29 个预览片段。按子目录分别计数 `README.md` 和 `preview.html`。`Cover` 只有预览。
+2027-01-01 按[主题定义](design-system/tokens.json)和[组件目录](design-system/components/)核对，共 2 个主题、28 份组件说明和 29 个预览片段。按子目录分别计数 `README.md` 和 `preview.html`。`Cover` 只有预览。
 
-Checked on 2026-12-30 against the [theme definitions](design-system/tokens.json) and [component directory](design-system/components/). There are 2 themes, 28 component guides and 29 previews. Each subdirectory contributes its `README.md` and `preview.html` separately. `Cover` has only a preview.
+Checked on 2027-01-01 against the [theme definitions](design-system/tokens.json) and [component directory](design-system/components/). There are 2 themes, 28 component guides and 29 previews. Each subdirectory contributes its `README.md` and `preview.html` separately. `Cover` has only a preview.
 
 ## 同系列 · Companion projects
 

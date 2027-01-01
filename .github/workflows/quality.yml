@@ -106,7 +106,7 @@ jobs:
     if: >-
       needs.check.outputs.quality == 'success' && github.event_name == 'push' &&
       github.repository == 'meetrust/tight-surface' && github.ref == 'refs/heads/v3.0.0-preview' &&
-      github.event.before == '325763118e96ea3bf3e00bacaee46556dd9d48ab'
+      github.event.before == '85efb695186c51ea080c4dff74725b4a80390375'
     runs-on: ubuntu-latest
     # This job authorizes only the verified artifact. Registry access stays off the runners.
     steps:
