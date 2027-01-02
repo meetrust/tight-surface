@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory() as tmp:
     checker = local
     (root / "package.json").write_text('{"name":"tight-surface"}', encoding="utf-8")
     mark = "![日隙](site/public/favicon.svg)"
-    npm = "[![npm v3.0.0](https://img.shields.io/badge/npm-v3.0.0-ffb347?style=flat-square&labelColor=111723)](https://www.npmjs.com/package/@meetrust/tight-surface)"
+    npm = "[![npm v3.0.1](https://img.shields.io/badge/npm-v3.0.1-ffb347?style=flat-square&labelColor=111723)](https://www.npmjs.com/package/@meetrust/tight-surface)"
     code = "[![代码 MIT](docs/readme-contract/assets/code-mit.svg)](LICENSE)"
     docs = "[![文档 CC BY 4.0](docs/readme-contract/assets/docs-cc-by-4.0.svg)](LICENSE-DOCS.md)"
     demo = "![标尺](docs/readme-contract/assets/surface-gap.gif)"
@@ -88,8 +88,9 @@ with tempfile.TemporaryDirectory() as tmp:
 """
     check(home)
     check(home.replace(npm, "[![源码版本 v2.8.0](https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723)](package.json)"), "npm/code/docs")
-    check(home.replace("npm-v3.0.0", "npm-v2.8.0"), "npm/code/docs")
-    check(home.replace("npm v3.0.0", "npm v2.8.0"), "npm badge alt")
+    for stale in ("3.0.0", "2.8.0"):
+        check(home.replace("npm-v3.0.1", f"npm-v{stale}"), "npm/code/docs")
+        check(home.replace("npm v3.0.1", f"npm v{stale}"), "npm badge alt")
     check(home.replace("https://www.npmjs.com/package/@meetrust/tight-surface", "package.json"), "badge must link to https://www.npmjs.com/")
     check(home.replace(f"{npm} {code}", f"{code} {npm}"), "npm/code/docs")
     check(home.replace("](LICENSE)", "](LICENSE-DOCS.md)"), "badge must link to LICENSE")

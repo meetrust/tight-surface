@@ -10,7 +10,7 @@
 用 Agent 生成界面，按契约检查与修复。<br>
 *Build UI with your agent. Check it against design rules and fix what fails.*
 
-[![npm v3.0.0](https://img.shields.io/badge/npm-v3.0.0-ffb347?style=flat-square&labelColor=111723)](https://www.npmjs.com/package/@meetrust/tight-surface) [![代码 MIT](docs/readme-contract/assets/code-mit.svg)](LICENSE) [![文档 CC BY 4.0](docs/readme-contract/assets/docs-cc-by-4.0.svg)](LICENSE-DOCS.md)
+[![npm v3.0.1](https://img.shields.io/badge/npm-v3.0.1-ffb347?style=flat-square&labelColor=111723)](https://www.npmjs.com/package/@meetrust/tight-surface) [![代码 MIT](docs/readme-contract/assets/code-mit.svg)](LICENSE) [![文档 CC BY 4.0](docs/readme-contract/assets/docs-cc-by-4.0.svg)](LICENSE-DOCS.md)
 <br><sub>npm 稳定版 · Stable npm package</sub>
 
 [安装 Install](#本地运行--run-locally) · [检查 Check](skill/SKILL.md#选检查与反例) · [许可 License](#许可证--license)
@@ -52,24 +52,24 @@ Tight Surface gives you and your coding agent shared rules for building and revi
 
 ## 本地运行 · Run locally
 
-在项目根目录安装 npm 稳定版 3.0.0，需 Node.js 22.12 或更高版本。<br>
-Run this in your project root with Node.js 22.12 or later to install the stable npm release, 3.0.0.
+确认 npm 的 `latest` 指向 3.0.1 后，在项目根目录安装稳定版，需 Node.js 22.12 或更高版本。<br>
+Once npm’s `latest` tag points to 3.0.1, run this in your project root with Node.js 22.12 or later to install the stable release.
 
 ```sh
 npx --yes @meetrust/tight-surface
 ```
 
-在项目中新开 Codex 任务，确认可用技能中有 `tight-surface-ui`，重读 `.agents/skills/tight-surface-ui/` 下的 `SKILL.md` 和 `contracts.json`，核对版本为 3.0.0。确认 `weekly.html` 未被占用，再发送下列指令。<br>
-Start a new Codex task in the project. Look for `tight-surface-ui` and check that `SKILL.md` and `contracts.json` in `.agents/skills/tight-surface-ui/` report 3.0.0. Make sure `weekly.html` does not already exist. Use either prompt.
+在项目中新开 Codex 任务，确认可用技能中有 `tight-surface-ui`，重读 `.agents/skills/tight-surface-ui/` 下的 `SKILL.md` 和 `contracts.json`，核对版本为 3.0.1。确认 `weekly.html` 未被占用，再发送下列指令。<br>
+Start a new Codex task in the project. Look for `tight-surface-ui` and check that `SKILL.md` and `contracts.json` in `.agents/skills/tight-surface-ui/` report 3.0.1. Make sure `weekly.html` does not already exist. Use either prompt.
 
 > `$tight-surface-ui` 用原生 HTML、CSS 和本版 Token 新建 `weekly.html`。在 `main` 里竖排“本周进展”和“下周安排”两个独立面板。用 `sp-5` 设置间距，检查两种主题，报告实距并复验修复。<br>
 > `$tight-surface-ui` Create `weekly.html` with native HTML, CSS and the supplied tokens. Stack two independent panels in `main` for this week’s progress and next week’s plans. Use `sp-5` for the gap. Check both themes, report the measured gaps and verify any fixes.
 
-固定安装 3.0.0 或从未改动的公开 RC 升级时，用下方命令。安装器拒绝替换外来或已修改的技能目录。保留原目录，在干净项目试用。升级后重读版本，核对页面与笔记。<br>
-To pin 3.0.0 or upgrade an unmodified public RC, use the command below. The installer refuses to replace an unmanaged or modified skill folder. Keep it intact and try a clean project. After upgrading, recheck the version, pages and notes.
+固定安装 3.0.1 或从未改动的 3.0.0 升级时，用下方命令。安装器拒绝替换外来或已修改的技能目录。保留原目录，在干净项目试用。升级后重读版本，核对页面与笔记。<br>
+To pin 3.0.1 or upgrade an unmodified 3.0.0 installation, use the command below. The installer refuses to replace an unmanaged or modified skill folder. Keep it intact and try a clean project. After upgrading, recheck the version, pages and notes.
 
 ```sh
-npx --yes @meetrust/tight-surface@3.0.0
+npx --yes @meetrust/tight-surface@3.0.1
 ```
 
 包内提供原生摘要页指南、StatTile、Token 和 Surface 检查。Content、Control、Interaction（含 Motion）和 README 检查在[完整仓库](tools/contracts.mjs)运行。根包 `tight-surface@2.8.0` 仍为私有。<br>
@@ -116,8 +116,8 @@ Each check writes `run.json` in its output directory. `verify` checks the record
 在 Codex 中已显式选用仓内 Skill 审阅页面、按钮和首页。用 `node tools/contracts.mjs list` 查[契约入口](skill/contracts.json)，按[指南](skill/SKILL.md#选检查与反例)运行所选检查。Control 仅部分覆盖。支持范围见[实测组合](docs/control-contract/cross-platform.md#已测环境与支持范围)，未承诺支持 WebKit 26.0 rev2248。<br>
 Explicit selection in Codex has been tested for page, button and README reviews. Use `node tools/contracts.mjs list` to find [contract entry points](skill/contracts.json), then follow the [guide](skill/SKILL.md#选检查与反例) to run a check. Control coverage is partial. Support for WebKit 26.0 rev2248 is unconfirmed. See the [tested combinations](docs/control-contract/cross-platform.md#已测环境与支持范围).
 
-npm 原包由[公开提交 85efb695186c](https://github.com/meetrust/tight-surface/commit/85efb695186c51ea080c4dff74725b4a80390375) 构建。后续源码变更见[更新记录](CHANGELOG.md)，正式版本见 [GitHub Releases](https://github.com/meetrust/tight-surface/releases)。<br>
-The npm package was built from [commit 85efb695186c](https://github.com/meetrust/tight-surface/commit/85efb695186c51ea080c4dff74725b4a80390375). See the [changelog](CHANGELOG.md) for later changes and [GitHub Releases](https://github.com/meetrust/tight-surface/releases) for tagged releases.
+3.0.1 修复了 StatTile 四列布局的数字越界和数据条分隔线错位。构建步骤见[维护说明](docs/maintaining.md)，版本历史见[更新记录](CHANGELOG.md)和 [GitHub Releases](https://github.com/meetrust/tight-surface/releases)。<br>
+Version 3.0.1 fixes overflowing values in four-column StatTile layouts and misaligned data strip dividers. See the [build instructions](docs/maintaining.md), [changelog](CHANGELOG.md) and [GitHub Releases](https://github.com/meetrust/tight-surface/releases).
 
 ## 项目结构 · Structure
 
@@ -131,9 +131,9 @@ The npm package was built from [commit 85efb695186c](https://github.com/meetrust
 
 ## 数据说明 · Data notes
 
-2027-01-01 按[主题定义](design-system/tokens.json)和[组件目录](design-system/components/)核对，共 2 个主题、28 份组件说明和 29 个预览片段。按子目录分别计数 `README.md` 和 `preview.html`。`Cover` 只有预览。
+2027-01-02 按[主题定义](design-system/tokens.json)和[组件目录](design-system/components/)核对，共 2 个主题、28 份组件说明和 29 个预览片段。按子目录分别计数 `README.md` 和 `preview.html`。`Cover` 只有预览。
 
-Checked on 2027-01-01 against the [theme definitions](design-system/tokens.json) and [component directory](design-system/components/). There are 2 themes, 28 component guides and 29 previews. Each subdirectory contributes its `README.md` and `preview.html` separately. `Cover` has only a preview.
+Checked on 2027-01-02 against the [theme definitions](design-system/tokens.json) and [component directory](design-system/components/). There are 2 themes, 28 component guides and 29 previews. Each subdirectory contributes its `README.md` and `preview.html` separately. `Cover` has only a preview.
 
 ## 同系列 · Companion projects
 

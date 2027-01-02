@@ -6,15 +6,16 @@ name: Quality and release packages
       wrong-link:
         type: boolean
         default: false
+      release:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 env:
-  RC: meetrust-tight-surface-3.0.0-rc.1.tgz
-  RC_SHA256: 4e6c32cbe8f44c8e5bdf0694928d3fb8f736b690491582f87bd9da9136863dac
-  STABLE: meetrust-tight-surface-3.0.0.tgz
-  STABLE_SHA256: 606bcdf22f29febb988e4e646fc3f5ee953443f106b807181f71a5b8f2e4deca
+  STABLE: meetrust-tight-surface-3.0.1.tgz
+  STABLE_SHA256: 408cd91acc084690287250abbbfdfbd255b4c33873f3236ecc1d1edc7fad3215
 
 jobs:
   check:
@@ -76,7 +77,7 @@ jobs:
           grep -F 'badge must link to LICENSE: docs/readme-contract/assets/code-mit.svg' "$log"
           grep -Fx 'README.md: 1 errors, 0 warnings' "$log"
           if grep -F 'Skill references and versions:' "$log"; then exit 1; fi
-          out=$(sed -n '1s/^RC output //p' "$log")
+          out=$(sed -n '1s/^Stable output //p' "$log")
           test -d "$out"
           test -z "$(ls -A "$out")"
           git restore -- README.md
@@ -88,25 +89,23 @@ jobs:
         id: pack
         run: |
           git diff --exit-code HEAD
-          out=$(sed -n '1s/^RC output //p' "$RUNNER_TEMP/check.log")
-          shasum -a 256 "$out/$RC" "$out/$STABLE"
+          out=$(sed -n '1s/^Stable output //p' "$RUNNER_TEMP/check.log")
+          shasum -a 256 "$out/$STABLE"
           echo "path=$out" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         id: upload
-        if: github.event_name == 'push' && !inputs.wrong-link && steps.quality.outcome == 'success'
+        if: inputs.release && !inputs.wrong-link && steps.quality.outcome == 'success'
         with:
           name: packages-${{ github.sha }}-${{ github.run_attempt }}
-          path: |
-            ${{ steps.pack.outputs.path }}/${{ env.RC }}
-            ${{ steps.pack.outputs.path }}/${{ env.STABLE }}
+          path: ${{ steps.pack.outputs.path }}/${{ env.STABLE }}
           if-no-files-found: error
 
   publish:
     needs: check
     if: >-
-      needs.check.outputs.quality == 'success' && github.event_name == 'push' &&
-      github.repository == 'meetrust/tight-surface' && github.ref == 'refs/heads/v3.0.0-preview' &&
-      github.event.before == '85efb695186c51ea080c4dff74725b4a80390375'
+      inputs.release && needs.check.outputs.quality == 'success' &&
+      github.repository == 'meetrust/tight-surface' &&
+      github.event.pull_request.base.sha == '842d2650e5e1c5a4f3a0846c100ec16dd01e5442'
     runs-on: ubuntu-latest
     # This job authorizes only the verified artifact. Registry access stays off the runners.
     steps:
@@ -117,12 +116,8 @@ jobs:
       - name: Verify artifact ${{ needs.check.outputs.artifact }}
         shell: bash
         run: |
-          verify() {
-            echo "$2  $1" | shasum -a 256 -c -
-            tar -xOzf "$1" package/package.json | jq -e --arg version "$3" --arg tag "$4" '
-              .name == "@meetrust/tight-surface" and .version == $version and .private == false and
-              .publishConfig == {registry:"https://registry.npmjs.org/", access:"public", tag:$tag}'
-          }
-          verify "$RC" "$RC_SHA256" 3.0.0-rc.1 rc
-          verify "$STABLE" "$STABLE_SHA256" 3.0.0 latest
-          echo "Verified packages $GITHUB_SHA, run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT"
+          echo "$STABLE_SHA256  $STABLE" | shasum -a 256 -c -
+          tar -xOzf "$STABLE" package/package.json | jq -e '
+            .name == "@meetrust/tight-surface" and .version == "3.0.1" and .private == false and
+            .publishConfig == {registry:"https://registry.npmjs.org/", access:"public", tag:"latest"}'
+          echo "Verified $GITHUB_SHA, run $GITHUB_RUN_ID, attempt $GITHUB_RUN_ATTEMPT"
