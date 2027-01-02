@@ -1,7 +1,6 @@
 html { color-scheme: dark; scroll-padding-block-start: calc(var(--nav-h) + var(--sp-5)); }
 html[data-theme=day] { color-scheme: light; }
 html[data-theme=day] body, body .nav { background: var(--panel); }
-body .nav { backdrop-filter: none; -webkit-backdrop-filter: none; }
 html[data-theme=day] :is(main .term, .explore, .pointer) { border-color: var(--rule); }
 html[data-theme=day] :is(.explore, .pointer) { background: var(--void); }
 html[data-theme=day] code:not(pre code) { border-color: transparent; }
