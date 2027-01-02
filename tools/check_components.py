@@ -150,6 +150,9 @@ def main():
                         html = open(os.path.join(DS, "components", c, "preview.html"), encoding="utf-8").read()
                         pg.set_content(page(theme, ground, w, html), wait_until="load")
                         where = f"{c} · {tname} · {ground} · {w}px"
+                        if c == "TopNav" and ground == "void":
+                            if not pg.locator(".nav").evaluate("nav => getComputedStyle(nav).backgroundColor === getComputedStyle(document.body).backgroundColor"):
+                                problems.append(f"sticky header needs the opaque page background · {where}")
                         for x in pg.evaluate(CONTRAST_JS):
                             if x["ratio"] < x["need"] and not x["transparent"]:
                                 problems.append(f"contrast {x['ratio']}:1 < {x['need']} · {where} · {x['cls'] or '-'} “{x['text']}”")
