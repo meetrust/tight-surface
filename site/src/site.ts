@@ -84,7 +84,16 @@ function revealDrawerLink() {
   drawer.querySelector('a:focus-visible')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 }
 drawer.addEventListener('focusin', revealDrawerLink);
-window.addEventListener('resize', revealDrawerLink);
+window.addEventListener('resize', () => {
+  revealDrawerLink();
+  const active = document.activeElement;
+  if (active?.matches('.term :is([data-copy], pre):focus-visible')) {
+    // Keep a short command and its copy feedback together for the next Tab.
+    const term = active.closest('.term')!;
+    const target = term.clientHeight <= innerHeight / 2 ? term : active.closest('.term-bar') ?? active;
+    target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }
+});
 drawer.addEventListener('click', e => {
   const link = (e.target as Element).closest('a');
   if (link || e.target === drawer) drawer.close();

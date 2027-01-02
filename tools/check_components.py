@@ -119,10 +119,12 @@ AXE_JS = r"""async () => {
 }"""
 
 
-def page(theme, ground, width, preview):
+def page(theme, ground, width, preview, *, tokens_only=False):
     tokens = open(os.path.join(DS, "tokens.css"), encoding="utf-8").read()
     bundle = open(os.path.join(DS, "components", "bundle.css"), encoding="utf-8").read()
     bundle = re.sub(r"^@import url\([^)]*\);\s*", "", bundle)   # no network fonts; fallbacks are fine for checks
+    if tokens_only:
+        bundle = ""
     attr = f' data-theme="{theme}"' if theme else ""
     bg = "var(--panel)" if ground == "panel" else "var(--void)"
     return (f'<!doctype html><html lang="zh-CN"{attr}><head><meta charset="utf-8">'
@@ -146,6 +148,33 @@ def preview_problems(pg, component, width):
             rows = pg.locator(".datastrip > div").evaluate_all("els => new Set(els.map(e => e.offsetTop)).size")
             if rows != (2 if width in (320, 390) else 1):
                 problems.append(f"unexpected number of data strip rows: {rows}")
+            viewport = pg.viewport_size
+            for w in ([width, 440, 521, 522, 643, 644, 760] if width == 1000 else [width]):
+                if w != width:
+                    pg.set_viewport_size({**viewport, "width": w})
+                problems.extend(pg.evaluate("""() => {
+                  const strip = document.querySelector('.datastrip');
+                  const {left, width} = strip.getBoundingClientRect();
+                  const cols = width >= 480 ? 4 : 2;
+                  const out = [];
+                  const cards = [...document.querySelectorAll('.stat')];
+                  if (cards.filter(c => c.offsetTop === cards[0].offsetTop).length !== (width >= 596 ? 4 : 2))
+                    out.push('unexpected stat card columns');
+                  if (strip.children.length !== 4) out.push('expected four data strip items');
+                  [...strip.children].forEach((item, i) => {
+                    const col = i % cols, x = left + col * width / cols;
+                    const box = item.getBoundingClientRect();
+                    if (Math.abs(box.left - x) > 0.5 || Math.abs(box.width - width / cols) > 0.5)
+                      out.push('misaligned data strip column ' + (i + 1));
+                    if (parseFloat(getComputedStyle(item).borderLeftWidth) !== (col ? 1 : 0))
+                      out.push('wrong data strip divider ' + (i + 1));
+                    if (!col && [...item.children].some(el => Math.abs(el.getBoundingClientRect().left - left) > 0.5))
+                      out.push('indented data strip row at item ' + (i + 1));
+                  });
+                  return out.map(message => message + ' at ' + innerWidth + 'px');
+                }"""))
+            if width == 1000:
+                pg.set_viewport_size(viewport)
         return problems
     if component == "BackToTop":
         box = pg.locator(".totop").bounding_box()
@@ -229,6 +258,14 @@ def main():
                                 pg.screenshot(path=os.path.join(SHOTS, f"{tname}-{w}-{c}.png"), full_page=True)
                             for problem in preview_problems(pg, c, w):
                                 problems.append(f"{problem} · {where}")
+                        # The npm snippet ships with tokens.css alone.
+                        if c == "StatTile" and w == 320:
+                            pg.set_content(page(theme, ground, w, html, tokens_only=True))
+                            for problem in preview_problems(pg, c, w):
+                                problems.append(f"{problem} · {where} · tokens only")
+                            if pg.locator(".stat").evaluate_all("""cards => cards.some(card =>
+                                card.querySelector("span").getBoundingClientRect().top < card.querySelector("b").getBoundingClientRect().bottom)"""):
+                                problems.append(f"stat reading and caption share a line · {where} · tokens only")
                     pg.close()
         # motion with no reduced-motion preference: once per preview, Night, 1000px
         pg = b.new_page(viewport={"width": 1000, "height": 700})

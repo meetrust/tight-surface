@@ -51,6 +51,8 @@ def verify():
     readme = read("README.md")
     package = data("package.json")
     version = package["version"]
+    if index["target"] != NPM_VERSION:
+        yield "skill/contracts.json: target must match the npm badge"
     if f"v{index['target']}" not in readme or f"{package['name']}@{version}" not in readme:
         yield "README.md: check development target and source version"
     badges = [a for _, tag, a in elements(MD.parse(readme)) if tag == "img"]

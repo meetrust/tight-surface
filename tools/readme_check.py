@@ -15,7 +15,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 MARK = "site/public/favicon.svg"
 DEMO = "docs/readme-contract/assets/surface-gap.gif"
-NPM_VERSION = "3.0.0"
+NPM_VERSION = "3.0.1"
 NPM_ALT = f"npm v{NPM_VERSION}"
 NPM_BADGE = f"https://img.shields.io/badge/npm-v{NPM_VERSION}-ffb347?style=flat-square&labelColor=111723"
 BADGES = {

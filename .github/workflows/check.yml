@@ -11,13 +11,17 @@ permissions:
 jobs:
   reject:
     if: >-
-      github.event_name == 'push' && github.repository == 'meetrust/tight-surface' &&
-      github.ref == 'refs/heads/v3.0.0-preview'
+      github.repository == 'meetrust/tight-surface' &&
+      ((github.event_name == 'push' && github.ref == 'refs/heads/v3.0.0-preview') ||
+       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
+        github.base_ref == 'main' && github.head_ref == 'release/npm-3.0.1'))
     uses: ./.github/workflows/quality.yml
     with:
       wrong-link: true
 
   candidate:
     needs: reject
-    if: "!cancelled() && (github.event_name == 'pull_request' || needs.reject.result == 'success')"
+    if: "!cancelled() && (needs.reject.result == 'skipped' || needs.reject.result == 'success')"
     uses: ./.github/workflows/quality.yml
+    with:
+      release: ${{ github.event_name == 'pull_request' && needs.reject.result == 'success' }}

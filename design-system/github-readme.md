@@ -48,11 +48,11 @@
 
 | 徽章 | 图片 | 目标 |
 |---|---|---|
-| npm v3.0.0 | [Shields 稳定版徽章](https://img.shields.io/badge/npm-v3.0.0-ffb347?style=flat-square&labelColor=111723) | [@meetrust/tight-surface](https://www.npmjs.com/package/@meetrust/tight-surface) |
+| npm v3.0.1 | [Shields 稳定版徽章](https://img.shields.io/badge/npm-v3.0.1-ffb347?style=flat-square&labelColor=111723) | [@meetrust/tight-surface](https://www.npmjs.com/package/@meetrust/tight-surface) |
 | code · MIT | `docs/readme-contract/assets/code-mit.svg` | [代码许可](../LICENSE) |
 | docs · CC BY 4.0 | `docs/readme-contract/assets/docs-cc-by-4.0.svg` | [原创说明文字许可](../LICENSE-DOCS.md) |
 
-首枚替代文字为 `npm v3.0.0`。更新前核对 npm 注册表的 `latest` 和固定安装命令，同步更新徽章、替代文字和检查器。仅在本地运行章节说明[私有根包](../package.json) `tight-surface@2.8.0`。
+首枚替代文字为 `npm v3.0.1`。更新前核对 npm 注册表的 `latest` 和固定安装命令，同步更新徽章、替代文字和检查器。仅在本地运行章节说明[私有根包](../package.json) `tight-surface@2.8.0`。
 
 任务表及双语读表说明之后、概览之前仅放一次 `docs/readme-contract/assets/surface-gap.gif`。实录同版首页「量一量周报的留白」，选 `sp-5 → sp-2 → sp-5`，实距为 24 → 8 → 24 CSS px。首帧完整，播放一次停在修复后的 24 px。日隙与动图不计作徽章。其他项目沿用通用规则。
 
@@ -80,7 +80,7 @@ python3 -IB tools/readme_preview.py --css "$CSS" --badge-svg "$SVG" --out "$OUT"
 ```
 
 - 本地 Light / Dark × 880 / 390 CSS px 各查截图和几何。标语与导航无孤字，表格不挤断中文，徽章清晰，长段落能换行。实测章节跳转与键盘焦点。分记页面和表格的可视宽、内容宽、滚动起止与末列。对超宽代码单独试键盘聚焦、实际滚动、末端可读性与复制路径。
-- 本仓离线预览用 `--badge-svg` 仅回放上表 Shields 地址的原始 npm 徽章，核对 SVG 的 `aria-label` 为 `npm: v3.0.0`。四格逐项核实载字节、解码、位置、替代文字和徽章链接。对照实录的面板边缘与提示，按正常速度查看首帧、不足状态、终帧和停止。图片未载或静止时，双语图注仍能解释修复。命令行结果另看同版周报前后的 `run.json` 和原始输出。
+- 本仓离线预览用 `--badge-svg` 仅回放上表 Shields 地址的原始 npm 徽章，核对 SVG 的 `aria-label` 为 `npm: v3.0.1`。四格逐项核实载字节、解码、位置、替代文字和徽章链接。对照实录的面板边缘与提示，按正常速度查看首帧、不足状态、终帧和停止。图片未载或静止时，双语图注仍能解释修复。命令行结果另看同版周报前后的 `run.json` 和原始输出。
 - GitHub 原生另核公开对象、时间、README 字节、资源、主题、真实 DOM 与截图。按实际前景和合成背景复算，普通文字至少 4.5:1，4.33:1 不通过。标明内容能修正的部分及宿主限制。未见同内容原生证据时该项受阻。其他版本、脚本退出 0 和本地预览均不能补证。
 
 [入口与版本决策](../docs/readme-contract/ADR-001.md)

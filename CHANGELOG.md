@@ -2,10 +2,15 @@
 
 版本号遵循语义化版本。v2.3.0 是迁入 GitHub 时的第一个标签；更早的版本按 Design System artifact 的修改记录补记，没有对应的 Git 标签。
 
+## v3.0.1
+
+- 修复 [StatTile 预览](design-system/components/StatTile/preview.html)中四列卡片在窄容器内越界的问题。卡片和数据条按容器宽度重排，数据条只在同一行的相邻项之间显示分隔线。未新增运行时依赖。
+- 在源码仓根目录运行 `sh tools/check-and-pack.sh --with-stable`。首行 `Stable output` 后是本次输出目录。检查通过后只生成 `meetrust-tight-surface-3.0.1.tgz`。根包 `tight-surface@2.8.0` 仍为私有。
+
 ## v3.0.0
 
-- 2026-12-31（UTC），`@meetrust/tight-surface@3.0.0` 已发布至 npm，`latest` 指向 3.0.0。原包由[公开提交 85efb695186c](https://github.com/meetrust/tight-surface/commit/85efb695186c51ea080c4dff74725b4a80390375) 构建，包含长文换行与周报窄屏修订。`rc` 保留 3.0.0-rc.1。
-- 在项目根运行 `npx --yes @meetrust/tight-surface`。固定安装或从未改动的公开 RC 升级用 `npx --yes @meetrust/tight-surface@3.0.0`。根包仍是私有的 `tight-surface@2.8.0`。
+- 2026-12-31（UTC），`@meetrust/tight-surface@3.0.0` 已发布至 npm，当时 `latest` 指向 3.0.0。原包由[公开提交 85efb695186c](https://github.com/meetrust/tight-surface/commit/85efb695186c51ea080c4dff74725b4a80390375) 构建，包含长文换行与周报窄屏修订。当时 `rc` 指向 3.0.0-rc.1，该预发布版本随后已撤回。
+- 当时在项目根运行 `npx --yes @meetrust/tight-surface` 默认安装 3.0.0。固定安装或从未改动的公开 RC 升级用 `npx --yes @meetrust/tight-surface@3.0.0`。根包仍是私有的 `tight-surface@2.8.0`。
 - 补齐等半径圆角目标的命中测量，校正 Kumo Tabs 的常规和触控尺寸。目录、复制、开合与横向滚动片段可以实际操作。
 - 后续官网与双语 README 更新了安装、周报和检查路径。站点适配 `/tight-surface/`，修正复制按钮名称、移动开场误中断与图册定位，技术页先展示示例和结果。源码发布以 [GitHub Releases](https://github.com/meetrust/tight-surface/releases) 为准，官网入口见仓库 About 中实际列出的 Website。
 

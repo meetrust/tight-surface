@@ -1,6 +1,32 @@
 <!-- @dsCard group="Content" height=240 -->
-<div style="padding:24px min(4%,24px);display:grid;gap:24px">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:24px 12px">
+<style>
+  .stat-tiles { container-type: inline-size; display: grid; font-family: var(--font-body); line-height: 1.6; color: var(--ink); padding: var(--sp-5) min(4%, var(--sp-5)); gap: var(--sp-5); }
+  .stat-tiles > div { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+  .stat-tiles .stat-cards { gap: var(--sp-5) var(--sp-3); }
+  .stat-tiles .stat, .stat-tiles .datastrip > div { display: flex; flex-direction: column; min-width: 0; }
+  :where(.stat-tiles) b { font-family: var(--font-display); font-size: var(--fs-xl); font-variant-numeric: tabular-nums; }
+  :where(.stat-tiles) span { font-size: var(--fs-xs); color: var(--dim); }
+  .stat-tiles .datastrip > div { padding: var(--sp-4) var(--sp-4) var(--sp-3) 0; border-left: 0; }
+  .stat-tiles .datastrip > div + div { padding-left: var(--sp-4); border-left: 1px solid var(--rule); }
+  @container (width < 240px) {
+    .stat-tiles .datastrip > div + div { padding-left: 0; border-left: 0; }
+  }
+  @container (240px <= width < 480px) {
+    .stat-tiles .datastrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat-tiles .datastrip > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  }
+  @container (width >= 480px) {
+    .stat-tiles .datastrip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @container (width >= 292px) {
+    .stat-tiles .stat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container (width >= 596px) {
+    .stat-tiles .stat-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>
+<div class="stat-tiles">
+  <div class="stat-cards">
     <div class="stat"><b>7</b><span>个开源仓库</span></div>
     <div class="stat"><b>307.8k</b><span>GitHub Star 合计</span></div>
     <div class="stat"><b>≈200h</b><span>标准路线 · 17 周</span></div>
