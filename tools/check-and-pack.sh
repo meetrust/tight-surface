@@ -12,6 +12,7 @@ printf 'RC output %s\n' "$out"
 npm run check
 python3 -IB tools/skill_check.py
 ASTRO_TELEMETRY_DISABLED=1 npm run build --prefix site
+python3 -IB tools/site_drawer_test.py
 
 pack=$PWD/skill/pack.mjs
 cd "$out"
