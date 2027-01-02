@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory() as tmp:
     checker = local
     (root / "package.json").write_text('{"name":"tight-surface"}', encoding="utf-8")
     mark = "![日隙](site/public/favicon.svg)"
-    source = "[![版本 v2.8.0](https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723)](package.json)"
+    npm = "[![npm v3.0.0](https://img.shields.io/badge/npm-v3.0.0-ffb347?style=flat-square&labelColor=111723)](https://www.npmjs.com/package/@meetrust/tight-surface)"
     code = "[![代码 MIT](docs/readme-contract/assets/code-mit.svg)](LICENSE)"
     docs = "[![文档 CC BY 4.0](docs/readme-contract/assets/docs-cc-by-4.0.svg)](LICENSE-DOCS.md)"
     demo = "![标尺](docs/readme-contract/assets/surface-gap.gif)"
@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # Tight Surface
 
-{source} {code} {docs}
+{npm} {code} {docs}
 
 </div>
 
@@ -87,6 +87,11 @@ with tempfile.TemporaryDirectory() as tmp:
 周报示例<br>Weekly report
 """
     check(home)
+    check(home.replace(npm, "[![源码版本 v2.8.0](https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723)](package.json)"), "npm/code/docs")
+    check(home.replace("npm-v3.0.0", "npm-v2.8.0"), "npm/code/docs")
+    check(home.replace("npm v3.0.0", "npm v2.8.0"), "npm badge alt")
+    check(home.replace("https://www.npmjs.com/package/@meetrust/tight-surface", "package.json"), "badge must link to https://www.npmjs.com/")
+    check(home.replace(f"{npm} {code}", f"{code} {npm}"), "npm/code/docs")
     check(home.replace("](LICENSE)", "](LICENSE-DOCS.md)"), "badge must link to LICENSE")
     check(home.replace(docs, docs.replace("文档 CC BY 4.0", "")), "alt")
     check(home.replace(code, "\n" + code), "three functional badges")

@@ -10,8 +10,8 @@
 用 Agent 生成界面，按契约检查与修复。<br>
 *Build UI with your agent. Check it against design rules and fix what fails.*
 
-[![源码版本 v2.8.0](https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723)](package.json) [![代码 MIT](docs/readme-contract/assets/code-mit.svg)](LICENSE) [![文档 CC BY 4.0](docs/readme-contract/assets/docs-cc-by-4.0.svg)](LICENSE-DOCS.md)
-<br><sub>npm 稳定版 v3.0.0 · 私有根包 v2.8.0<br>Stable npm package v3.0.0 · Private root package v2.8.0</sub>
+[![npm v3.0.0](https://img.shields.io/badge/npm-v3.0.0-ffb347?style=flat-square&labelColor=111723)](https://www.npmjs.com/package/@meetrust/tight-surface) [![代码 MIT](docs/readme-contract/assets/code-mit.svg)](LICENSE) [![文档 CC BY 4.0](docs/readme-contract/assets/docs-cc-by-4.0.svg)](LICENSE-DOCS.md)
+<br><sub>npm 稳定版 · Stable npm package</sub>
 
 [安装 Install](#本地运行--run-locally) · [检查 Check](skill/SKILL.md#选检查与反例) · [许可 License](#许可证--license)
 

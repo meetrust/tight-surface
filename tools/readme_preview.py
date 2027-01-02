@@ -3,7 +3,7 @@
 Install tools/surface/requirements.txt and `python3 -m playwright install chromium`.
 Install `npm install --prefix <temp-dir> --no-save github-markdown-css@5.9.0` and
 give --css the path to its github-markdown.css. Supply --badge-svg to replay
-the exact source badge offline. All other images come from the repository.
+the exact npm badge offline. All other images come from the repository.
 """
 
 import argparse
@@ -14,13 +14,14 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 from urllib.parse import urljoin
+from xml.etree import ElementTree
 
 from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from readme_check import BADGES, DEMO, HOME_IMAGES, MD, SOURCE
+from readme_check import BADGES, DEMO, HOME_IMAGES, MD, NPM_ALT, NPM_BADGE, NPM_VERSION
 
 CSS_VERSION = "5.9.0"
 
@@ -63,10 +64,16 @@ def main():
     print(f"github-markdown-css {CSS_VERSION} SHA-256 {hashlib.sha256(css).hexdigest()}")
 
     origin = "http://127.0.0.1/"
-    images = {urljoin(origin, name): (ROOT / name).read_bytes() for name in HOME_IMAGES if name != SOURCE}
+    images = {urljoin(origin, name): (ROOT / name).read_bytes() for name in HOME_IMAGES if name != NPM_BADGE}
     if args.badge_svg:
-        images[SOURCE] = args.badge_svg.read_bytes()
-        print(f"Offline version badge SHA-256 {hashlib.sha256(images[SOURCE]).hexdigest()}")
+        images[NPM_BADGE] = args.badge_svg.read_bytes()
+        try:
+            label = ElementTree.fromstring(images[NPM_BADGE]).get("aria-label")
+        except ElementTree.ParseError as exc:
+            parser.error(f"invalid --badge-svg: {exc}")
+        if label != f"npm: v{NPM_VERSION}":
+            parser.error(f"--badge-svg must show {NPM_ALT}")
+        print(f"Offline npm badge SHA-256 {hashlib.sha256(images[NPM_BADGE]).hexdigest()}")
 
     def route_image(route):
         url = route.request.url
@@ -75,7 +82,7 @@ def main():
         elif url in images:
             mime = "image/gif" if url == urljoin(origin, DEMO) else "image/svg+xml"
             route.fulfill(body=images[url], content_type=mime)
-        elif url == SOURCE and not args.badge_svg:
+        elif url == NPM_BADGE and not args.badge_svg:
             route.continue_()
         else:
             route.abort()
@@ -121,7 +128,8 @@ def main():
                     and report["heading"] == "Tight Surface" and report["tables"]
                     and [img["src"] for img in actual] == [urljoin(origin, name) for name in HOME_IMAGES]
                     and all(img["bytes"] and img["decoded"] and img["alt"].strip() and img["width"] > 0
-                            and (img.get("matched") or (name == SOURCE and not args.badge_svg))
+                            and (name != NPM_BADGE or img["alt"] == NPM_ALT)
+                            and (img.get("matched") or (name == NPM_BADGE and not args.badge_svg))
                             and img["box"]["height"] > 0 and img["title"] == (name != DEMO)
                             and img["href"] == BADGES.get(name) for img, name in zip(actual, HOME_IMAGES))
                     and len({img["box"]["y"] for img in actual[1:4]}) == 1

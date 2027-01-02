@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from readme_check import MD, anchors, elements, link_error
+from readme_check import MD, NPM_ALT, NPM_BADGE, NPM_VERSION, anchors, elements, link_error
 
 
 def read(name):
@@ -54,9 +54,10 @@ def verify():
     if f"v{index['target']}" not in readme or f"{package['name']}@{version}" not in readme:
         yield "README.md: check development target and source version"
     badges = [a for _, tag, a in elements(MD.parse(readme)) if tag == "img"]
-    if not any(f"/badge/source-v{version}-" in a.get("src", "") and
-               f"v{version}" in a.get("alt", "") for a in badges):
-        yield f"README.md: check source badge and alt against v{version}"
+    if not any(a.get("src") == NPM_BADGE and a.get("alt") == NPM_ALT for a in badges):
+        yield f"README.md: check badge and alt against {NPM_ALT}"
+    if f"@meetrust/tight-surface@{NPM_VERSION}" not in readme:
+        yield f"README.md: check pinned install against {NPM_ALT}"
 
     css = read("design-system/tokens.css")
     for token in data("design-system/tokens.json")["spacing"]["tokens"]:
