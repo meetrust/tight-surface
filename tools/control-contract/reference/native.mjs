@@ -8,7 +8,7 @@ document.getElementById('app').innerHTML = `
 <main class="ref" aria-label="Run controls">
   <h1>Run controls</h1>
   <div class="ref-actions">
-    <span data-control-shell="apply"><button id="apply" type="button" class="ref-button" data-control="apply" data-density="${actionDensity}"><span data-control-content="apply">Apply filters</span></button></span>
+    <span data-control-shell="apply"><button id="apply" tabindex="0" type="button" class="ref-button" data-control="apply" data-density="${actionDensity}"><span data-control-content="apply">Apply filters</span></button></span>
     <button id="icon" type="button" class="ref-button ref-icon" data-control="icon" data-density="${actionDensity}" aria-label="Filter help" title="Filter help">${info}</button>
     <button id="locked" type="button" class="ref-button" data-control="locked" data-density="${actionDensity}" disabled>Archived</button>
     <output id="outcome" aria-live="polite"></output>

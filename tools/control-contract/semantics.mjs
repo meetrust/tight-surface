@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { isDeepStrictEqual } from 'node:util';
 
 const require = createRequire(import.meta.url);
 const visibilitySource = new URL('../content/browser/visibility.js', import.meta.url);
@@ -356,18 +357,29 @@ function adjudicateReferences(options, observed) {
   return review('The declared associations and computed description match.', expected, observed, 'PASS');
 }
 
-export async function measureSemantics({ page, ruleId, selector, options = {} }) {
+export async function measureSemantics({ page, axePage = page, ruleId, selector, options = {} }) {
   if (!semanticsRuleIds.includes(ruleId)) throw new Error(`Unknown Control semantics rule: ${ruleId}`);
   const invalid = validateSemanticsOptions(ruleId, options);
   if (invalid) return review(invalid, { validOptions: true }, { options }, 'ERROR');
   const locator = page.locator(selector);
   const count = await locator.count();
   if (count !== 1) return review('The current control did not resolve exactly once.', { count: 1 }, { count }, count === 0 ? 'NOT_TESTED' : 'ERROR');
-  await page.addScriptTag({ path: axeSource });
+  // Playwright's Firefox can crash when ARIA snapshots and reflected IDREFs
+  // are read on one page. Require a matching fixture state for the axe pass.
+  // A referenced description can be outside the control, even on a hidden node.
+  if (axePage !== page && await page.content() !== await axePage.content()) {
+    return review('The axe replay resolved a different fixture DOM.', { sameDOM: true }, { sameDOM: false }, 'NOT_TESTED');
+  }
+  const axeLocator = axePage.locator(selector);
+  await axePage.addScriptTag({ path: axeSource });
   const dom = await inspectDom(locator, options);
+  if (axePage !== page && !isDeepStrictEqual(dom, await inspectDom(axeLocator, options))) {
+    return review('The axe replay resolved a different control state.', { sameState: true }, { sameState: false }, 'NOT_TESTED');
+  }
   const snapshot = await locator.ariaSnapshotJSON();
   const native = await inspectNativeTree(page, selector);
-  const axe = await collectAxe(locator, { mismatch: ruleId === 'CTL-SEM-02', compareHistoricalTags: options.axeRequired === true });
+  const axe = await collectAxe(axeLocator, { mismatch: ruleId === 'CTL-SEM-02', compareHistoricalTags: options.axeRequired === true });
+  if (axePage !== page) axe.replay = 'matched fixture environment, resources and control state';
   const match = snapshot[0];
   // A snapshot of a generic DOM wrapper can contain the child button as its first node.
   // Intersect a role query with the original locator so the identity stays on the control.

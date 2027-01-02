@@ -25,7 +25,7 @@ export function mount({ Button, IconButton, Input, Notes, Toggle, Radio, Tabs, S
     return <main className="ref" aria-label="Run controls">
       <h1>Run controls</h1>
       <div className="ref-actions">
-        <span data-control-shell="apply"><Button {...controlProps('apply')} data-density={actionDensity} onClick={() => setOutcome('Filters applied')}><span data-control-content="apply">Apply filters</span></Button></span>
+        <span data-control-shell="apply"><Button {...controlProps('apply')} tabIndex={0} data-density={actionDensity} onClick={() => setOutcome('Filters applied')}><span data-control-content="apply">Apply filters</span></Button></span>
         <IconButton {...controlProps('icon')} data-density={actionDensity} decoration={<Info size={16} data-control-icon="icon" aria-hidden="true" />} aria-label="Filter help" title="Filter help" onClick={() => setOutcome('Use the stable run identifier to filter results.')} />
         <Button {...controlProps('locked')} data-density={actionDensity} disabled>Archived</Button>
         <output id="outcome" aria-live="polite">{outcome}</output>

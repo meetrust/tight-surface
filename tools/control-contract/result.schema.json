@@ -51,7 +51,7 @@
         "environment": {
           "type":"object", "required":["engine", "width", "height", "theme", "input", "forcedColors", "reducedMotion", "deviceScaleFactor", "mobileViewport"],
           "properties": {
-            "engine": {"enum":["chromium","webkit"]}, "width": {"type":"integer","minimum":1}, "height": {"type":"integer","minimum":1},
+            "engine": {"enum":["chromium","webkit","firefox"]}, "width": {"type":"integer","minimum":1}, "height": {"type":"integer","minimum":1},
             "theme": {"enum":["day","night"]}, "input": {"enum":["mouse","keyboard","touch","hybrid"]},
             "forcedColors": {"enum":["active","none"]}, "reducedMotion": {"enum":["reduce","no-preference"]},
             "deviceScaleFactor": {"type":"number","exclusiveMinimum":0}, "mobileViewport": {"type":"boolean"}

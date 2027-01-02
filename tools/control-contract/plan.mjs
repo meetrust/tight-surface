@@ -22,7 +22,7 @@ function shape(object, fields, label) {
 
 function environmentOf(env) {
   shape(env, ['engine', 'width', 'height', 'theme', 'input', 'forcedColors', 'reducedMotion', 'deviceScaleFactor', 'mobileViewport'], 'Environment');
-  requireValue(['chromium', 'webkit'].includes(env.engine), 'Environment engine must be chromium or webkit');
+  requireValue(['chromium', 'webkit', 'firefox'].includes(env.engine), 'Environment engine must be chromium, webkit or firefox');
   for (const item of ['width', 'height']) {
     requireValue(Number.isInteger(env[item]) && env[item] >= 1 && env[item] <= 10000, `Invalid environment ${item}`);
   }
