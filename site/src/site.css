@@ -37,7 +37,7 @@ body ::selection { color: var(--ink); }
 .nav .backtop { display: grid; place-items: center; height: var(--h-totop); width: var(--h-totop); }
 .nav .backtop .i { width: var(--icon-lg); height: var(--icon-lg); }
 .nav .backtop[hidden] { display: grid !important; visibility: hidden; }
-#drawer { scroll-padding-block-start: var(--sp-8); position: fixed; inset: 0 0 0 auto; margin: 0; border: 0; padding: var(--sp-4); width: min(100%, 320px); height: 100%; max-height: 100%; background: var(--panel); color: var(--ink); box-shadow: var(--shadow-drawer); }
+#drawer { scroll-padding-block: var(--sp-8) var(--sp-2); position: fixed; inset: 0 0 0 auto; margin: 0; border: 0; padding: var(--sp-4); width: min(100%, 320px); height: 100%; max-height: 100%; background: var(--panel); color: var(--ink); box-shadow: var(--shadow-drawer); }
 #drawer::backdrop { background: color-mix(in srgb, var(--void) 80%, transparent); }
 html:has(#drawer[open]) { overflow: hidden; }
 #drawer > ol { padding: 0; margin-top: var(--sp-4); display: grid; gap: 6px; list-style: none; }
@@ -114,7 +114,7 @@ html[data-theme=day] .home { --paper: color-mix(in srgb, var(--amber) 4%, var(--
 .plates { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--sp-4); }
 .plates a { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0,1fr) auto; align-items: center; position: relative; border: 1px solid var(--rule-2); border-radius: var(--r-sm); color: var(--ink); background: var(--panel); font-size: var(--fs-lg); font-weight: 700; line-height: 1.4; }
 .plates img { grid-column: 1/-1; width: 100%; height: auto; max-height: 32vh; object-fit: cover; display: block; border-radius: calc(var(--r-sm) - 1px) calc(var(--r-sm) - 1px) 0 0; }
-.plates a:focus-visible { scroll-margin-block-end: var(--sp-2); }
+.atlas :focus-visible { scroll-margin-block-end: var(--sp-2); }
 .plates span { padding: var(--sp-4); }
 .plates small { display: block; color: var(--dim); font: 400 var(--fs-2xs)/1.5 var(--font-mono); margin-block-start: var(--sp-1); }
 .plates b { margin-inline-end: var(--sp-4); font: italic 700 var(--fs-xl)/1 var(--font-display); color: var(--dim); }
@@ -130,7 +130,11 @@ html[data-theme=day] .home { --paper: color-mix(in srgb, var(--amber) 4%, var(--
 .motion .stage { grid-row-end: span 5; }
 .showcase header { display: grid; gap: var(--sp-2); }
 .showcase header span { color: var(--amber); }
-.showcase .switch-plate { display: none; }
+.showcase .switch-plate { display: inline-flex; margin-inline-start: auto; letter-spacing: normal; }
+@media (width > 760px) {
+  /* Keep the link focusable until the current plate takes focus. */
+  .showcase .switch-plate:not(:focus) { display: none; }
+}
 .showcase h2 { font-size: var(--fs-xl); }
 .home .tiles p { text-wrap: pretty; }
 .motion #previews a { white-space: nowrap; }
@@ -267,7 +271,6 @@ html:not(.js) :is(.filters,.step-choice,.timeline,.trial,.tempo) { display: none
   .landscape::after { background: linear-gradient(var(--paper), transparent 12%, transparent 85%, var(--paper)); }
   .plates { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--sp-5) var(--sp-3); }
   .showcase, .tiles, .quick { grid-template-columns: minmax(0,1fr); }
-  .showcase .switch-plate { display: inline-flex; margin-inline-start: auto; letter-spacing: normal; }
   .showcase { padding-block: var(--sp-4); }
   .showcase .stage { grid-column: 1; grid-row: 2; }
   .motion .stage { grid-row: 4; padding: var(--sp-3); }
