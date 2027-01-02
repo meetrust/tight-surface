@@ -57,6 +57,7 @@ theme.onclick = () => {
 
 function layout() {
   const active = document.activeElement as HTMLElement;
+  const inDrawer = drawer.contains(active);
   if (drawer.open) drawer.close();
   menu.hidden = !narrow.matches;
   if (narrow.matches) {
@@ -67,7 +68,8 @@ function layout() {
     nav.hidden = false;
     if (toc) document.querySelector('#rail')!.append(toc);
     else document.querySelector('.controls')!.before(nav);
-    if (active === menu || drawer.contains(active)) theme.focus();
+    if (inDrawer && active instanceof HTMLAnchorElement && active.getClientRects().length) active.focus();
+    else if (active === menu || inDrawer) theme.focus();
   }
 }
 layout();
