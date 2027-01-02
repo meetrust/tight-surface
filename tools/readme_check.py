@@ -15,9 +15,11 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 MARK = "site/public/favicon.svg"
 DEMO = "docs/readme-contract/assets/surface-gap.gif"
-SOURCE = "https://img.shields.io/badge/source-v2.8.0-ffb347?style=flat-square&labelColor=111723"
+NPM_VERSION = "3.0.0"
+NPM_ALT = f"npm v{NPM_VERSION}"
+NPM_BADGE = f"https://img.shields.io/badge/npm-v{NPM_VERSION}-ffb347?style=flat-square&labelColor=111723"
 BADGES = {
-    SOURCE: "package.json",
+    NPM_BADGE: "https://www.npmjs.com/package/@meetrust/tight-surface",
     "docs/readme-contract/assets/code-mit.svg": "LICENSE",
     "docs/readme-contract/assets/docs-cc-by-4.0.svg": "LICENSE-DOCS.md",
 }
@@ -188,7 +190,7 @@ def check(doc):
             if home:
                 images.append(url)
                 if url in HOME_IMAGES:
-                    if url != SOURCE and not (ROOT / url).is_file():
+                    if url != NPM_BADGE and not (ROOT / url).is_file():
                         errors.append(f"line {line}: missing image: {url}")
                     if url == DEMO:
                         if not (note and note.content.startswith("<sub>") and note.map[1] < line < first_section and not in_title):
@@ -197,6 +199,8 @@ def check(doc):
                         errors.append(f"line {line}: put the mark and badges in the title")
                     if url in BADGES:
                         badges.append(line)
+                        if url == NPM_BADGE and attrs.get("alt") != NPM_ALT:
+                            errors.append(f"line {line}: npm badge alt must be {NPM_ALT}")
                         if link != BADGES[url]:
                             errors.append(f"line {line}: badge must link to {BADGES[url]}: {url}")
                     continue
@@ -210,7 +214,7 @@ def check(doc):
             if not re.search(r"/badge/[^/]+-%20-[a-fA-F0-9]{6}\?", url):
                 badges.append(line)
     if home and tuple(images) != HOME_IMAGES:
-        errors.append("expected one mark, source/code/docs badges and one demo in order")
+        errors.append("expected one mark, npm/code/docs badges and one demo in order")
     if len(badges) > 3 or len(set(badges)) > 1 or any(n >= first_section for n in badges):
         errors.append(f"lines {badges}: keep at most three functional badges on one title line")
 
