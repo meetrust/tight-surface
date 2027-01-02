@@ -3,7 +3,8 @@ import { readFile, realpath } from 'node:fs/promises';
 import { arch, platform, release, version } from 'node:os';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium, webkit } from 'playwright';
+import { isDeepStrictEqual } from 'node:util';
+import { chromium, firefox, webkit } from 'playwright';
 import { compilePlan, compileProfile, isObject, registry, registrySha256, rules, sha256, statuses } from './plan.mjs';
 import { measureControl, measurementRuleIds, validateMeasurementOptions } from './measure.mjs';
 import { measureSemantics, semanticsRuleIds, validateSemanticsOptions } from './semantics.mjs';
@@ -17,7 +18,7 @@ const fixtureRoot = fileURLToPath(new URL('./fixtures/', import.meta.url));
 const mime = new Map(Object.entries({ '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml',
   '.json': 'application/json', '.woff': 'font/woff', '.woff2': 'font/woff2', '.png': 'image/png' }));
-const drivers = { chromium, webkit };
+const drivers = { chromium, webkit, firefox };
 const executable = new Map([
   ...measurementRuleIds.map(id => [id, { measure: measureControl, validate: validateMeasurementOptions }]),
   ...semanticsRuleIds.map(id => [id, { measure: measureSemantics, validate: validateSemanticsOptions }]),
@@ -99,16 +100,20 @@ async function measure(page, entry) {
   url.searchParams.set('theme', env.theme);
   const faults = [];
   const resources = new Map();
-  page.on('pageerror', error => faults.push({ reason: message(error) }));
-  await page.route('**/*', route => serve(route, resources, faults));
+  async function loadFixture(current, files) {
+    current.setDefaultTimeout(timeout);
+    current.on('pageerror', error => faults.push({ reason: message(error) }));
+    await current.route('**/*', route => serve(route, files, faults));
+    const response = await current.goto(url.href, { waitUntil: 'load', timeout });
+    if (!response?.ok()) invalid(`Fixture navigation returned HTTP ${response?.status() ?? 'none'}`);
+    if (target.ready) await current.locator(target.ready).waitFor({ state: 'attached', timeout });
+    await current.waitForFunction(() => !document.fonts || document.fonts.status === 'loaded', null, { timeout });
+    return inspectView(current);
+  }
   let view = null;
   let observation;
   try {
-    const response = await page.goto(url.href, { waitUntil: 'load', timeout });
-    if (!response?.ok()) invalid(`Fixture navigation returned HTTP ${response?.status() ?? 'none'}`);
-    if (target.ready) await page.locator(target.ready).waitFor({ state: 'attached', timeout });
-    await page.waitForFunction(() => !document.fonts || document.fonts.status === 'loaded', null, { timeout });
-    view = await inspectView(page);
+    view = await loadFixture(page, resources);
     if (faults.length) invalid('Fixture emitted a resource or script error');
     if (view.theme.marker !== env.theme) invalid(`Product theme ${view.theme.marker} differs from requested ${env.theme}`);
     if (view.viewport.width !== env.width || view.viewport.height !== env.height || view.viewport.deviceScaleFactor !== env.deviceScaleFactor) {
@@ -121,7 +126,17 @@ async function measure(page, entry) {
       if (count === 0) observation = result('NOT_TESTED', 'Control is absent from the declared state', { count: 1 }, { count });
       else if (count !== 1) observation = result('ERROR', 'Control selector is ambiguous in its declared state', { count: 1 }, { count });
       else {
-        observation = await executable.get(check.rule).measure({ page, ruleId: check.rule, selector: check.selector, options: check.options ?? {}, target });
+        let axePage;
+        if (env.engine === 'firefox' && semanticsRuleIds.includes(check.rule)) {
+          // The context owns both pages and closes them after this one check.
+          axePage = await page.context().newPage();
+          const files = new Map();
+          const replay = await loadFixture(axePage, files);
+          if (!isDeepStrictEqual(view, replay) || !isDeepStrictEqual(resources, files)) {
+            invalid('Firefox axe replay has a different environment or resource manifest');
+          }
+        }
+        observation = await executable.get(check.rule).measure({ page, axePage, ruleId: check.rule, selector: check.selector, options: check.options ?? {}, target });
         if (!statuses.includes(observation?.status) || typeof observation.reason !== 'string' || !observation.reason.trim() ||
           !isObject(observation.observed) || !isObject(observation.expected)) invalid('Rule returned an invalid measurement');
         if (faults.length) invalid('Fixture emitted a resource or script error during measurement');
@@ -206,14 +221,13 @@ export async function execute({ planBytes, profileBytes, mode = 'formal', only }
         const driver = drivers[env.engine];
         if (!browsers.has(env.engine)) browsers.set(env.engine, driver.launch({ headless: true, timeout }));
         const browser = await browsers.get(env.engine);
-        const pin = pins.find(item => item.name === (env.engine === 'chromium' ? 'chromium-headless-shell' : 'webkit'));
+        const pin = pins.find(item => item.name === (env.engine === 'chromium' ? 'chromium-headless-shell' : env.engine));
         browserInfo = { engine: env.engine, version: browser.version(), playwright, driverRevision: pin?.revision ?? null,
           inputSource: 'Playwright browser input and capability emulation on the recorded host' };
         context = await browser.newContext({ viewport: { width: env.width, height: env.height }, deviceScaleFactor: env.deviceScaleFactor,
           hasTouch: ['touch', 'hybrid'].includes(env.input), isMobile: env.mobileViewport, forcedColors: env.forcedColors,
           reducedMotion: env.reducedMotion, colorScheme: env.theme === 'day' ? 'light' : 'dark', serviceWorkers: 'block' });
         const page = await context.newPage();
-        page.setDefaultTimeout(timeout);
         const { observation, view } = await measure(page, entry);
         append(report, entry, observation, browserInfo, view);
       } catch (error) {
