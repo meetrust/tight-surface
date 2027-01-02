@@ -47,7 +47,11 @@ const sds = [
             {i === 0 && <span class="ruler" style={{width: 'var(--'+name+')'}} aria-hidden="true" />}
             {i === 1 && <span class="swatch" style={{background:'var(--'+name+')'}} aria-hidden="true" />}
           </dt>
-          <dd><code>{typeof value === 'object' ? value.night + ' / ' + value.day : value}</code><br/>{usage}</dd>
+          <dd><code>{typeof value === 'object' ? value.night + ' / ' + value.day : value}</code><br/>
+            {name === 'nav-glass'
+              ? <>仅用于兼容旧版导航。<a href={base + '/components/#TopNav'}>TopNav</a> 使用不透明的主题底色 <code>--void</code>，防止滚动时正文透出。</>
+              : usage}
+          </dd>
         </div>)}</dl>
       </details>)}
     </div>
