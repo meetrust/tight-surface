@@ -41,7 +41,10 @@ body ::selection { color: var(--ink); }
 #drawer::backdrop { background: color-mix(in srgb, var(--void) 80%, transparent); }
 html:has(#drawer[open]) { overflow: hidden; }
 #drawer > ol { padding: 0; margin-top: var(--sp-4); display: grid; gap: 6px; list-style: none; }
-#drawer > ol a { display: flex; align-items: center; gap: 6px; height: var(--h-nav-link); }
+#drawer > ol a {
+  display: flex; align-items: center; gap: 6px; height: var(--h-nav-link);
+  padding-inline: var(--sp-3); border-radius: var(--r-sm);
+}
 .manual { display: grid; grid-template-columns: var(--toc-w) minmax(0, 1fr); gap: var(--sp-8); }
 .manual main { padding-block: var(--sp-7); max-width: 100%; }
 #rail .toc { position: sticky; inset-block-start: var(--nav-h); max-height: calc(100dvh - var(--nav-h)); overflow: auto; }
