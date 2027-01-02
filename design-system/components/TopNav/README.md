@@ -1,12 +1,13 @@
 地图版式的吸顶导航：品牌两行字 + 带编号的章节链接，当前章节下方 2px 琥珀线。
 
 ## 用法
-- 高 `nav-h`（60px），使用不透明的主题底色 `void` 隔开滚动正文，底部 1px `rule`。
+- 单行高 `nav-h`（60px），使用不透明的主题底色 `void` 隔开滚动正文，底部 1px `rule`。
 - 品牌：上行 `brand-mark`（11px、琥珀、字距 0.16em、大写英文），下行中文名（900）。
 - 链接 40px 高，编号 11px `faint`；当前项文字 `ink`、编号 `amber`、底部琥珀线，并加 `aria-current`。
 - 相邻链接相距 6px，链接行四周 6px 内边距：链接行是横向滚动容器，会裁掉伸出内容框的部分，焦点环（2px 线 + 3px 偏移）需要这 6px 才画得完整，也不压到相邻链接。
 - 当前项随滚动更新（IntersectionObserver），平滑滚动在 `prefers-reduced-motion` 下关闭。
-- ≤760px：品牌与链接分两行，链接行横向滚动、隐藏滚动条。键盘聚焦到半露在外的链接时浏览器不一定滚动，给链接行加 `focusin` → `scrollIntoView({ block: "nearest", inline: "nearest" })`（见预览脚本），配合 `scroll-padding-inline: 6px`，焦点环整圈可见。
+- ≤760px 时品牌与链接分两行，导航高度随内容调整，链接行横向滚动、隐藏滚动条。采用这种布局时一并复制预览的窄屏样式和脚本。
+- `focusin` 和链接行尺寸变化时，用 `scrollIntoView({ block: "nearest", inline: "center" })` 将 `:focus-visible` 链接带回可见区。保留 `scroll-padding-inline: 6px`，从窄屏切到宽屏再切回时也要看清整圈焦点环。鼠标按下时避免移动链接，以免松开时错过点击目标。
 
 ## 不要
 - 不要把链接间距或链接行内边距压到 5px 以下：焦点环会被裁掉上下两边，或盖住相邻链接。

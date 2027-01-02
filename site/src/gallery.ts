@@ -9,6 +9,7 @@ let revision = 0;
 
 const plates = [...document.querySelectorAll<HTMLAnchorElement>('.plates a')];
 const panels = plates.map(link => document.getElementById(link.hash.slice(1))!);
+const compact = matchMedia('(max-width: 760px)');
 
 function openPlate(hash: string) {
   const active = plates.find(link => link.hash === hash);
@@ -36,6 +37,17 @@ window.addEventListener('hashchange', () => {
 for (const link of plates) link.onfocus = () => {
   if (link.matches(':focus-visible')) link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 };
+compact.addEventListener('change', () => {
+  if (!compact.matches && document.activeElement?.matches('.switch-plate')) {
+    plates.find(link => link.hasAttribute('aria-current'))?.focus({ preventScroll: true });
+  }
+});
+window.addEventListener('resize', () => {
+  const active = document.activeElement;
+  if (!active?.matches('.atlas :focus-visible')) return;
+  const block = active.matches('.showcase, .plates') ? 'start' : 'nearest';
+  active.scrollIntoView({ block, behavior: 'instant' });
+});
 document.querySelector('.cover a[href="#compare"]')!.addEventListener('click', event => {
   if (event instanceof MouseEvent && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) openPlate('#compare');
 });
@@ -43,7 +55,7 @@ for (const link of plates) link.onclick = event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   openPlate(link.hash);
-  if (matchMedia('(max-width: 760px)').matches) {
+  if (compact.matches) {
     const panel = document.getElementById(link.hash.slice(1))!;
     panel.focus({ preventScroll: true });
     panel.scrollIntoView({ behavior: 'instant' });

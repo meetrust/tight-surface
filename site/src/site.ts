@@ -80,6 +80,11 @@ menu.onclick = () => {
   menu.setAttribute('aria-expanded', 'true');
 };
 drawer.onclose = () => menu.setAttribute('aria-expanded', 'false');
+function revealDrawerLink() {
+  drawer.querySelector('a:focus-visible')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+}
+drawer.addEventListener('focusin', revealDrawerLink);
+window.addEventListener('resize', revealDrawerLink);
 drawer.addEventListener('click', e => {
   const link = (e.target as Element).closest('a');
   if (link || e.target === drawer) drawer.close();

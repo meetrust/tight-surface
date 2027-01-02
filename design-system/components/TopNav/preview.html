@@ -1,4 +1,10 @@
-<!-- @dsCard group="Layout" height=110 -->
+<!-- @dsCard group="Layout" height=160 -->
+<style>
+  @media (max-width: 760px) {
+    .nav-in { height: auto; flex-direction: column; align-items: flex-start; gap: var(--sp-1); padding-block: var(--sp-2); }
+    .nav ol { width: 100%; margin: 0; }
+  }
+</style>
 <div style="padding:24px 0">
   <nav class="nav" aria-label="页面导航" style="position:relative">
     <div class="nav-in">
@@ -13,6 +19,10 @@
   </nav>
 </div>
 <script>
-  // 窄屏链接行横向滚动：键盘聚焦到半露在外的链接时，浏览器不一定滚动；滚到整个可见（scroll-padding 给焦点环留 6px）
-  document.querySelectorAll(".nav ol").forEach((ol) => ol.addEventListener("focusin", (e) => e.target.scrollIntoView({ block: "nearest", inline: "nearest" })));
+  // 重排后焦点不变，不会再触发 focusin。链接行变窄时也要让焦点环完整可见。
+  document.querySelectorAll(".nav ol").forEach((ol) => {
+    const reveal = () => ol.querySelector("a:focus-visible")?.scrollIntoView({ block: "nearest", inline: "center" });
+    ol.addEventListener("focusin", reveal);
+    new ResizeObserver(reveal).observe(ol);
+  });
 </script>

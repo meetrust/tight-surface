@@ -5,6 +5,7 @@ Renders every design-system/components/*/preview.html in the Night and Day theme
 
   - text contrast against the real background (>= 4.5:1, >= 3:1 at 24px+)
   - no horizontal overflow (the fixed-size Cover card is exempt)
+  - readings fit their cards, BackToTop stays square, TopNav keeps the focused link visible on resize
   - no visible text under 12px (brand mark and nav numbers at 11px are documented exceptions)
   - axe-core: zero violations (wcag2a/aa, wcag21aa, wcag22aa, best-practice), when installed
   - icons: every <symbol> in a preview is copied verbatim from design-system/icons/sprite.svg
@@ -130,6 +131,61 @@ def page(theme, ground, width, preview):
             f'<body style="margin:0;background:{bg}"><main id="wrap" style="max-width:{width}px">{preview}</main></body></html>')
 
 
+def preview_problems(pg, component, width):
+    if component in ("StatTile", "NumberRoll"):
+        # A reading can cross its own card even when the page has no overflow.
+        problems = pg.locator(".stat b").evaluate_all("""values => values.flatMap(value => {
+          const card = value.closest('.stat').getBoundingClientRect();
+          const text = document.createRange();
+          text.selectNodeContents(value);
+          const r = (value.querySelector('.roll') || text).getBoundingClientRect();
+          const label = (value.querySelector('.sr-only') || value).textContent;
+          return r.left < card.left || r.right > card.right ? ['reading outside card: ' + label] : [];
+        })""")
+        if component == "StatTile":
+            rows = pg.locator(".datastrip > div").evaluate_all("els => new Set(els.map(e => e.offsetTop)).size")
+            if rows != (2 if width in (320, 390) else 1):
+                problems.append(f"unexpected number of data strip rows: {rows}")
+        return problems
+    if component == "BackToTop":
+        box = pg.locator(".totop").bounding_box()
+        if (box["width"], box["height"]) != (44, 44):
+            return [f"BackToTop needs 44×44, got {box['width']}×{box['height']}"]
+    if component != "TopNav" or width != 1000:
+        return []
+
+    # Keep the same link focused while switching between the two layouts.
+    problems = []
+    viewport = pg.viewport_size
+    for step, w in enumerate((320, 761, 760, 320)):
+        pg.set_viewport_size({**viewport, "width": w})
+        if step == 0:
+            for _ in range(pg.locator(".nav a").count()):
+                pg.keyboard.press("Tab")
+        pg.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+        if not pg.evaluate("""() => {
+          const brand = document.querySelector('.brand').getBoundingClientRect();
+          const row = document.querySelector('.nav ol').getBoundingClientRect();
+          return (row.top >= brand.bottom) === (innerWidth <= 760);
+        }"""):
+            problems.append(f"TopNav wrong row layout at {w}px")
+        if not pg.locator(".nav ol li:last-child a").evaluate("""link => {
+          const r = link.getBoundingClientRect(), row = link.closest('ol').getBoundingClientRect();
+          return link.matches(':focus-visible') && r.left >= row.left + 5 && r.right <= row.right - 5
+            && r.top >= row.top + 5 && r.bottom <= row.bottom - 5;
+        }"""):
+            problems.append(f"TopNav last link or focus ring out of view at {w}px (step {step + 1})")
+    # Scrolling on pointer focus can move the link between mousedown and click.
+    link = pg.locator(".nav ol a").nth(2)
+    link.evaluate("a => a.addEventListener('click', () => a.dataset.hit = 'yes', { once: true })")
+    box = link.bounding_box()
+    pg.mouse.click(box["x"] + 2, box["y"] + box["height"] / 2)
+    if not link.get_attribute("data-hit"):
+        problems.append("TopNav link moved before edge click")
+    pg.set_viewport_size(viewport)
+    return problems
+
+
 def main():
     shots = "--shots" in sys.argv
     axe = open(AXE_PATH, encoding="utf-8").read() if os.path.exists(AXE_PATH) else None
@@ -171,6 +227,8 @@ def main():
                                     problems.append(f"axe · {where} · {v}")
                             if shots and w in (1000, 390):
                                 pg.screenshot(path=os.path.join(SHOTS, f"{tname}-{w}-{c}.png"), full_page=True)
+                            for problem in preview_problems(pg, c, w):
+                                problems.append(f"{problem} · {where}")
                     pg.close()
         # motion with no reduced-motion preference: once per preview, Night, 1000px
         pg = b.new_page(viewport={"width": 1000, "height": 700})

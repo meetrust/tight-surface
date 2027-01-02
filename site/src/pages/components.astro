@@ -117,8 +117,13 @@ const tip = '<div id="tip" popover>一级面板上下至少留 24 px。</div>';
   tip.addEventListener('beforetoggle', event => {
     if (event.newState === 'open') sample.focus({ preventScroll: true });
   });
+  function revealTip() {
+    if (!tip.matches(':popover-open') || document.activeElement !== sample) return;
+    sample.closest('.explore')!.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }
+  window.addEventListener('resize', revealTip);
   tip.addEventListener('toggle', () => {
-    if (tip.matches(':popover-open')) tip.scrollIntoView({ block: 'nearest' });
+    if (tip.matches(':popover-open')) revealTip();
     else if (document.activeElement?.matches('body, #top')) sample.focus({ preventScroll: true });
   });
   options.hidden = false;
